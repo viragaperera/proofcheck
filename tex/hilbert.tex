@@ -1,0 +1,1329 @@
+\input utility.ldf
+\input common.ldf
+\input hilbert.ldf
+
+
+\documentclass{article} 
+
+
+
+\begin{document}
+\title{Hilbert's Geometry}
+
+
+\maketitle
+
+\section{The Elements}
+
+$\pt A$    means $A$ is a point.
+$\lin a$  means  $a$ is a line.
+$\pln \alpha$ means $\alpha$ is a plane.
+$\on Ax$ means $A$ lies on $x$
+
+It is assumed that 
+
+\prop 1.1 $(\pt A \c \ex A)$
+
+\prop 1.2 $(\lin a \c \ex a)$
+
+\prop 1.3 $(\pln \alpha \c \ex \alpha)$
+
+\section{Axioms of Incidence}
+\label{successor}
+
+\noindent{}
+Axiom I,1 is labelled 2.1; I,2 is 2.2; I,3 is 2.3 and 2.4; I,4 is 2.5 and 2.6; I,5 is 2.7; I,6 is 2.8; I,7 is 2.9; I,8 is 2.10.  Numerical references beginning with `0' are to an external
+``common notions'' file.
+
+
+\prop 2.1 $(\pt A \And \pt B \And A \ne B \c \Some a 
+(\lin a \And \on A a \And \on B a))$
+
+\prop 2.2 $(\pt A \And \pt B \And A \ne B \And \lin a \And \lin b \And \on A a \And \on A b \And \on B a \And \on B b$
+ \linec              $\c a = b)$
+
+\prop 2.3 $(\lin a \c \Some A \Some B (\pt A \And \pt B \And A \ne B \And \on A a \And \on B a))$
+
+\prop 2.4 $\Some A \Some B \Some C (\pt A \And \pt B \And \pt C \And $
+\lineb $A \ne B \And A \ne C \And B \ne C \And $
+\linec $\Not \Some a (\lin a \And \on A a \And \on B a \And \on C a))$
+
+
+\prop 2.5 $(\pt A \And \pt B \And \pt C \And \Not \Some a(\lin a \And\on Aa\And \on B a\And \on Ca)$
+ \linec $\c\Some \alpha  (\pln \alpha \And \on A\alpha \And \on B \alpha \And \on C\alpha ))$
+
+\prop 2.6 $(\pln \alpha \c \Some A (\pt A \And \on A\alpha))$
+
+\prop 2.7 $(\pt A \And \pt B \And \pt C \And \Not\Some a(\lin a \And \on Aa\And\on Ba \And \on Ca)$
+\lineb $\c \Unq \alpha(\pln \alpha \And \on A\alpha \And \on B\alpha\And \on C\alpha))$
+
+
+\prop 2.8 $(\pt A \And \pt B \And A \ne B \And \lin a \And \on Aa \And \on B a \And $
+\linec $\pln\alpha\And\on A\alpha\And\on B\alpha\And \pt C \And \on C a \c \on C\alpha)$
+
+\prop 2.9 $(\pln \alpha \And \pln \beta \And \alpha \ne \beta \And \pt A \And \on A\alpha\And \on A\beta$
+\lineb $\c\Some B (\pt B \And A\ne B\And \on B\alpha \And \on B \beta))$
+
+\prop 2.10 $\Some A\Some B\Some C\Some D(\pt A \And \pt B \And \pt C \And \pt D \And$
+\linec $A \ne B\And A\ne C \And A \ne D \And B \ne C \And B \ne D \And C\ne D\And$
+\linec $\Not\Some \alpha(\pln \alpha \And \on A\alpha \And \on B\alpha \And \on C\alpha \And \on D\alpha))$
+\lineb
+
+
+\prop 2.11 $(\pt A \And \pt B \And \pt C \And \Not\Some a(\lin a \And \on Aa \And \on Ba \And \on Ca)\And$
+\lineb $\pln \alpha \And \pln \beta \And \on A\alpha \And \on B\alpha\And \on C\alpha\And \on A\beta\And\on B\beta\And\on C\beta$
+\linec $\c \alpha = \beta)$
+\lineb Proof:
+\note 1 $(\pt A\And\pt B \And\pt C\And\Not\Some a(\lin a\And\on Aa\And\on Ba\And\on Ca))$\By G
+\note 2 $(\pln\alpha\And\on A\alpha\And \on B\alpha\And \on C\alpha)$ \By G
+\note 3 $(\pln\beta\And\on A\beta\And \on B\beta\And \on C\beta)$ \By G
+\note 4 $\Unq \alpha(\pln \alpha \And \on A\alpha \And \on B\alpha\And \on C\alpha)$\By 2.7;.1
+\note 5 $\ex \alpha$ \By 1.3;.2
+\note 6 $\ex \beta$ \By 1.3;.3
+\note 7 $(\alpha = \beta)$ \By .4;.5,.6,.2,.3
+\linea \Bye .7 H .1,.2,.3 
+\linea
+Proposition 2.12
+is a lemma useful in proving 3.5.  
+
+\prop 2.12 $(\pt A \And \lin a \c \Some B(\pt B \And A \ne B \And \on B a))$
+\lineb Proof:
+\note 1 $\pt A$ \By G
+\note 2 $\lin a$ \By G
+\note 3 $\Some B \Some C (\pt B \And \pt C \And B \ne C \And \on B a \And \on C a)$ \By 2.3;.2
+\note 4 $(B \ident \an B \Some C (\pt B \And \pt C \And B \ne C \And \on B a \And \on C a))$ \By S 
+\note 5 $\Some C (\pt B \And \pt C \And B \ne C \And \on B a \And \on C a)$ \By .3,.4
+\note 6 $(C \ident \an C (\pt B \And \pt C \And B \ne C \And \on B a \And \on C a))$ \By S
+\note 7 $(\pt B \And \pt C \And B \ne C \And \on B a \And \on C a)$ \By .5,.6
+\note 8 $\pt B$ \By .7
+\note 9 $\pt C$ \By .7
+\note 10 $(B \ne C)$ \By .7
+\note 11 $\on Ba$ \By .7
+\note 12 $\on Ca$ \By .7
+\note 13 $(B \ident A)$ \By G
+\note 14 $(A \ne C)$ \By .13,.10
+\note 15 $\ex C$ \By 1.1;.9
+\note 16 $(\pt C \And A \ne C \And \on Ca)$ \By .9,.14, .12
+\note 17 $\Some C (\pt C \And A \ne C \And \on Ca)$ \By .16,.15
+\note 18 $(B\ident A  \c \Some C (\pt C \And A \ne C \And \on Ca))$ \By .17 H .13
+\note 19 $\Not(B \ident A)$ \By G
+\note 20 $\Not(A \ident B)$ \By 01.15; .19
+\note 21 $\Not(A = B)$  \By 01.9;.20
+\note 22 $\ex B$ \By 1.1;.8
+\note 23 $\ex A$ \By 1.1;.1
+\note 24 $(A \ne B)$ \By 06.24;.21, .22,.23
+\note 25 $(\pt B \And A \ne B \And \on Ba)$ \By .8,.24,.11
+\note 26 $\Some B (\pt B \And A \ne B \And \on Ba)$ \By .22,.25
+\note 27 $(\Not(B \ident A)\c \Some B (\pt B \And A \ne B \And \on Ba))$ \By .26 H .19
+\note 28 $\Some B (\pt B \And A \ne B \And \on Ba)$ \By .18,.27
+\lineb \Bye .28 H .1,.2
+
+\prop 2.13 $(\pt A \And \pt B \And A \ne B \And \lin a \And \on Aa \And \on B a \And $
+\linec $\pln\alpha\And\on A\alpha\And\on B\alpha$
+\lined $\c\Each C(\pt C \And \on C a \c \on C\alpha))$
+\linea Proof:
+\note 1 $(\pt A \And \pt B \And A \ne B \And \lin a \And \on Aa \And \on B a \And $
+\linec $\pln\alpha\And\on A\alpha\And\on B\alpha) $ \By G
+\note 2 $\pt C $ \By G
+\note 3 $\on Ca$ \By G
+\note 4 $\on C\alpha $ \By 2.8;.1,.2,.3
+\note 5 $(\pt C \And \on Ca \c \on C\alpha)$ \By .4 H .2,.3
+\note 6 $\Each C (\pt C \And \on Ca \c \on C\alpha)$ \By  .5 U
+\linec \Bye .6 H .1
+
+
+\noindent{}
+\section{The Incidence Theorems}
+
+Theorem 1 has three parts: a,b, and c. These are propositions 3.1, 3.2, 3.3.
+Theorem 2 has two parts: a and b.  These are propositions 3.4 and 3.5.  Propositions 3.6 and 3.7 are lemmas useful in
+proving the betweenness theorems.
+
+\noindent{}{\bf{Theorem 1}}
+
+\prop 3.1 $(\lin a \And \lin b \And a \ne b \And \pt A \And \pt B \And \on A a \And \on A b \And \on B a \And \on B b $
+\linec  $\c A = B)$
+  \lineb Proof:
+  \note 1  $(\lin a \And \lin b \And \pt A \And \pt B \And \on A a \And \on A b \And \on B a \And \on B b )$ \By G
+  \note 2  $(a \ne b)$  \By G
+  \note 3  $(A \ne B)$  \By G
+  \note 4  $(a = b)$   \By 2.2;.1,.3
+  \note 5  $\false$ \By .2,.4
+  \note 6 $\Not (A \ne B)$ \By .5 H .3
+  \note 7  $\pt A$  \By .1
+  \note 8 $\ex A$  \By 1.1;.7
+  \note 9 $\pt B$  \By .1
+  \note 10 $\ex B$  \By 1.1;.9
+  \note 11 $(A = B)$ \By 06.22;.6, .8, .10
+  \lineb \Bye .11 H .1, .2 
+
+
+\prop 3.2 $(\pt A \And \pln \alpha \And \on A\alpha \And \pln \beta \And \on A \beta \And \alpha \ne \beta$
+\lineb $\c \Some a(\lin a \And$
+\linec $\Each B(\pt B \And \on Ba\c\on B\alpha \And \on B\beta)\And$
+\linec $\Each C(\pt C \And \on C\alpha \And \on C\beta\c \on Ca)))$
+\lineb Proof:
+\note 1 $(\pt A \And \pln \alpha \And \on A\alpha \And \pln \beta \And \on A \beta \And \alpha \ne \beta)$ \By G
+\note 2 $\pt A$ \By .1
+\note 3 $\pln \alpha $ \By .1
+\note 4 $\on A\alpha $ \By .1
+\note 5 $\pln \beta $ \By .1
+\note 6 $\on A \beta $ \By .1
+\note 7 $(\alpha \ne \beta)$ \By .1
+\note 8 $\Some B (\pt B \And A\ne B\And \on B\alpha \And \on B \beta)$ \By 2.9;.3,.5,.7,.2,.4,.6
+\note 9 $(B \ident \an B(\pt B \And A\ne B\And \on B\alpha \And \on B \beta))$ \By S
+\note 10 $(\pt B \And A\ne B\And \on B\alpha \And \on B \beta)$ \By .8,.9 
+\note 11 $\pt B $ \By .10
+\note 12 $(A\ne B)$ \By .10
+\note 13 $\on B\alpha$ \By .10
+\note 14 $\on B \beta$  \By .10
+\note 15 $\Some a (\lin a \And \on A a \And \on B a)$ \By 2.1;.2,.11,.12
+\note 16 $(a \ident \an a (\lin a \And \on A a \And \on B a))$ \By S 
+\note 17 $(\lin a \And \on A a \And \on B a)$ \By  .15,.16
+\note 18 $\lin a $ \By .17
+\note 19 $\on A a $  \By .17
+\note 20 $\on B a$  \By .17 
+\note 21 $(\pt D \And \on Da)$ \By G
+\note 22 $\pt D$ \By .21
+\note 23 $\on Da$ \By .21
+\note 24 $\on D\alpha$  \By 2.8;.2,.11,.12,.18,.19,.20,.3,.4,.13,.22,.23
+\note 25 $\on D\beta$  \By 2.8;.2,.11,.12,.18,.19,.20,.5,.6,.14,.22,.23
+\note 26 $(\on D\alpha \And \on D\beta)$ \By .24,.25
+\note 27 $ (\pt D \And \on Da\c \on D\alpha \And \on D \beta)$  \By .26 H .21
+\note 28 $\Each D (\pt D \And \on Da\c \on D\alpha \And \on D \beta)$ \By .27 U
+\note 29 $(\pt C \And \on C\alpha \And \on C \beta)$ \By G
+\note 30 $\pt C $ \By .29
+\note 31 $\on C\alpha $ \By .29
+\note 32 $\on C \beta$  \By .29
+\note 33 $\Not\on C a $ \By G
+\note 34 $\Some b(\lin b \And \on A b\And \on Bb \And \on Cb)$ \By G
+\note 35 $(b \ident \an b(\lin b \And \on A b\And \on Bb \And \on Cb))$ \By S
+\note 36 $(\lin b \And \on A b\And \on Bb \And \on Cb)$ \By .34,.35
+\note 37 $\lin b $ \By .36
+\note 38 $\on A b $ \By .36
+\note 39 $\on Bb $ \By .36
+\note 40 $\on Cb$  \By .36
+\note 41 $(a = b)$ \By 2.2;.2,.11,.12,.18,.37,.19,.38,.20,.39
+\note 42 $\on Ca$ \By .40,.41
+\note 43 $\false$ \By .33,.42
+\note 44 $\Not \Some b(\lin b \And \on A b\And \on Bb \And \on Cb)$ \By .43 H .34
+\note 45 $\Unq \alpha(\pln \alpha \And \on A\alpha \And \on B\alpha\And \on C\alpha)$
+\By 2.7;.2,.11,.30,.44
+\note 46  $(\pln \alpha \And \on A\alpha \And \on B\alpha\And \on C\alpha)$ \By .3,.4,.13,.31
+\note 47  $(\pln \beta \And \on A\beta \And \on B\beta\And \on C\beta)$ \By .5,.6,.14,.32
+\note 48 $\ex\alpha$  \By 1.3;.3
+\note 49 $\ex\beta$   \By 1.3;.5
+\note 50 $(\alpha = \beta)$ \By .45;.46,.47,.48,.49
+\note 51 $\false$ \By .7,.50
+\note 52 $\on Ca$ \By .51 H .33
+\note 53 $(\pt C \And \on C\alpha \And \on C \beta \c \on Ca)$ \By .52 H .29
+\note 54 $\Each C (\pt C \And \on C\alpha \And \on C \beta \c \on Ca)$ \By .53 U
+\note 55 $\ex a$ \By  1.2;.18
+\note 56 $ (\lin a \And$
+\linec $\Each B(\pt B \And \on Ba\c\on B\alpha \And \on B\beta)\And$
+\linec $\Each C(\pt C \And \on C\alpha \And \on C\beta\c \on Ca))$  \By .18,.28,.54
+\note 57 $\Some a(\lin a \And$
+\linec $\Each B(\pt B \And \on Ba\c\on B\alpha \And \on B\beta)\And$
+\linec $\Each C(\pt C \And \on C\alpha \And \on C\beta\c \on Ca))$   \By .56,.55
+\lined \Bye .57 H .1
+
+\prop 3.3 $(\pln\alpha\And \lin a \And \Not \Each C(\pt C \And \on C a \c \on C\alpha)\And$
+\lineb $\pt A \And \pt B \And  \on A\alpha\And\on B\alpha\And  \on Aa \And \on B a $
+\linec $\c A = B)$
+\lineb Proof:
+\note 1 $ (\pln\alpha\And \lin a \And \Not \Each C(\pt C \And \on C a \c \on C\alpha)\And$
+\lineb $\pt A \And \pt B \And  \on A\alpha\And\on B\alpha\And  \on Aa \And \on B a )$ \By G
+\note 2 $\pln \alpha$ \By .1
+\note 3 $\lin a $ \By .1
+\note 4 $\Not \Each C(\pt C \And \on C a \c \on C\alpha)$ \By .1
+\note 5 $\pt A $ \By .1
+\note 6 $\pt B $ \By .1
+\note 7 $\on A\alpha$ \By .1
+\note 8 $\on B\alpha$ \By .1
+\note 9 $\on Aa $ \By .1
+\note 10 $\on B a $  \By .1
+\note 11 $(A \ne B)$  \By G
+\note 12 $(\pt C \And \on C a)$ \By G
+\note 13 $\pt C$ \By .12
+\note 14 $\on C a$ \By .12
+\note 15 $\on C\alpha$ \By 2.8;.5,.6,.11,.3,.9,.10,.2,.7,.8,.13,.14
+\note 16 $(\pt C \And \on C a \c \on C \alpha)$ \By .15 H .12
+\note 17 $\Each C (\pt C \And \on C a \c \on C \alpha)$ \By .16 U
+\note 18 $\false $ \By .17,.4
+\note 19 $\Not(A \ne B)$ \By .18 H .11
+\note 20 $\ex A$ \By 1.1;.5
+\note 21 $\ex B$ \By 1.1;.6
+\note 22 $(A = B)$ \By 06.22; .19,.20,.21
+\linea \Bye .22 H .1
+\linea
+\linea
+\linea
+
+\noindent{}{\bf{Theorem 2}}
+
+\prop 3.4 $(\lin a \And \pt A \And \Not \on Aa $
+\lineb $\c\One\alpha(\pln\alpha\And\on A\alpha\And\Each B(\pt B\And\on Ba\c\on B\alpha)))$
+\linea Proof:
+\note 1 $\lin a$ \By G
+\note 2 $\pt A$ \By G
+\note 3 $\Not \on Aa$ \By G
+\note 4 $\Some B \Some C (\pt B \And \pt C \And B \ne C \And \on B a \And \on C a)$ \By 2.3;.1
+\note 5 $(B \ident \an B \Some C (\pt B \And \pt C \And B \ne C \And \on B a \And \on C a))$ \By S
+\note 6 $\Some C (\pt B \And \pt C \And B \ne C \And \on B a \And \on C a)$ \By .4,.5
+\note 7 $(C \ident \an C (\pt B \And \pt C \And B \ne C \And \on B a \And \on C a))$ \By S
+\note 8 $(\pt B \And \pt C \And B \ne C \And \on B a \And \on C a)$ \By .6,.7
+\note 9 $\pt B$   \By .8
+\note 10 $\pt C$    \By .8
+\note 11 $(B \ne C)$   \By .8
+\note 12 $\on Ba$   \By .8
+\note 13 $\on Ca$   \By .8
+\note 14 $\Some b(\lin b \And \on Ab \And \on Bb \And \on Cb)$ \By G
+\note 15 $(b \ident \an b(\lin b \And \on Ab \And \on Bb \And \on Cb))$ \By S
+\note 16 $(\lin b \And \on Ab \And \on Bb \And \on Cb)$ \By .15,.14
+\note 17 $\lin b$  \By .16
+\note 18 $\on A b$  \By .16
+\note 19 $\on Bb$  \By .16
+\note 20 $\on Cb$  \By .16
+\note 21 $(a = b)$ \By 2.2;.9,.10,.11,.1,.17,.12,.19,.13,.20
+\note 22 $\on Aa$ \By .21,.18
+\note 23 $\false$ \By .22,.3
+\note 24 $\Not\Some b(\lin b \And \on Ab \And \on Bb \And \on Cb)$ \By .23 H .14
+\note 25 $\Some \alpha  (\pln \alpha \And \on A\alpha \And \on B \alpha \And \on C\alpha )$
+\By 2.5;.2,.9,.10,.24
+\note 26 $(\alpha\ident\an\alpha(\pln\alpha\And\on A\alpha\And\on B \alpha \And\on C\alpha))$\By S
+\note 27 $(\pln\alpha\And\on A\alpha\And\on B \alpha \And\on C\alpha)$\By .25,.26
+\note 28 $\pln \alpha$ \By .27
+\note 29 $\on A\alpha$ \By .27
+\note 30 $\on B\alpha$ \By .27
+\note 31 $\on C\alpha$ \By .27
+\note 32 $(\pt D \And \on Da)$ \By G
+\note 33 $\on D\alpha$ \By 2.8;.9,.10,.11,.1,.12,.13,.28,.30,.31,.32
+\note 34 $(\pt D \And \on Da \c \on D\alpha)$ \By .33 H .32
+\note 35 $\Each D (\pt D \And \on Da \c \on D\alpha)$ \By .34 U
+\note 36 $\ex \alpha $ \By 1.3;.28
+\note 37 $(\pln \alpha\And \on A\alpha \And \Each D(\pt D\And \on Da\c \on D\alpha))$ 
+\By .28,.29,.35
+\note 38 $\Some \alpha (\pln\alpha\And\on A\alpha\And\Each B(\pt B\And\on Ba\c\on B\alpha))$
+\By .37,.36
+\note 39 $\Unq \alpha  (\pln \alpha \And \on A\alpha \And \on B \alpha \And \on C\alpha )$
+\By 2.7;.2,.9,.10,.24
+\note 40 $(\pln \beta\And \on A\beta \And \Each D(\pt D\And \on Da\c \on D\beta))$  \By G
+\note 41 $\pln\beta$ \By .40
+\note 42 $\on A\beta $  \By .40
+\note 43 $\Each D(\pt D\And \on Da\c \on D\beta)$  \By .40 
+\note 44 $\ex B$ \By 1.1;.9
+\note 45 $(\pt B \And \on Ba \c \on B\beta)$ \By .43,.44
+\note 46 $\on B\beta$ \By .45; .9,.12
+\note 47 $\ex C$ \By 1.1;.10
+\note 48 $(\pt C \And \on Ca \c \on C\beta)$ \By .43,.47
+\note 49 $\on C\beta$ \By .48; .10,.13
+\note 50 $(\pln\beta\And\on A\beta\And\on B\beta\And \on C\beta)$\By .41,.42,.46,.49
+\note 51 $\ex \beta$ \By 1.3;.41
+\note 52 $(\alpha = \beta)$ \By .39;.27,.50,.36,.51
+\note 53 $(\pln\beta\And\on A\beta\And\Each D(\pt D\And \on Da\c \on D\beta)\c\alpha=\beta)$ 
+\By .52 H .40
+\note 54 $\Each\beta(\pln\beta\And\on A\beta\And\Each D(\pt D\And\on Da\c\on D\beta)$
+\lineb $\c\alpha = \beta)$ \By .53 U
+\note 55 $\Unq \alpha (\pln\alpha\And\on A\alpha\And\Each B(\pt B\And\on Ba\c\on B\alpha))$
+\By .54
+\note 56  $\One\alpha(\pln\alpha\And\on A\alpha\And\Each B(\pt B\And\on Ba\c\on B\alpha))$
+\By .38,.55
+\linec \Bye .56 H .1,.2,.3
+
+\prop 3.5 $(\lin a \And \lin b \And a \ne b \And \pt A \And \on Aa \And \on Ab$
+\lineb $\c\One\alpha(\pln\alpha\And\Each B(\pt B\And\on Ba\c\on B\alpha)$
+\linec $ \And\Each B(\pt B\And\on Bb\c\on B\alpha)))$
+\linea Proof:
+\note 1 $\lin a$ \By G
+\note 2 $\lin b$ \By G
+\note 3 $(a \ne b)$ \By G
+\note 4 $\pt A$ \By G
+\note 5 $\on Aa$ \By G
+\note 6 $\on Ab$ \By G
+\note 7 $\Some B(\pt B\And A\ne B\And \on  Ba)$ \By 2.12;.4,.1
+\note 8 $(B\ident \an B(\pt B\And A\ne B\And \on  Ba))$ \By S
+\note 9 $(\pt B\And A\ne B\And \on  Ba)$ \By .7,.8
+\note 10 $\Some C(\pt C\And A\ne C\And \on  Cb)$ \By 2.12;.4,.2
+\note 11 $(C\ident \an C(\pt C\And A\ne C\And \on  Cb))$ \By S
+\note 12 $(\pt C\And A\ne C\And \on  Cb)$ \By .10,.11
+\note 13 $\pt B$ \By .9
+\note 14 $(A \ne B)$ \By .9
+\note 15 $\on Ba$ \By .9
+\note 16 $\pt C$ \By .12
+\note 17 $(A \ne C)$ \By .12
+\note 18 $\on Cb$ \By .12
+\note 19 $\Some c(\lin c \And \on Ac \And \on Bc \And \on Cc)$ \By G
+\note 20 $(c \ident \an c(\lin c \And \on Ac \And \on Bc \And \on Cc))$ \By S
+\note 21 $(\lin c \And \on Ac \And \on Bc \And \on Cc)$ \By.19,.20 
+\note 22 $\lin c$ \By .21
+\note 23 $\on Ac$ \By .21
+\note 24 $\on Bc$ \By .21
+\note 25 $\on Cc$ \By .21
+\note 26 $(a = c)$ \By 2.2;.4,.13,.14,.1,.22,.5,.15,.23,.24
+\note 27 $(b = c)$ \By 2.2;.4,.16,.17,.2,.22,.6,.18,.23,.25
+\note 28 $(a = b)$ \By .26,.27
+\note 29 $\false$ \By .28,.3
+\note 30 $\Not\Some c(\lin c \And \on Ac \And \on Bc \And \on Cc)$ \By .29 H .19
+\note 31 $\Some \alpha  (\pln \alpha \And \on A\alpha \And \on B \alpha \And \on C\alpha )$
+\By 2.5;.4,.13,.16,.30
+\note 32 $(\alpha \ident \an \alpha(\pln \alpha \And \on A\alpha \And \on B\alpha\And\on C\alpha))$ 
+\By S
+\note 33 $(\pln \alpha \And \on A\alpha \And \on B\alpha\And\on C\alpha)$  \By .31,.32
+\note 34 $\pln \alpha$ \By .33
+\note 35 $\on A\alpha$ \By .33
+\note 36 $\on B\alpha$ \By .33
+\note 37 $\on C\alpha$ \By .33
+\note 38 $(\pt D \And \on Da)$ \By G
+\note 39 $\pt D$ \By .38
+\note 40 $\on Da$ \By .38
+\note 41 $\on D\alpha$ \By 2.8;.4,.13,.14,.1,.5,.15,.34,.35,.36,.39,.40
+\note 42 $(\pt D \And \on Da \c \on D\alpha)$ \By .41 H .38
+\note 43 $\Each D (\pt D \And \on Da \c \on D\alpha)$ \By .42 U 
+\note 44 $(\pt D \And \on Db)$ \By G
+\note 45 $\pt D$ \By .44
+\note 46 $\on Db$ \By .44
+\note 47 $\on D\alpha$ \By 2.8;.4,.16,.17,.2,.6,.18,.34,.35,.37,.45,.46
+\note 48 $(\pt D \And \on Db \c \on D\alpha)$ \By .47 H .44
+\note 49 $\Each D (\pt D \And \on Db \c \on D\alpha)$ \By .48 U 
+\note 50 $(\pln \alpha \And \Each D (\pt D \And \on Da \c \on D\alpha) \And$ 
+\lined $\Each D (\pt D \And \on Db \c \on D\alpha))$ \By .34,.43,.49 
+\note 51 $\ex\alpha$   \By 1.3; .34
+\note 52 $\Some \alpha (\pln \alpha \And \Each D (\pt D \And \on Da \c \on D\alpha) \And$ 
+\lined $\Each D (\pt D \And \on Db \c \on D\alpha))$ \By .50,.51
+\note 53 $(\pln \beta \And \Each D (\pt D \And \on Da \c \on D\beta) \And$ 
+\lined $\Each D (\pt D \And \on Db \c \on D\beta))$ \By G 
+\note 54 $\pln\beta$ \By .53
+\note 55 $\Each D(\pt D \And \on Da \c \on D\beta)$ \By .53
+\note 56 $\Each D(\pt D \And \on Db \c \on D\beta)$ \By .53
+\note 57 $\ex B$ \By 1.1;.13
+\note 58 $\ex A$ \By 1.1;.4
+\note 59 $(\pt A\And \on Aa \c \on A\beta)$ \By .55,.58
+\note 60 $\on A\beta$ \By .59;.4,.5
+\note 61 $\ex C$ \By 1.1;.16
+\note 62 $(\pt B \And \on Ba \c \on B\beta)$ \By .55,.57
+\note 63 $\on B\beta$ \By .62;.13,.15
+\note 64 $(\pt C \And \on Cb \c \on C\beta)$ \By .56,.61
+\note 65 $\on C\beta$ \By .64;.16,.18
+\note 66 $(\alpha = \beta)$ \By 2.11;.4,.13,.16,.30,.34,.54,.35,.36,.37,.60,.63,.65
+\note 67 $(\pln\beta\And\Each D(\pt D\And\on Da\c\on D\beta)\And$
+\lineb  $\Each D(\pt D\And\on Db\c\on D\beta)\c\alpha = \beta)$ \By .66 H .53 
+\note 68 $\Each\beta(\pln\beta\And\Each D(\pt D\And\on Da\c\on D\beta)\And$
+\lineb  $\Each D(\pt D\And\on Db\c\on D\beta)\c\alpha = \beta)$ \By .67 U
+\note 69 $\Unq\beta(\pln\beta\And\Each D(\pt D\And\on Da\c\on D\beta)\And$
+\lineb  $\Each D(\pt D\And\on Db\c\on D\beta))$ \By .68
+\note 70 $\One \alpha (\pln\alpha\And\Each B(\pt B\And\on Ba\c\on B\alpha)\And$
+\lined $\Each B (\pt B\And\on Bb\c\on B\alpha))$ \By .52,.69
+\linec \Bye .70 H .1,.2,.3,.4,.5,.6
+
+
+\prop 3.6 $\Some A \Some B \Some C (\pt A \And \pt B \And \pt C \And $
+             $A \ne B \And A \ne C \And B \ne C ) $
+\lineb Proof:
+\note 1 $\Some A \Some B \Some C (\pt A \And \pt B \And \pt C \And $
+           $A \ne B \And A \ne C \And B \ne C \And$
+\linec $\Not \Some a(\lin a \And \on Aa \And \on Ba\And \on Ca)) $  \By 2.4
+\note 2 $(A \ident \an A \Some B \Some C (\pt A \And \pt B \And \pt C \And $
+            $A \ne B \And A \ne C \And B \ne C \And$
+\lineb   $\Not \Some a(\lin a \And \on Aa \And \on Ba\And \on Ca))) $  \By S
+\note 3 $\Some B \Some C (\pt A \And \pt B \And \pt C \And $
+           $A \ne B \And A \ne C \And B \ne C \And$
+\lineb  $\Not \Some a(\lin a \And \on Aa \And \on Ba\And \on Ca)) $  \By .1,.2
+\note 4 $(B \ident \an B \Some C (\pt A \And \pt B \And \pt C \And $
+           $A \ne B \And A \ne C \And B \ne C \And$
+\lineb $\Not \Some a(\lin a \And \on Aa \And \on Ba\And \on Ca))) $  \By S 
+\note 5 $\Some C (\pt A \And \pt B \And \pt C \And $
+         $A \ne B \And A \ne C \And B \ne C \And$
+\lineb $\Not \Some a(\lin a \And \on Aa \And \on Ba\And \on Ca)) $  \By .3,.4 
+\note 6 $(C \ident \an C (\pt A \And \pt B \And \pt C \And $
+        $A \ne B \And A \ne C \And B \ne C \And$
+\lineb $\Not \Some a(\lin a \And \on Aa \And \on Ba\And \on Ca))) $  \By S 
+\note 7 $(\pt A \And \pt B \And \pt C \And $
+          $A \ne B \And A \ne C \And B \ne C \And$
+\lineb $ \Not \Some a(\lin a \And \on Aa \And \on Ba\And \on Ca)) $  \By .5,.6
+\note 8 $(\pt A \And \pt B \And \pt C \And $
+          $A \ne B \And A \ne C \And B \ne C )$ \By .7
+\note 9 $\ex A$ \By 1.1;.8
+\note 10 $\ex B$ \By 1.1;.8
+\note 11 $\ex C$ \By 1.1;.8
+\note 12 $\Some C (\pt A \And \pt B \And \pt C \And $
+          $A \ne B \And A \ne C \And B \ne C )$ \By .8,.11 
+\note 13 $\Some B \Some C (\pt A \And \pt B \And \pt C \And $
+          $A \ne B \And A \ne C \And B \ne C )$ \By .10,.12
+\note 14 $\Some A \Some B \Some C (\pt A \And \pt B \And \pt C \And $
+          $A \ne B \And A \ne C \And B \ne C)$ \By .9,.13
+\linea \Bye .14
+
+\prop 3.7 $(\pt A \c \Some a (\lin a \And \on Aa))$
+\linea  Proof:
+\note 1 $\pt A$ \By G
+\note 2 $\Some B \Some C \Some D (\pt B \And \pt C \And \pt D \And $
+\lineb $B \ne C \And B \ne D \And C \ne D)$  \By 3.6
+\note 3 $(B \ident \an B \Some C \Some D (\pt B \And \pt C \And \pt D \And $
+\lineb $B \ne C \And B \ne D \And C \ne D))$  \By S
+\note 4 $\Some C \Some D (\pt B \And \pt C \And \pt D \And $
+\lineb $B \ne C \And B \ne D \And C \ne D)$  \By .2,.3
+\note 5 $(C \ident \an C \Some D (\pt B \And \pt C \And \pt D \And $
+\lineb $B \ne C \And B \ne D \And C \ne D))$  \By S 
+\note 6 $\Some D (\pt B \And \pt C \And \pt D \And$
+\lineb $B \ne C \And B \ne D \And C \ne D)$  \By .4,.5
+\note 7 $(\pt B \And \pt C \And B \ne C \And \Some D(\pt D \And$
+\lineb $B \ne D \And C \ne D))$  \By .6
+\note 8 $\pt B$ \By .7
+\note 9 $\pt C$ \By .7
+\note 10 $(B \ne C)$ \By .7
+\note 11 $(B \ident A)$ \By G
+\note 12 $(A \ne C)$ \By .10,.11
+\note 13 $\Some a(\lin a \And \on Aa \And \on Ca)$ \By 2.1;.1,.9,.12
+\note 14 $\Some a(\lin a \And \on Aa )$ \By .13 
+\note 15 $(B \ident A \c \Some a(\lin a \And \on Aa))$ \By .14 H .11 
+\note 16 $\Not (B \ident A)$ \By G
+\note 17 $\ex A$ \By 1.1;.1
+\note 18 $\ex B $ \By 1.1;.8
+\note 19 $(A \ne B)$ \By 06.32; .16 ,.17,.18
+\note 20 $\Some a(\lin a \And \on Aa \And \on Ba)$ \By 2.1;.1,.8,.19
+\note 21 $\Some a(\lin a \And \on Aa )$ \By .20 
+\note 22 $(\Not(B \ident A) \c \Some a(\lin a \And \on Aa))$ \By .21 H .16
+\note 23  $\Some a(\lin a \And \on Aa )$ \By .22,.15
+\lineb \Bye .23 H .1
+
+\noindent{}{\bf{Definition}}
+
+\prop 3.8 $(\nolin ABC \Iff (\pt A \And \pt B \And \pt C \And$
+\linee $\Not \Some a( \lin a \And \on Aa \And \on Ba \And \on Ca)))$
+\linea
+
+\prop 3.9 $(\nolin ABC \c \Some \alpha(\pln\alpha\And\on A\alpha \And$
+$  \on B\alpha \And \on C\alpha))$ 
+\lineb Proof:
+\note 1 $\nolin ABC $ \By G
+\note 2 $(\pt A \And \pt B \And \pt C \And$
+\linee $\Not \Some a( \lin a \And \on Aa \And \on Ba \And \on Ca))$ \By 3.8;.1
+\note 3 $\Some \alpha(\pln\alpha\And\on A\alpha \And \on B\alpha \And \on C\alpha)$ \By 2.5;.2
+\lineb \Bye .3 H .1
+
+\prop 3.10  $(\nolin ABC \c \nolin BAC)$
+\lineb Proof:
+\note 1     $\nolin ABC$ \By G
+\note 2  $(\pt A \And \pt B \And \pt C \And$
+$\Not \Some a( \lin a \And \on Aa \And \on Ba \And \on Ca))$ \By 3.8;.1
+\note 3     $\nolin BAC$ \By 3.8;.2
+\lineb \Bye .3 H .1
+
+\prop 3.11 $(\nolin ABC \Iff \nolin BAC)$ \By 3.10,3.10
+
+\prop 3.12  $(\nolin ABC \c \nolin CBA)$
+\lineb Proof:
+\note 1     $\nolin ABC$ \By G
+\note 2  $(\pt A \And \pt B \And \pt C \And$
+$\Not \Some a( \lin a \And \on Aa \And \on Ba \And \on Ca))$ \By 3.8;.1
+\note 3     $\nolin CBA$ \By 3.8;.2
+\lineb \Bye .3 H .1
+
+\prop 3.13 $(\nolin ABC \Iff \nolin CBA)$ \By 3.12,3.12
+
+\prop 3.14 $(\nolin ABC \c \pt A \And \pt B \And \pt C )$
+\lineb Proof:
+\note 1     $\nolin ABC$ \By G
+\note 2  $(\pt A \And \pt B \And \pt C \And$
+$\Not \Some a( \lin a \And \on Aa \And \on Ba \And \on Ca))$ \By 3.8;.1
+\note 3  $(\pt A \And \pt B \And \pt C )$ \By .2
+\lineb \Bye .3 H .1
+
+\prop 3.15 $(\nolin ABC \c \pt A)$ \By 3.14
+
+\prop 3.16 $(\nolin ABC \c \pt B)$ \By 3.14
+
+\prop 3.17 $(\nolin ABC \c \pt C)$ \By 3.14
+
+\prop 3.18 $(\nolin ABC \c \Not\Some a(\lin a \And \on Aa \And \on Ba \And \on Ca))$ \By 3.8
+
+\prop 3.19 $(\lin a \And \on Aa \And \on Ba \And \on Ca \c \Not \nolin ABC)$
+\linea Proof:
+\note 1  $(\lin a \And \on Aa \And \on Ba \And \on Ca )$ \By G
+\note 2 $\ex a$ \By 1.2;.1
+\note 3 $(\true \c \Some a (\lin a \And \on Aa \And \on Ba \And \on Ca )$  \By .1,.2
+\linec $ \c \Not\nolin ABC)$ \By 3.8
+\linea \Bye .3 H .1
+
+
+
+
+\prop 3.20 $(\nolin ABC \c A \ne B)$
+\linea Proof:
+\note 1 $\nolin ABC $ \By G
+\note 2 $\pt A$ \By 3.15;.1
+\note 3 $\pt B$ \By 3.16;.1
+\note 4 $\pt C$ \By 3.17;.1
+\note 5 $\ex A$ \By 1.1;.2
+\note 6 $\ex B$ \By 1.1;.3
+\note 7 $\ex C$ \By 1.1;.4
+\note 8 $(A = B)$ \By G
+\note 9 $(A = C)$ \By G
+\note 10 $\Some a(\lin a \And \on A a)$ \By 3.7;.2
+\note 11 $(a \ident \an a(\lin a \And \on Aa))$ \By S
+\note 12 $(\lin a \And \on Aa)$ \By .10,.11
+\note 13 $\lin a$ \By .12
+\note 14 $\on Aa$ \By .12
+\note 15 $\on Ba$ \By .14,.8
+\note 16 $\on Ca$ \By .14,.9
+\note 17 $\ex a$ \By 1.2;.13
+\note 18 $(\lin a \And \on Aa \And \on Ba \And \on Ca)$ \By .13,.14,.15,.16
+\note 19 $\Some a (\lin a \And \on Aa \And \on Ba \And \on Ca)$ \By .18,.17
+\note 20 $\Not \Some a (\lin a \And \on Aa \And \on Ba \And \on Ca)$ \By 3.18;.1
+\note 21 $\false$ \By .19,.20
+\note 22 $\Not(A = C)$ \By .21 H .9
+\note 23 $(A\ne C)$ \By 06.24;.22,.5,.7
+\note 24 $\Some a (\lin a \And \on Aa \And \on Ca)$ \By 2.1;.2,.4,.23
+\note 25 $(a \ident \an a (\lin a \And \on Aa \And \on Ca))$ \By S
+\note 26 $(\lin a \And \on Aa \And \on Ca)$ \By .24,.25
+\note 27 $\lin a$ \By .26
+\note 28 $\on Aa$ \By .26
+\note 29 $\on Ca$ \By .26
+\note 30 $\on Ba$ \By .28,.8
+\note 31 $\ex a$ \By 1.2;.27
+\note 32 $(\lin a \And \on Aa \And \on Ba \And \on Ca)$ \By .27,.28,.29,.30
+\note 33 $\Some a (\lin a \And \on Aa \And \on Ba \And \on Ca)$ \By .31,.32
+\note 34 $\Not\Some a (\lin a \And \on Aa \And \on Ba \And \on Ca)$ \By 3.18;.1
+\note 35 $\false$ \By .33,.34
+\note 36 $\Not(A = B)$ \By .35 H .8
+\note 37 $(A \ne B)$ \By 06.24; .36,.5,.6
+\lineb \Bye .37 H .1
+
+\prop 3.21 $(\nolin ABC \c A \ne C)$
+\lineb Proof:
+\note 1 $(\nolin ABC \c \nolin CBA $ \By 3.12
+\lined             $ \c \nolin BCA $ \By 3.10
+\lined             $ \c \nolin ACB $ \By 3.12
+\lined             $ \c  A \ne C)$ \By 3.20
+\lineb \Bye .1
+
+\prop 3.22 $(\nolin ABC \c B \ne C)$
+\lineb Proof:
+\note 1 $(\nolin ABC \c \nolin CBA $ \By 3.12
+\lined             $ \c \nolin BCA $ \By 3.10
+\lined             $ \c  B \ne C)$ \By 3.20
+\lineb \Bye .1
+
+\prop 3.23 $(\nolin ABC \c A \ne B \And A \ne C \And B \ne C)$ \By 3.20,3.21,3.22
+
+\prop 3.24 $(\pt A \And \pt B \And A \ne B \c \Some C \nolin ABC)$
+\lineb Proof:
+\note 1 $(\pt A \And \pt B \And A \ne B)$ \By G
+\note 2 $(\pt A \And \pt B)$ \By .1
+\note 3 $(C \ident \an C \Some D \Some E (\pt C \And \pt D \And \pt E \And $
+\lineb $C \ne D \And C \ne E \And D \ne E \And $
+\linec $\Not \Some a (\lin a \And \on C a \And \on D a \And \on E a)))$ \By S
+\note 4 $\Some D \Some E (\pt C \And \pt D \And \pt E \And $
+\lineb $C \ne D \And C \ne E \And D \ne E \And $
+\linec $\Not \Some a (\lin a \And \on C a \And \on D a \And \on E a))$ \By 2.4,.3 
+\note 5 $(D \ident \an D \Some E (\pt C \And \pt D \And \pt E \And $
+\lineb $C \ne D \And C \ne E \And D \ne E \And $
+\linec $\Not \Some a (\lin a \And \on C a \And \on D a \And \on E a)))$ \By S
+\note 6 $\Some E (\pt C \And \pt D \And \pt E \And $
+\lineb $C \ne D \And C \ne E \And D \ne E \And $
+\linec $\Not \Some a (\lin a \And \on C a \And \on D a \And \on E a))$ \By .4,.5
+\note 7 $(E \ident \an E (\pt C \And \pt D \And \pt E \And $
+\lineb $C \ne D \And C \ne E \And D \ne E \And $
+\linec $\Not \Some a (\lin a \And \on C a \And \on D a \And \on E a)))$ \By S
+\note 8 $(\pt C \And \pt D \And \pt E \And $
+\lineb $C \ne D \And C \ne E \And D \ne E \And $
+\linec $\Not \Some a (\lin a \And \on C a \And \on D a \And \on E a))$ \By .6,.7 
+\note 9 $(\pt C \And \pt D \And \pt E \And $
+\lineb $C \ne D \And C \ne E \And D \ne E )$ \By .8
+\note 10 $\pt C$ \By .9
+\note 11 $\pt D$ \By .9
+\note 12 $\pt E$ \By .9
+\note 13 $\ex C$ \By 1.1;.10 
+\note 14 $\ex D$ \By 1.1;.11 
+\note 15 $\ex E$ \By  1.1;.12
+\note 16 $\Not \Some a (\lin a \And \on C a \And \on D a \And \on E a)$ \By .8
+\note 17 $\Each a \Not (\lin a \And \on C a \And \on D a \And \on E a)$ \By .16 
+\note 18 $\Some a (\lin a \And \on Aa \And \on Ba)$ \By 2.1;.1
+\note 19 $(a \ident \an a (\lin a \And \on Aa \And \on Ba))$ \By S
+\note 20 $(\lin a \And \on Aa \And \on Ba)$ \By .18,.19
+\note 21 $\ex a$ \By 1.2;.20
+\note 22 $\lin a$ \By .20
+\note 23 $\Not (\lin a \And \on C a \And \on D a \And \on E a)$ \By .17,.21 
+\note 24 $\Not (\on C a \And \on D a \And \on E a)$ \By .23;.22 
+\note 25 $(\Not\on C a \Or\Not \on D a \Or\Not \on E a)$ \By .24
+
+\note 26 $\Not \on Ca$ \By G
+\note 27 $\Some b (\lin b \And \on Ab \And \on Bb\And \on Cb)$ \By G
+\note 28 $(b \ident \an b (\lin b \And \on Ab \And \on Bb\And \on Cb))$ \By S
+\note 29 $(\lin b \And \on Ab \And \on Bb\And \on Cb)$ \By .27,.28
+\note 30 $(a = b)$ \By 2.2;.1,.20,.29
+\note 31 $\on Cb$ \By .29
+\note 32 $\on Ca$ \By .30,.31
+\note 33 $\false$ \By .32,.26
+\note 34 $\Not\Some b (\lin b \And \on Ab \And \on Bb\And \on Cb)$ \By .33 H .27 
+\note 35 $(\pt A\And \pt B\And\pt C\And \Not\Some b(\lin b \And \on Ab \And \on Bb\And \on Cb))$ 
+\By .2,.10,.34
+\note 36 $\nolin ABC$ \By 3.8;.35
+\note 37 $\Some C \nolin ABC$ \By .36,.13
+\note 38 $(\Not \on Ca \c \Some C \nolin ABC)$ \By .37 H .26
+
+
+\note 39 $\Not \on Da$ \By G
+\note 40 $\Some b (\lin b \And \on Ab \And \on Bb\And \on Db)$ \By G
+\note 41 $(b \ident \an b (\lin b \And \on Ab \And \on Bb\And \on Db))$ \By S
+\note 42 $(\lin b \And \on Ab \And \on Bb\And \on Db)$ \By .40,.41
+\note 43 $(a = b)$ \By 2.2;.1,.20,.42
+\note 44 $\on Db$ \By .42
+\note 45 $\on Da$ \By .43,.44
+\note 46 $\false$ \By .45,.39
+\note 47 $\Not\Some b (\lin b \And \on Ab \And \on Bb\And \on Db)$ \By .46 H .40 
+\note 48 $(\pt A\And \pt B\And\pt D\And \Not\Some b(\lin b \And \on Ab \And \on Bb\And \on Db))$ 
+\By .2,.11,.47
+\note 49 $\nolin ABD$ \By 3.8;.48
+\note 50 $\Some D \nolin ABD$ \By .49,.14
+\note 51 $(\Not \on Da \c \Some D \nolin ABD)$ \By .50 H .39
+
+
+\note 52 $\Not \on Ea$ \By G
+\note 53 $\Some b (\lin b \And \on Ab \And \on Bb\And \on Eb)$ \By G
+\note 54 $(b \ident \an b (\lin b \And \on Ab \And \on Bb\And \on Eb))$ \By S
+\note 55 $(\lin b \And \on Ab \And \on Bb\And \on Eb)$ \By .53,.54
+\note 56 $(a = b)$ \By 2.2;.1,.20,.55
+\note 57 $\on Eb$ \By .55
+\note 58 $\on Ea$ \By .56,.57
+\note 59 $\false$ \By .58,.52
+\note 60 $\Not\Some b (\lin b \And \on Ab \And \on Bb\And \on Eb)$ \By .59 H .53 
+\note 61 $(\pt A\And \pt B\And\pt E\And \Not\Some b(\lin b \And \on Ab \And \on Bb\And \on Eb))$ 
+\By .2,.12,.60
+\note 62 $\nolin ABE$ \By 3.8;.61
+\note 63 $\Some E \nolin ABE$ \By .62,.15
+\note 64 $(\Not \on Ea \c \Some E \nolin ABE)$ \By .63 H .52
+
+\note 65 $\Some C \nolin ABC$ \By .38,.51,.64; .25
+\lineb \Bye .65 H   .1
+
+
+
+\noindent{}
+\section{The Axioms of Order}
+
+$\btw ABC$ means that $B$ is between $A$ and $C$.  Axiom II,1 is expressed
+in propositions 4.1, 4.2, 4.3, and 4.4.  Axiom II, 2 is proposition 4.5.
+Proposition 4.6 implies Axiom II, 3.  Proposition 4.7 expresses Axiom II, 4.
+
+Proposition 4.20 is Theorem 3.
+
+\prop 4.1 $(\btw ABC \c \pt A \And \pt B \And \pt C)$
+
+\prop 4.2 $(\btw ABC \c A \ne B \And A \ne C \And B \ne C)$
+
+\prop 4.3 $(\btw ABC \c \Some a (\lin a \And \on Aa \And \on Ba \And \on Ca))$ 
+
+\prop 4.4 $(\btw ABC \c \btw CBA)$
+
+\prop 4.5 $(\pt A \And \pt C \And A \ne C \c \Some B \btw ACB)$
+
+\prop 4.6 $(\btw ABC \c \Not \btw BAC)$
+
+\prop 4.7 $(\nolin ABC \And \pln \alpha \And \on A\alpha\And\on B\alpha\And \on C\alpha\And$
+\linec $\lin a \And \Each D(\pt D \And\on Da\c \on D\alpha) \And$
+\linec $\btw ADB\And \on Da \And \Not \on Ca$
+\lineb $\c \Some F(\pt F \And \on Fa \And(\btw AFC \Or \btw BFC)))$
+
+\prop 4.8 $(\btw ABC \c \pt A)$  \By 4.1
+
+\prop 4.9 $(\btw ABC \c \pt B)$  \By 4.1
+
+\prop 4.10 $(\btw ABC \c \pt C)$  \By 4.1
+
+\prop 4.11 $(\btw ABC \c A \ne B)$ \By 4.2
+
+\prop 4.12 $(\btw ABC \c A \ne C)$ \By 4.2
+
+\prop 4.13 $(\btw ABC \c B \ne C)$ \By 4.2
+
+\prop 4.14 $(\btw ABC \Iff \btw CBA)$ \By 4.4,4.4
+\linea
+
+\prop 4.15 $(\btw ABC \c \Not \btw ACB)$ 
+\linea Proof:
+\note 1 $(\btw ABC \c \btw CBA$ \By 4.4
+\linec $ \c \Not \btw BCA  $ \By 4.6
+\linec $ \c \Not \btw ACB )$ \By 4.14
+\lineb \Bye .1
+
+\prop 4.16 $(\pln \alpha \And \on A\alpha \And \on B\alpha \And \btw ABC
+\c \on C\alpha)$
+\linea Proof:
+\note 1 $\pln\alpha$ \By G
+\note 2 $\on A\alpha $ \By G
+\note 3 $\on B \alpha $ \By G
+\note 4 $\btw ABC$ \By G
+\note 5 $\pt A $ \By 4.8;.4
+\note 6 $\pt B $ \By 4.9;.4
+\note 7 $\pt C $ \By 4.10;.4
+\note 8 $\Some a(\lin a\And \on Aa \And \on Ba \And \on Ca)$ \By 4.3;.4
+\note 9 $(a \ident \an a(\lin a\And \on Aa \And \on Ba \And \on Ca))$ \By S
+\note 10 $(\lin a\And \on Aa \And \on Ba \And \on Ca)$ \By .9,.8
+\note 11 $\lin a$ \By .10
+\note 12 $\on Aa$ \By .10
+\note 13 $\on Ba$ \By .10
+\note 14 $\on Ca$ \By .10
+\note 15 $(A \ne B)$ \By 4.11;.4
+\note 16 $\on C\alpha$ \By 2.8;.5,.6,.15,.11,.12,.13,.1,.2,.3,.7,.14
+\lineb \Bye .16 H .1,.2,.3,.4
+
+\prop 4.17 $(\pln \alpha \And \on A\alpha \And \on C\alpha \And \btw ABC
+\c \on B\alpha)$
+\linea Proof:
+\note 1 $\pln\alpha$ \By G
+\note 2 $\on A\alpha $ \By G
+\note 3 $\on C \alpha $ \By G
+\note 4 $\btw ABC$ \By G
+\note 5 $\pt A $ \By 4.8;.4
+\note 6 $\pt C $ \By 4.10;.4
+\note 7 $\pt B $ \By 4.9;.4
+\note 8 $\Some a(\lin a\And \on Aa \And \on Ba \And \on Ca)$ \By 4.3;.4
+\note 9 $(a \ident \an a(\lin a\And \on Aa \And \on Ba \And \on Ca))$ \By S
+\note 10 $(\lin a\And \on Aa \And \on Ba \And \on Ca)$ \By .9,.8
+\note 11 $\lin a$ \By .10
+\note 12 $\on Aa$ \By .10
+\note 13 $\on Ba$ \By .10
+\note 14 $\on Ca$ \By .10
+\note 15 $(A \ne C)$ \By 4.12;.4
+\note 16 $\on B\alpha$ \By 2.8;.5,.6,.15,.11,.12,.13,.1,.2,.3,.7,.14
+\lineb \Bye .16 H .1,.2,.3,.4
+\linea
+
+\prop 4.18 $(\lin a \And \on A a \And \on Ba \And \btw ABC
+\c \on Ca)$
+\linea Proof:
+\note 1 $\lin a$ \By G
+\note 2 $\on Aa $ \By G
+\note 3 $\on Ba $ \By G
+\note 4 $\btw ABC$ \By G
+\note 5 $\pt A $ \By 4.8;.4
+\note 6 $\pt B $ \By 4.9;.4
+\note 7 $\Some b(\lin b\And \on Ab \And \on Bb \And \on Cb)$ \By 4.3;.4
+\note 8 $(b \ident \an b(\lin b\And \on Ab \And \on Bb \And \on Cb))$ \By S
+\note 9 $(\lin b\And \on Ab \And \on Bb \And \on Cb)$ \By .8,.7
+\note 10 $\lin b$ \By .9
+\note 11 $\on Ab$ \By .9
+\note 12 $\on Bb$ \By .9
+\note 13 $\on Cb$ \By .9
+\note 14 $(A \ne B)$ \By 4.11;.4
+\note 15 $(a = b)$ \By 2.2;.5,.6,.14,.1,.10,.2,.11,.3,.12
+\note 16 $\on C a$ \By .15,.13 
+\lineb \Bye .16 H .1,.2,.3,.4
+
+
+\prop 4.19 $(\lin a \And \on A a \And \on Ca \And \btw ABC
+\c \on Ba)$
+\linea Proof:
+\note 1 $\lin a$ \By G
+\note 2 $\on Aa $ \By G
+\note 3 $\on Ca $ \By G
+\note 4 $\btw ABC$ \By G
+\note 5 $\pt A $ \By 4.8;.4
+\note 6 $\pt C $ \By 4.10;.4
+\note 7 $\Some b(\lin b\And \on Ab \And \on Bb \And \on Cb)$ \By 4.3;.4
+\note 8 $(b \ident \an b(\lin b\And \on Ab \And \on Bb \And \on Cb))$ \By S
+\note 9 $(\lin b\And \on Ab \And \on Bb \And \on Cb)$ \By .8,.7
+\note 10 $\lin b$ \By .9
+\note 11 $\on Ab$ \By .9
+\note 12 $\on Bb$ \By .9
+\note 13 $\on Cb$ \By .9
+\note 14 $(A \ne C)$ \By 4.12;.4
+\note 15 $(a = b)$ \By 2.2;.5,.6,.14,.1,.10,.2,.11,.3,.13
+\note 16 $\on B a$ \By .15,.12 
+\lineb \Bye .16 H .1,.2,.3,.4
+
+\noindent{}{\bf{Theorem 3}}
+
+\prop 4.20 $(\pt A \And \pt C \And A \ne C \c \Some D \btw ADC)$
+\lineb Proof:
+\note 1 $\pt A$ \By G
+\note 2 $\pt C$ \By G
+\note 3 $(A \ne C)$ \By G
+\note 4 $\ex C$ \By 1.1;.2
+\note 5 $\Some E \nolin ACE$ \By 3.24;.1,.2,.3
+\note 6 $(E \ident \an E \nolin ACE)$ \By S
+\note 7 $\nolin ACE$ \By .5,.6
+\note 8 $(A \ne E)$ \By 3.21;.7
+\note 9 $\pt E$ \By 3.17;.7
+\note 10 $\ex E$ \By 1.1;.9
+\note 11 $\Some F \btw AEF$ \By 4.5; .1,.9,.8
+\note 12 $(F \ident \an F \btw AEF)$ \By S
+\note 13 $\btw AEF$ \By .11,.12
+\note 14 $\Some a (\lin a \And \on Aa \And \on Ea \And \on Fa)$ \By 4.3; .13
+\note 15 $(a \ident \an a (\lin a \And \on Aa \And \on Ea \And \on Fa))$ \By S 
+\note 16 $(\lin a \And \on Aa \And \on Ea \And \on Fa)$ \By .14,.15
+\note 17 $(\lin a \And \on Aa \And \on Fa)$ \By .16
+\note 18 $(\lin a \And \on Ea \And \on Fa)$ \By .16
+\note 19 $(E \ne F)$  \By 4.2;.13
+\note 20 $(F \ne E)$ \By 06.26;.19 
+\note 21 $(A \ne F)$ \By 4.2 ;.13
+\note 22 $\pt F$ \By 4.1;.13
+\note 23 $\ex F$ \By 1.1;.22
+\note 24 $(F \ident C)$ \By G 
+\note 25 $(\lin a \And \on Aa \And \on Ea \And \on Ca)$ \By .16,.24
+\note 26 $\Not\nolin ACE$  \By 3.19;.25
+\note 27 $\false$ \By .7,.26
+\note 28 $\Not(F \ident C)$  \By .27 H .24
+\note 29 $(F\ne C)$ \By 06.31;.28, .23,.4
+\note 30 $\Some c(\lin c \And \on Ac \And \on Fc \And \on Cc)$ \By G
+\note 31 $(c\ident \an c(\lin c \And \on Ac \And \on Fc \And \on Cc))$ \By S
+\note 32 $(\lin c \And \on Ac \And \on Fc \And \on Cc)$ \By .30,.31
+\note 33 $(\lin c \And \on Ac \And \on Fc)$ \By .32
+\note 34 $(a = c)$ \By 2.2; .1,.22,.21,.17,.33
+\note 35 $(\lin c \And \on Ac \And \on Ec \And \on Fc)$ \By .16,.34
+\note 36 $(\lin c \And \on Ac \And \on Ec )$ \By .35
+\note 37 $\on Cc$ \By .32
+\note 38 $(\lin c \And \on Ac \And \on Ec \And \on Cc)$ \By .36,.37
+\note 39 $\ex c$ \By 1.2;.36
+\note 40 $\Some c(\lin c \And \on Ac \And \on Ec \And \on Cc)$ \By .38,.39
+\note 41 $\Not\Some c(\lin c \And \on Ac \And \on Ec \And \on Cc)$ \By 3.18; .7
+\note 42 $\false$ \By .40,.41
+\note 43 $\Not \Some c(\lin c \And \on Ac \And \on Fc \And \on Cc)$ \By .42 H .30
+\note 44 $\nolin AFC$ \By 3.8;.43,.1,.22,.2
+\note 45 $\Some G \btw FCG$ \By 4.5;.22,.2,.29
+\note 46 $(G \ident \an G \btw FCG)$ \By S
+\note 47 $\btw FCG$ \By .45,.46
+\note 48 $(F \ne G)$ \By 4.2;.47
+\note 49 $\Some d (\lin d \And \on Fd \And \on Cd \And \on Gd)$ \By 4.3;.47
+\note 50 $(d \ident \an d (\lin d \And \on Fd \And \on Cd \And \on Gd))$ \By S
+\note 51 $(\lin d \And \on Fd \And \on Cd \And \on Gd)$ \By .49,.50
+\note 52 $(\lin d \And \on Cd \And \on Gd)$ \By .51
+\note 53 $(\lin d \And \on Fd)$ \By .51
+\note 54 $\pt G$ \By 4.1;.47
+\note 55 $\ex G$ \By 1.1;.54
+\note 56 $(G \ident E)$ \By G
+\note 57 $(\lin a \And \on Aa \And \on Ga \And \on Fa)$ \By .16,.56
+\note 58 $(\lin a \And \on Ga \And \on Fa)$ \By .57
+\note 59 $(\lin d \And \on Fd \And \on Gd)$ \By .51
+\note 60 $(a = d)$ \By 2.2;.22,.54,.59,.58,.48
+\note 61 $(\lin a \And \on Fa \And \on Ca \And \on Ga)$ \By .51,.60
+\note 62 $\on Ca$ \By .61
+\note 63 $(\lin a \And \on Fa \And \on Aa \And \on Ca)$ \By .62,.17
+\note 64 $\ex a$ \By 1.2;.16
+\note 65 $\Some a(\lin a \And \on Fa \And \on Aa \And \on Ca)$ \By .63,.64
+\note 66 $\Not\Some a(\lin a \And \on Fa \And \on Aa \And \on Ca)$ \By 3.18;.44
+\note 67 $\false$  \By .65,.66
+\note 68 $\Not (G \ident E)$ \By .67 H .56
+\note 69 $(G \ne E)$ \By  06.31;.68,.10,.55 
+\note 70 $\Some b (\lin b \And \on Gb \And \on Eb)$ \By 2.1; .54,.9,.69
+\note 71 $(b \ident \an b (\lin b \And \on Gb \And \on Eb))$ \By S
+\note 72 $(\lin b \And \on Gb \And \on Eb)$ \By .70,.71 
+\note 73 $\lin b$ \By .72
+\note 74 $\on C d$ \By .51
+\note 75 $(C \ne G)$ \By 4.2;.47
+\note 76 $\on Gb$ \By .72
+\note 77 $\on Eb$ \By .72
+
+\note 78 $(b=d)$ \By G 
+\note 79 $\on Ed$ \By .78,.77
+\note 80 $(a = d)$ \By 2.2;.22,.9,.18,.20,.53,.79
+\note 81 $\on Ca $ \By .74,.80
+\note 82 $(\lin a \And \on Fa \And \on Aa \And \on Ca)$ \By .81,.17
+\note 83 $\ex a$ \By .80
+\note 84 $\Some a(\lin a \And \on Fa \And \on Aa \And \on Ca)$ \By .82,.83
+\note 85 $\Not\Some a(\lin a \And \on Fa \And \on Aa \And \on Ca)$ \By 3.18;.44
+\note 86 $\false$ \By .84,.85
+\note 87 $\Not(b = d)$ \By .86 H .78
+
+\note 88 $\on Cb$ \By G
+\note 89 $(b=d)$ \By 2.2;.2,.54,.75,.73,.52,.76,.88
+\note 90 $\on Ed$ \By .89,.77
+\note 91 $(a = d)$ \By 2.2;.22,.9,.18,.20,.53,.90
+\note 92 $\on Ca $ \By .74,.91
+\note 93 $(\lin a \And \on Fa \And \on Aa \And \on Ca)$ \By .92,.17
+\note 94 $\ex a$ \By .91
+\note 95 $\Some a(\lin a \And \on Fa \And \on Aa \And \on Ca)$ \By .93,.94
+\note 96 $\Not\Some a(\lin a \And \on Fa \And \on Aa \And \on Ca)$ \By 3.18;.44
+\note 97 $\false$ \By .95,.96
+
+\note 98 $\Not\on Cb$ \By .97 H .88
+\note 99 $\Some\alpha(\pln\alpha\And\on A\alpha\And\on F\alpha\And\on C\alpha)$ \By 3.9;.44
+\note 100 $(\alpha\ident\an\alpha (\pln\alpha\And\on A\alpha\And\on F\alpha\And\on C\alpha))$ \By S
+\note 101 $(\pln\alpha\And\on A\alpha\And\on F\alpha\And\on C\alpha)$ \By .99,.100
+\note 102 $\pln\alpha$ \By .101
+\note 103 $\on A\alpha$ \By .101
+\note 104 $\on F\alpha$ \By .101
+\note 105 $\on C\alpha$ \By .101
+\note 106 $\on Ea$ \By .16
+\note 107 $\on E\alpha$ \By 2.8;.1,.22,.21,.17,.102,.103,.104,.9,.106
+\note 108 $(F \ne C)$  \By 4.2;.47
+\note 109 $\on G\alpha$ \By 2.8;.22,.2,.108, .51,.102,.104,.105,.54
+\note 110 $(\pt H \And \on Hb)$ \By G
+\note 111 $\on H\alpha$ \By 2.8;.9,.54,.69,.107,.109,.110,.72,.102
+\note 112 $(\pt H \And \on Hb \c \on  H\alpha)$ \By .111 H .110
+\note 113 $\Each H (\pt H \And \on Hb\c\on H\alpha)$ \By  .112 U
+\note 114 $\on Eb$ \By .72
+\note 115 $\Some D(\pt D\And\on Db\And(\btw ADC\Or \btw FDC))$\By 4.7;.44,.101,.73,.113,.13,.114,.98
+\note 116 $(D \ident \an D(\pt D\And \on Db \And(\btw ADC \Or \btw FDC)))$\By S
+\note 117  $(\pt D\And \on Db \And(\btw ADC \Or \btw FDC))$\By .115,.116
+\note 118  $(\btw ADC \Or \btw FDC)$\By .117
+\note 119 $\on Db$ \By .117
+\note 120 $\pt D$ \By .117
+\note 121 $\ex D$  \By 1.1;.120 
+\note 122 $\btw FDC$ \By G
+\note 123 $\Some c(\lin c\And \on Fc \And \on Dc\And\on Cc)$\By 4.3;.122
+\note 124 $(c \ident \an c(\lin c\And \on Fc \And \on Dc\And\on Cc))$ \By S 
+\note 125  $(\lin c\And \on Fc \And \on Dc\And\on Cc)$ \By .123,.124 
+\note 126 $(\lin c \And \on Fc \And \on Cc)$ \By .125
+\note 127 $(\lin d \And \on Fd \And \on Cd)$ \By .51
+\note 128 $(F \ne C)$ \By 4.2;.122
+\note 129 $(c = d)$ \By 2.2;.2,.22,.126,.127,.128
+\note 130 $(\lin d\And \on Fd \And \on Dd\And\on Cd)$ \By .129,.125
+\note 131 $\on Gd$ \By .51
+\note 132 $(G \ident D)$ \By G
+\note 133 $\btw FGC$ \By .122,.132
+\note 134 $\Not \btw FCG$ \By 4.15;.133
+\note 135 $\false$ \By .47,.134
+\note 136 $\Not(G\ident D)$ \By .135 H .132
+\note 137 $(G \ne D)$ \By 06.31; .136,.55,.121
+\note 138 $(\lin d \And \on Dd)$ \By .130
+\note 139 $(b = d)$ \By 2.2;.73,.76,.131,.138,.119,.54,.137,.120
+
+\note 140 $\false$  \By .139,.87
+\note 141 $\Not\btw FDC$ \By .140 H .122
+\note 142 $\btw ADC$ \By .118;.141
+\note 143 $\Some D\btw ADC$  \By .142,.121
+\lineb \Bye .143 H .1,.2,.3
+
+
+\noindent{}{\bf{Theorem 4}}
+
+\prop 4.21 $(\pt A \And \pt B \And \pt C \And A\ne B\And A\ne C\And B\ne C\And$
+\lineb $\lin a \And \on Aa\And \on Ba \And \on Ca\And$
+$\Not \btw BAC \And\Not \btw BCA$
+\linec $\c \btw ABC)$
+\linea Proof:
+\note 1 $(\pt A \And \pt B \And \pt C \And A\ne B\And A\ne C\And B\ne C\And$
+\lineb $\lin a \And \on Aa\And \on Ba \And \on Ca\And$
+$\Not \btw BAC \And\Not \btw BCA)$ \By G
+\note 2 $(\pt A\And \pt C \And A\ne C)$ \By .1
+\note 3 $\pt A$ \By .1
+\note 4 $\pt B$ \By .1
+\note 5 $\pt C$ \By .1
+\note 6 $(A \ne B)$ \By .1
+\note 7 $(A \ne C)$  \By .1
+\note 8 $(B \ne C)$ \By .1
+\note 9 $\lin a$ \By .1
+\note 10 $\on Aa$  \By .1
+\note 11 $\on Ba$ \By .1
+\note 12 $\on Ca$ \By .1
+\note 13 $\Not \btw BAC$ \By .1
+\note 14 $\Not \btw BCA$ \By .1
+\note 15 $\ex A$ \By 1.1;.3
+\note 16 $\ex B$ \By 1.1;.4
+\note 17 $\ex C$ \By 1.1;.5
+\note 18 $\ex a$ \By 1.2;.9
+\note 19 $\Some D \nolin ACD$ \By 3.24;.2
+\note 20 $(D \ident \an D \nolin ACD)$ \By S
+\note 21 $\nolin ACD$ \By .19,.20
+\note 22 $\pt D$ \By 3.17;.21
+\note 23 $\ex D$ \By 1.1;.22
+\note 24 $(\lin a \And \on Aa \And \on Ca)$ \By .1
+\note 25 $\on Da$ \By G
+\note 26 $\ex a$ \By 1.2;.24
+\note 27 $(\lin a \And \on Aa \And \on Ca \And \on Da)$ \By .24,.25
+\note 28 $\Some a (\lin a \And \on Aa \And \on Ca \And \on Da)$ \By .26,.27
+\note 29 $\Not\Some a (\lin a \And \on Aa \And \on Ca \And \on Da)$ \By 3.18;.21 
+\note 30 $\false$ \By .29,.28
+\note 31 $\Not \on Da$ \By .30 H .25
+\note 32 $\on Ba$ \By .1
+\note 33 $(B \ident D)$ \By G
+\note 34 $\on Da$ \By .32,.33
+\note 35 $\false$ \By .31,.34
+\note 36 $\Not(B\ident D)$ \By .35 H .33
+\note 37 $(B\ne D)$ \By 06.31;.16,.23,.36
+\note 38 $(\pt B \And \pt D \And B\ne D)$ \By .37,.22,.4
+\note 39 $\Some G \btw BDG$ \By 4.5;.38
+\note 40 $(G \ident \an G \btw BDG)$ \By S
+\note 41 $\btw BDG$ \By .39,.40
+\note 42 $\pt G$ \By 4.10;.41
+\note 43 $\ex G$ \By 1.1;.42
+\note 44 $\Some\alpha(\pln\alpha\And\on A\alpha\And\on C\alpha\And\on D\alpha)$ \By 3.9;.21
+\note 45 $(\alpha \ident\an\alpha (\pln\alpha\And\on A\alpha\And\on C\alpha\And\on D\alpha))$\By S
+\note 46 $(\pln\alpha\And\on A\alpha\And\on C\alpha\And\on D\alpha)$ \By .44,.45
+\note 47 $\pln \alpha$ \By .46
+\note 48 $\on A\alpha$\By .46
+\note 49 $\on C\alpha$ \By .46
+\note 50 $\on B\alpha $ \By 2.8;.3,.5,.7,.9,.10,.12,.47,.48,.49,.4,.11
+\note 51 $\on D\alpha$ \By .46
+\note 52 $\on G\alpha$  \By 4.16;.47,.50,.51,.41
+
+\note 53 $\Some c(\lin c\And \on Bc \And \on Gc \And \on Cc)$ \By G
+\note 54 $(c \ident \an c(\lin c\And \on Bc \And \on Gc \And \on Cc))$ \By S
+\note 55 $(\lin c\And \on Bc \And \on Gc \And \on Cc)$ \By .54,.53 
+\note 56 $(\lin c\And \on Bc \And \on Gc )$ \By .55
+\note 57 $\on Dc$ \By 4.19;.56,.41
+\note 58 $(\lin c \And \on Bc \And \on Cc)$ \By .55
+\note 59 $(\lin c \And \on Cc)$ \By .58
+
+\note 60 $(a  = c)$ \By 2.2;.58,.8,.4,.5,.11,.12,.9
+\note 61 $\on Ac$ \By .60,.10
+\note 62 $\Not\nolin ACD$ \By 3.19;.61,.57,.59
+\note 63 $\false$ \By .21,.62
+\note 64 $\Not \Some c(\lin c\And \on Bc \And \on Gc \And \on Cc)$ \By .63 H .53
+\note 65 $\nolin BGC$ \By 3.8;.64,.4,.5,.42
+
+\note 66 $(A \ne D)$ \By 3.21;.21
+\note 67 $(\pt A \And \pt D \And A\ne D)$ \By .22,.3,.66
+\note 68 $\Some d(\lin d\And\on Ad \And\on Dd)$ \By 2.1;.67 
+\note 69 $(d\ident\an d(\lin d\And\on Ad \And\on Dd))$  \By S
+\note 70 $(\lin d\And\on Ad \And\on Dd)$   \By .68,.69
+\note 71 $\lin d$ \By .70
+\note 72 $\on Ad $ \By .70
+\note 73 $\on Dd$ \By .70
+\note 74 $\Each F(\pt F \And \on F d \c \on F\alpha)$ \By 2.13;.67,.70,.47,.48,.51
+\note 75 $\on Cd$ \By G
+\note 76 $\Not\nolin ACD$ \By 3.19;.70,.75
+\note 77 $\false$ \By .76,.21
+\note 78 $\Not\on Cd$ \By .77 H .75
+\note 79 $\Some E(\pt E\And\on Ed\And(\btw BEC\Or\btw GEC))$ 
+\lined \By 4.7;.65,.47,.50,.52,.49,.71,.74,.41,.73,.78
+\note 80 $(E\ident \an E(\pt E\And\on Ed\And(\btw BEC\Or\btw GEC)))$ \By S
+\note 81 $(\pt E\And\on Ed\And(\btw BEC\Or\btw GEC))$ \By .79,.80
+\note 82 $\pt E$ \By .81
+\note 83 $\ex E$ \By 1.1;.82
+\note 84 $\on Ed$ \By .81
+\note 85 $(\btw BEC\Or\btw GEC)$ \By .81
+\note 86 $\btw BEC$ \By G
+\note 87 $\on Ea$ \By 4.19;.9,.86,.11,.12
+\note 88 $(A \ident E)$ \By G
+\note 89 $\btw BAC$ \By .88,.86
+\note 90 $\false$ \By .89,.13
+\note 91 $\Not(A\ident E)$\By .90 H .88
+\note 92 $(A \ne E)$ \By 06.31;.91,.15,.83
+\note 93 $(d = a)$ \By 2.2;.3,.82,.92,.9,.71,.72,.84,.10,.87
+\note 94 $\on Da$ \By .73,.93
+\note 95 $\false$ \By .31,.94
+\note 96 $\Not\btw BEC$ \By .95 H .86
+\note 97 $\btw GEC$ \By .85;.96
+
+
+
+
+
+\note 98 $\Some c(\lin c\And \on Bc \And \on Gc \And \on Ac)$ \By G
+\note 99 $(c \ident \an c(\lin c\And \on Bc \And \on Gc \And \on Ac))$ \By S
+\note 100 $(\lin c\And \on Bc \And \on Gc \And \on Ac)$ \By .99,.98 
+\note 101 $(\lin c\And \on Bc \And \on Gc )$ \By .100
+\note 102 $\on Dc$ \By 4.19;.101,.41
+\note 103 $(\lin c \And \on Bc \And \on Ac)$ \By .100
+\note 104 $(\lin c \And \on Ac)$ \By .103
+
+\note 105 $(a  = c)$ \By 2.2;.103,.6,.4,.3,.11,.10,.9
+\note 106 $\on Cc$ \By .105,.12
+\note 107 $\Not\nolin ACD$ \By 3.19;.106,.102,.104
+\note 108 $\false$ \By .21,.107
+\note 109 $\Not \Some c(\lin c\And \on Bc \And \on Gc \And \on Ac)$ \By .108 H .98
+\note 110 $\nolin BGA$ \By 3.8;.109,.4,.3,.42
+
+\note 111 $(C \ne D)$ \By 3.22;.21
+\note 112 $(\pt C \And \pt D \And C\ne D)$ \By .22,.5,.111
+\note 113 $\Some b(\lin b\And\on Cb \And\on Db)$ \By 2.1;.112 
+\note 114 $(b\ident\an b(\lin b\And\on Cb \And\on Db))$  \By S
+\note 115 $(\lin b\And\on Cb \And\on Db)$   \By .113,.114
+\note 116 $\lin b$ \By .115
+\note 117 $\on Cb $ \By .115
+\note 118 $\on Db$ \By .115
+\note 119 $\Each F(\pt F \And \on F b \c \on F\alpha)$ \By 2.13;.112,.115,.47,.49,.51
+\note 120 $\on Ab$ \By G
+\note 121 $\Not\nolin ACD$ \By 3.19;.115,.120
+\note 122 $\false$ \By .21,.121
+\note 123 $\Not\on Ab$ \By .122 H .120
+\note 124 $\Some F(\pt F\And\on Fb\And(\btw BFA\Or\btw GFA))$ 
+\lined \By 4.7;.110,.47,.48,.50,.52,.116,.119,.41,.118,.123
+\note 125 $(F\ident \an F(\pt F\And\on Fb\And(\btw BFA\Or\btw GFA)))$ \By S
+\note 126 $(\pt F\And\on Fb\And(\btw BFA\Or\btw GFA))$ \By .124,.125
+\note 127 $\pt F$ \By .126
+\note 128 $\ex F$ \By 1.1;.127
+\note 129 $\on Fb$ \By .126
+\note 130 $(\btw BFA\Or\btw GFA)$ \By .126
+\note 131 $\btw BFA$ \By G
+
+\note 132 $\on Fa$ \By 4.19;.9,.131,.11,.10
+\note 133 $(C \ident F)$ \By G
+\note 134 $\btw BCA$ \By .133,.131
+\note 135 $\false$ \By .134,.14
+\note 136 $\Not(C\ident F)$\By .135 H .133
+\note 137 $(C \ne F)$ \By 06.31;.136,.17,.128
+\note 138 $(b = a)$ \By 2.2;.5,.127,.137,.9,.116,.117,.129,.12,.132
+\note 139 $\on Da$ \By .118,.138
+\note 140 $\false$ \By .31,.139
+\note 141 $\Not\btw BFA$ \By .140 H .131
+\note 142 $\btw GFA$ \By .130;.141
+\note 143 $\btw AFG$ \By 4.4;.142
+\note 144 $\on F\alpha$ \By 4.17;.52,.143,.47,.48
+\note 145 $\btw GEC$ \By .97
+\note 146 $\on E\alpha$ \By 4.17;.49,.52,.145,.47
+\note 147 $\Some c (\lin c \And \on Ac \And \on Ec \And \on Gc)$ \By G
+\note 148 $(c \ident \an c (\lin c \And \on Ac \And \on Ec \And \on Gc))$ \By S
+\note 149 $(\lin c \And \on Ac \And \on Ec \And \on Gc)$ \By .147,.148 
+\note 150 $\on Cc$ \By 4.18;.149,.97
+\note 151 $(\lin  c \And \on Ac)$ \By .149
+\note 152 $(\lin c \And \on Ac \And \on Cc)$ \By .151,.150
+\note 153 $(a  = c)$\By 2.2;.3,.5,.7,.9,.10,.12,.152
+\note 154 $\on Bc$  \By .153,.11
+\note 155 $(\lin c \And \on Gc)$\By .149
+\note 156 $(\lin c \And \on Bc \And \on Gc \And \on Cc)$ \By .155,.154,.150
+\note 157 $\Not\nolin BGC$ \By 3.19;.156
+\note 158 $\false$ \By .157,.65
+\note 159 $\Not\Some c (\lin c \And \on Ac \And \on Ec \And \on Gc)$ \By .158 H .147
+\note 160 $\nolin AEG$ \By 3.8;.3,.42,.82,.159
+\note 161 $\nolin GEA$ \By 3.13;.160
+\note 162 $\nolin EGA$ \By 3.11;.161
+\note 163 $\nolin AGE$ \By 3.13;.162
+
+\note 164 $(C \ident F)$ \By G
+\note 165 $\btw GCA$ \By .142,.164
+\note 166 $\btw ACG$ \By 4.4;.165
+\note 167 $\on Ga$ \By 4.18; .166,.9,.10,.12
+\note 168 $(\lin a \And \on Ga \And \on Ca \And \on Ba)$ \By .167,.11,.12,.9
+\note 169 $\Not\nolin BGC$ \By 3.19; .168
+\note 170 $\false$ \By .65,.169
+\note 171 $\Not(C\ident F)$ \By .170 H .164
+\note 172 $(C \ne F)$ \By 06.31; .171,.17,.128
+
+\note 173 $\Some f (\lin f \And \on Cf \And \on Ff)$ \By 2.1;.172,.5,.127
+\note 174 $(f \ident \an f (\lin f \And \on Cf \And \on Ff))$ \By S
+\note 175 $ (\lin f \And \on Cf \And \on Ff)$ \By .173,.174
+\note 176 $\lin f$ \By .175
+\note 177 $\on Ff$ \By .175
+\note 178 $\on Cf$ \By .175
+\note 179 $\on Ef$ \By G
+\note 180 $\btw CEG$ \By 4.4;.145
+\note 181 $\btw GFA$ \By 4.4;.143
+\note 182 $\on Gf$ \By 4.18; .176, .178,.179,.180
+\note 183 $\on Af$ \By 4.18;.176,.182,.177,.181
+\note 184 $\Not\nolin AGE $\By 3.19;.176,.183,.182,.179
+\note 185 $\false $\By .163,.184
+\note 186 $\Not\on Ef$ \By .185 H .179
+\note 187 $\Each H(\pt H \And \on Hf \c \on H\alpha)$ 
+\linee \By 2.13;.5,.127 ,.172,.175,.47,.49,.144
+\note 188 $\Some H(\pt H\And\on Hf\And(\btw AHE\Or\btw GHE))$ 
+\linee \By 4.7;.163,.47,.48,.146,.52,.176,.187,.143,.177,.186
+\note 189 $(H \ident \an H(\pt H\And\on Hf\And(\btw AHE\Or\btw GHE)))$  \By S
+\note 190 $(\pt H\And\on Hf\And(\btw AHE\Or\btw GHE))$ \By .188,.189 
+\note 191 $\pt H$ \By .190
+\note 192 $\on Hf$ \By .190
+\note 193 $(\btw AHE \Or \btw GHE)$ \By .190
+\note 194 $\ex H$ \By 1.1;.191
+\note 195 $\btw GHE $ \By G
+\note 196 $\Some g (\lin g \And \on Gg \And \on Hg \And \on Eg)$ \By 4.3;.195
+\note 197 $(g \ident \an g (\lin g \And \on Gg \And \on Hg \And \on Eg))$ \By S
+\note 198 $(\lin g \And \on Gg \And \on Hg \And \on Eg)$ \By .196,.197
+\note 199 $\lin g$ \By .198
+\note 200 $\on Gg$ \By .198
+\note 201 $\on Hg$ \By .198
+\note 202 $\on Eg$  \By .198
+\note 203 $\on Cg$ \By 4.18;.199,.145,.200,.202
+\note 204 $(C \ident H)$ \By G
+\note 205 $\btw GCE$ \By .195,.204
+\note 206 $\Not \btw GEC$ \By 4.15;.205
+\note 207 $\false$ \By .145,.206
+\note 208 $\Not(C\ident H)$ \By .207 H .204
+\note 209 $(C \ne H)$ \By 06.31;.208,.17,.194 
+\note 210 $(g = f)$ \By 2.2;.5,.191,.209,.199,.176,.203,.201,.192,.178
+\note 211 $\on Fg$ \By .210,.177
+\note 212 $\on Ag$ \By 4.18;.199,.142,.211,.200
+\note 213 $\Not\nolin AGE$ \By 3.19;.199,.212,.202,.200
+\note 214 $\false$ \By .213,.163
+
+\note 215 $\Not \btw GHE$  \By .214 H .195
+\note 216 $\btw AHE$ \By .193;.215
+
+\note 217 $(A \ne E)$  \By 4.12;.216
+\note 218 $\Some j (\lin j \And \on Aj \And \on Hj \And  \on Ej)$ \By 4.3;.216
+\note 219 $(j \ident \an j (\lin j \And \on Aj \And \on Hj \And  \on Ej))$ \By S
+\note 220 $(\lin j \And \on Aj \And \on Hj \And  \on Ej)$ \By .218,.219
+\note 221 $\lin j$  \By .220
+\note 222 $\on Aj$ \By .220
+\note 223 $\on Hj$ \By .220
+\note 224 $\on Ej$ \By .220
+\note 225 $(j = d)$ \By 2.2;.3,.82,.217,.71,.221,.222,.224,.72,.84
+\note 226 $\on Hd$ \By .225,.223
+\note 227 $(b = f)$ \By 2.2;.5,.127,.172,.116,.176,.117,.129,.177,.178
+\note 228 $\on Hb$ \By .227,.192
+\note 229 $\on Ad$ \By .222,.225
+\note 230 $(b \ident d)$ \By G
+\note 231 $\on Ab$ \By .230,.229
+\note 232 $\Not\nolin ACD$ \By 3.19;.116,.231,.117,.118
+\note 233 $\false$ \By .21,.232
+\note 234 $\Not(b\ident d)$ \By .233 H .230
+\note 235 $\ex b$ \By 1.2;.116
+\note 236 $\ex d$ \By 1.2;.71
+\note 237 $(b \ne d)$ \By 06.31;.234,.235,.236
+\note 238 $(H = D)$ \By 3.1;.116,.71,.237,.191,.22,.228,.226,.73,.118
+\note 239 $\btw ADE$ \By .238,.216
+\note 240 $\Some c(\lin c \And \on Ac \And \on Ec \And \on Cc)$ \By G
+\note 241 $(c \ident \an c(\lin c \And \on Ac \And \on Ec \And \on Cc))$ \By S
+\note 242 $(\lin c \And \on Ac \And \on Ec \And \on Cc)$ \By .240,.241 
+\note 243 $\lin c$ \By .242
+\note 244 $\on Ac$ \By .242
+\note 245 $\on Ec$ \By .242
+\note 246 $\on Cc$ \By .242
+\note 247 $\btw CEG$ \By 4.4;.97
+\note 248 $\on Gc$ \By 4.18;.247,.245,.246,.243
+\note 249 $\Not\nolin AEG$ \By 3.19;.243,.244,.245,.248
+\note 250 $\false$ \By .160,.249
+\note 251 $\Not\Some c(\lin c \And \on Ac \And \on Ec \And \on Cc)$ \By .250 H .240
+\note 252 $\nolin AEC$ \By 3.8;.251,.3,.5,.82
+\note 253 $(D \ne G)$ \By 4.13;.41
+\note 254 $\Some k (\lin k \And \on Gk \And \on Dk)$ \By 2.1;.42,.22,.253
+\note 255 $(k \ident \an k(\lin k \And \on Gk \And \on Dk))$ \By S
+\note 256 $(\lin k \And \on Gk \And \on Dk)$ \By .255,.254
+\note 257 $\lin k$ \By .256
+\note 258 $\ex k$ \By 1.2;.257
+\note 259 $\on Gk$ \By .256
+\note 260 $\on Dk$ \By .256
+\note 261 $\Each F(\pt F \And \on Fk \c \on F\alpha)$
+\linea \By 2.13;.42,.22, .253,.257,.259,.260,.47,.51,.52
+\note 262 $\btw GDB$ \By 4.4;.41
+\note 263 $\on Bk$ \By 4.18;.257,.259,.260,.262
+\note 264 $\on Ck$ \By G
+\note 265 $\Not\nolin BGC$ \By 3.19;.257,.263,.259,.264
+\note 266 $\false$ \By .65,.265
+\note 267 $\Not\on Ck$  \By .266 H .264
+\note 268 $\Some J(\pt J\And\on Jk\And(\btw AJC\Or\btw EJC))$ 
+\linea \By 4.7;.252,.47,.48,.146,.49,.257,.261,.239,.260,.267
+\note 269 $(J \ident \an J(\pt J\And\on Jk\And(\btw AJC\Or\btw EJC)))$ \By S
+\note 270 $(\pt J\And\on Jk\And(\btw AJC\Or\btw EJC))$ \By .269,.268
+\note 271 $\pt J$ \By .270
+\note 272 $\ex J$ \By 1.1;.271
+\note 273 $\on Jk$ \By .270
+\note 274 $(\btw AJC \Or \btw EJC)$ \By .270
+\note 275 $\Some l (\lin l \And \on Gl \And \on El \And \on Cl)$ \By 4.3;.97
+\note 276 $(l \ident \an l (\lin l \And \on Gl \And \on El \And \on Cl))$ \By S
+\note 277 $(\lin l \And \on Gl \And \on El \And \on Cl)$ \By .275,.276
+\note 278 $\lin l$ \By .277
+\note 279 $\on Gl$ \By .277
+\note 280 $\on El$ \By .277
+\note 281 $\on Cl$ \By .277
+
+\note 282 $\btw EJC$ \By G
+\note 283 $\on Jl$ \By 4.19;.278,.282,.280,.281
+\note 284 $(J \ident G)$ \By G
+\note 285 $\btw EGC$ \By .284,.282
+\note 286 $\Not \btw GEC$ \By 4.6;.285
+\note 287 $\false$ \By .97,.286
+\note 288 $\Not(J\ident G)$ \By .287 H .284
+\note 289 $(J \ne G)$ \By 06.31;.288,.272,.43
+\note 290 $(k = l)$ \By 2.2;.271,.42,.289,.278,.257,.283,.279,.273, .259
+\note 291 $\on Ck$ \By .290,.281
+\note 292 $\Not\nolin BGC$ \By 3.19;.257,.263,.259,.291
+\note 293 $\false $ \By .292,.65
+\note 294 $\Not\btw EJC$  \By .293 H .282
+\note 295 $\btw AJC$ \By .274;.294
+\note 296 $\on Ja$ \By 4.19;.9,.10,.12,.295
+\note 297 $(a \ident k)$ \By G
+\note 298 $\on Ga$ \By .297,.259
+\note 299 $\on Ea$ \By 4.19;.97,.298,.9,.12
+\note 300 $\Not\nolin AGE$ \By 3.19;.9,.10,.298,.299
+\note 301 $\false$ \By .163,.300
+\note 302 $\Not (a \ident k)$ \By .301 H .297
+\note 303 $(a \ne k)$  \By 06.31;.302,.258,.18
+\note 304 $(J = B)$ \By 3.1;.257,.9,.303,.271,.4,.273,.296,.263,.11
+\note 305 $\btw ABC$ \By .295,.304 
+\lineb \Bye .305 H .1
+
+
+\end{document}

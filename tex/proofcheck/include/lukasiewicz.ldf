@@ -1,0 +1,191 @@
+%
+%
+\input morsefont.ldf
+%
+%
+%Sentential Variables
+%
+\def\pvar{\underline  p}
+\def\qvar{\underline q}
+\def\rvar{\underline  r}
+\def\svar{\underline  s}
+\def\tvar{\underline  t}
+
+%Unary Symbols
+%
+\def\pbar{\underl p}
+\def\qbar{\underl q}
+\def\rbar{\underl r}
+\def\sbar{\underl s}
+\def\ubar{\underl u}
+\def\vbar{\underl v}
+\def\wbar{\underl w}
+%
+% Infix Precedence Levels
+%
+%def_precedence: 2 n_arycheck
+%def_precedence: 4 n_arycheck
+%def_precedence: 5 n_arycheck
+%def_precedence: 6 verbcheck
+%speechpart: 6 verb
+%def_precedence: 13 mixcheck
+%def_precedence: 15 n_arycheck
+%def_precedence: 17 n_arycheck
+%
+% Infix Operators 
+%
+%set_precedence: \c 2
+%set_precedence: \Iff 4
+%set_precedence: \And 5
+%set_precedence: \Or 5
+%set_precedence: \Onr 5
+%set_precedence: = 6 
+%set_precedence: \ident 6 
+%set_precedence: \in 6
+%set_precedence: \i 6
+%set_precedence: \notin 6
+%set_precedence: \noti 6
+%set_precedence: \j 6
+%set_precedence: \notj 6
+%set_precedence: \ne 6
+%set_precedence: \cdot 13
+%set_precedence: \Mod 13
+%set_precedence: / 13 
+%set_precedence: \cap 15
+%set_precedence: \cup 15
+%set_precedence: \lilx 15
+%set_precedence: \setdif 17
+%set_precedence: \symdif 17
+%
+%
+%%term_definor: \ident
+%%formula_definor: \Iff
+%undefined_formula: (x \ident y)
+%undefined_formula: (\pvar \Iff \qvar)
+%undefined_formula: (x \in y)
+%
+%Sentential Logic Symbols
+%
+\def\Not{\neg}
+\def\c{\mathop{\rightarrow}}
+\def\Iff{\leftrightarrow}
+\DeclareMathSymbol{\And}{\mathrel}{apm}{"5E}
+\DeclareMathSymbol{\Or}{\mathrel}{apm}{"5F}
+\DeclareMathSymbol{\true}{\mathop}{apm}{"3E}
+\DeclareMathSymbol{\false}{\mathop}{apm}{"3F}
+\def\Onr{\mathrel{\dot\Or}}
+\def\Nor{\downarrow}
+%
+%
+% Chapter 1:  Predicate Logic
+% 
+\def\ident{\equiv}
+\def\Some{\mathop{\bigvee\hskip-.4ex}}
+\def\Each{\mathop{\bigwedge}}
+\DeclareMathSymbol{\One}{\mathop}{tpm}{"4F}
+%%notarian_formula: \Each x;\pbar x \qbar x
+%
+%
+%Chapter 3: Definite Descriptions and Case Operators
+%
+%
+%Chapter 4: Conditionals and Case Operators
+%
+\DeclareMathSymbol{\case}{\mathrel}{apm}{"05}
+%\mathchardef\casedot="3806
+\DeclareMathSymbol{\Case}{\mathop}{apm}{"7D}
+%
+%End of Logic subfile 
+%
+%
+%
+%  Two substitutions 
+%
+%		LaTeX	Proofcheck
+%def_symbol:	\DoT	\.			
+%def_symbol:	\subset	\i
+%def_symbol:	\supset	\j
+%
+%
+\def\U{{\rm  U}}  
+\def\e{\emptyset}
+\def\sb{\mathop{\rm sb}}
+\def\Cmpl{\mathord{\sim}}
+\DeclareMathSymbol{\setdif}{\mathbin}{apm}{"18}
+\DeclareMathSymbol{\symdif}{\mathop}{apm}{"34}
+\DeclareMathSymbol{\PI}{\mathop}{apm}{"36}
+\DeclareMathSymbol{\SI}{\mathop}{apm}{"35}
+\def\sp{\mathop{\rm sp}}
+\def\ss{\mathop{\rm ss}}
+\def\disjoint{\mathop{\rm disjoint}}
+\def\djn{\mathop{\not{\hskip-2pt\cap}}}
+\def\partition{\mathop{\rm partition}}
+%Not covered yet:
+\def\notin{\not\in}
+\def\noti{\not\i}
+\def\notj{\not\j}
+\def\mel{\mathop{\rm mel}}
+%
+%Closure Notation
+%
+\def\Closure{\mathop{\rm Closure}}
+\def\confines{\mathop{\rm confines}}
+\def\constricts{\mathop{\rm constricts}}
+%
+%Finite Sets
+%
+\def\fnt{\mathop{\rm fnt}}
+%
+%
+%Ordinal Numbers
+%
+\def\scsr{\mathop{\rm scsr}}
+%
+%Tuples 
+%
+\DeclareMathSymbol{\strcomma}{\mathpunct}{apm}{"30}
+\def\brct{\mathop{\rm brct}}
+\def\bsvs{\mathop{\rm bsvs}}
+\def\bsdmn{\mathop{\rm bsdmn}}
+\def\tuplep{\mathop{\rm tuplep}}
+\def\crd{\mathop{\rm crd}}
+\def\crdp{\mathop {{\rm  crd}\p}}
+\def\crdpp{\mathop {{\rm  crd}\pp}}
+\def\tup{\mathop{\rm tup}}
+\def\Tup{\mathop{\rm Tup}}
+%
+%Relations
+%
+\def\lilx{\mathbin{\hbox{\bigss x}}}
+\def\relationp{\mathop{\rm relationp}}
+\def\vs{\mathop{\rm vs}}
+\def\hs{\mathop{\rm hs}}
+\def\Dmn{\mathop{\rm Dmn}}
+\def\rng{\mathop{\rm rng}}
+\def\strc{\mathop{\rm strc}}
+\def\relation{\mathop{\rm relation}}
+\def\inv{\mathop{\rm inv}}
+\DeclareMathSymbol{\cmp}{\mathrel}{apm}{"0E}
+%
+%Function  Notation
+%
+\def\function{\mathop{\rm function}}
+\def\functionp{\mathop{\rm functionp}}
+\def\dmn{\mathop{\rm dmn}}
+\DeclareMathSymbol{\DoT}{\mathop}{apm}{"01}
+\DeclareMathSymbol{\lonzo}{\mathop}{apm}{"4C}
+\def\onetoonep{\mathop{\rm one\hskip-4pt-\hskip-4pt  to
+\hskip-4pt-\hskip-4pt onep}}
+\def\onetoone{\mathop{\rm  one\hskip-4pt-\hskip-4pt to
+\hskip-4pt-\hskip-4pt  one}}
+\DeclareMathSymbol{\into}{\mathrel}{apm}{"21}
+\DeclareMathSymbol{\oneto}{\mathrel}{apm}{"1F}
+\DeclareMathSymbol{\onto}{\mathrel}{apm}{"25}
+\def\lostar{{\rm\mathchar"803}}
+\def\histar{{\rm\mathchar"807}}
+\def\eq{\mathrel{\rm eq}}
+%Inverted
+\def\noti{\not\i}
+\def\notj{\not\j}
+\def\bigx{\hbox{\bigss  X}}
+

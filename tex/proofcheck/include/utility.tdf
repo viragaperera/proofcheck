@@ -1,0 +1,147 @@
+%
+%Proof Structuring Macros
+%
+
+\def\noparse{}
+\def\prop{\noindent\hskip  5pt}
+\def\propa{\noindent\hskip  5pt}
+\def\propd{\noindent\hskip  5pt}
+\def\note#1 {\par.%
+	\hbox to 15pt{#1\hfil}%
+	\hskip 4pt
+}
+\def\chap#1{\noindent{\bf #1}}
+\def\linea{\vskip  1pt\noindent\hskip 20pt}
+\def\lineb{\vskip 1pt\noindent\hskip  40pt}
+\def\linec{\vskip 1pt\noindent\hskip 60pt}
+\def\lined{\vskip  1pt\noindent\hskip 80pt}
+\def\linee{\vskip 1pt\noindent\hskip  100pt}
+\def\linef{\vskip 1pt\noindent\hskip  120pt}
+\def\lineg{\vskip 1pt\noindent\hskip  140pt}
+\def\By{\hfill$\ddagger$}
+\def\Bye{\hfill{\rm{Q.E.D.\hskip 2pt}}}
+%
+%
+%Symbol Decorations
+%
+%
+%Underline and Overline
+%
+%
+\def\underl#1{{\underline{\rm  #1}}}
+\def\overl#1{{\overline{\rm #1}}}
+
+%Primes
+%
+\def\p{^\prime}
+\def\pp{^{\prime\prime}}
+\def\ppp{^{\prime\prime\prime}}
+%
+%
+%Meta-Logic Symbols
+%
+%Quine's  Corner  Brackets 
+%
+\mathchardef\qql="4864%"
+\mathchardef\qqr="5865%"
+%
+%
+%Rule of Inference Punctuator
+\def\C{$\vdash$}
+%
+%
+%Definitions of the Various Types of Logical Variables
+%
+%Sentential Variables
+%
+\def\pvar{\underline p}
+\def\qvar{\underline q}
+\def\rvar{\underline r}
+\def\svar{\underline s}
+\def\tvar{\underline t}
+\def\ppvar{\underline  {pp}}
+\def\pqvar{\underline  {pq}}
+\def\prvar{\underline  {pr}}
+\def\psvar{\underline  {ps}}
+\def\ptvar{\underline  {pt}}
+\def\qpvar{\underline  {qp}}
+\def\qqvar{\underline  {qq}}
+\def\qrvar{\underline  {qr}}
+\def\qsvar{\underline  {qs}}
+\def\qtvar{\underline  {qt}}
+\def\rpvar{\underline  {rp}}
+\def\rqvar{\underline  {rq}}
+\def\rrvar{\underline  {rr}}
+\def\rsvar{\underline  {rs}}
+\def\rtvar{\underline  {rt}}
+\def\spvar{\underline  {sp}}
+\def\sqvar{\underline  {sq}}
+\def\srvar{\underline  {sr}}
+\def\ssvar{\underline  {ss}}
+\def\stvar{\underline  {st}}
+\def\tpvar{\underline  {tp}}
+\def\tqvar{\underline  {tq}}
+\def\trvar{\underline  {tr}}
+\def\tsvar{\underline  {ts}}
+\def\ttvar{\underline  {tt}}
+\def\ovar{\underline  o}
+\def\underl#1{{\underline{\rm #1}}}
+%
+%Function and Predicate Variables
+%
+%Unary Symbols
+%
+\def\pbar{\underl p}
+\def\qbar{\underl q}
+\def\rbar{\underl r}
+\def\sbar{\underl s}
+\def\ubar{\underl u}
+\def\vbar{\underl v}
+\def\wbar{\underl w}
+%
+%Binary Symbols
+%
+\def\pbarp{\pbar\p}
+\def\qbarp{\qbar\p}
+\def\rbarp{\rbar\p}
+\def\ubarp{\ubar\p}
+\def\vbarp{\vbar\p}
+\def\wbarp{\wbar\p}
+%
+%Ternary Symbols
+%
+\def\pbarpp{\pbar\pp}
+\def\qbarpp{\qbar\pp}
+\def\rbarpp{\rbar\pp}
+\def\ubarpp{\ubar\pp}
+\def\vbarpp{\vbar\pp}
+\def\wbarpp{\wbar\pp}
+%
+%Quaternary Symbols
+%
+\def\pbarppp{\pbar\ppp}
+\def\qbarppp{\qbar\ppp}
+\def\rbarppp{\rbar\ppp}
+\def\ubarppp{\ubar\ppp}
+\def\vbarppp{\vbar\ppp}
+\def\wbarppp{\wbar\ppp}
+%
+%General Predicate Symbol, Arity Superscripted
+%
+\def\q{\underline q}
+%
+%General Function Symbol, Arity Superscripted
+%
+% Changed from the letter u because it has a LaTeX definition.
+%
+\def\w{\underline w}
+%
+%Scope Bracketing Symbols
+%
+\mathchardef\lschar="3868
+%"
+\mathchardef\rschar="3869
+%"
+\def\ls{\mathopen{\lschar}}
+\def\rs{\mathclose{\rschar}}
+%

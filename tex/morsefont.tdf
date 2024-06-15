@@ -1,0 +1,17 @@
+%
+%Font setup
+%
+
+\font\apm=morse10
+\font\tpm=mmx10
+
+\newfam\lmfam  \def\lm{\fam\lmfam\apm}
+\textfont\lmfam=\apm
+ 
+\newfam\mmfam \def\mm{\fam\mmfam\tpm}
+\textfont\mmfam=\tpm
+ 
+\font\bigss=cmss12
+\font\bigrm=cmr10 scaled 1500    %  Used in titles
+\font\bgrm=cmr10 scaled 1300   
+

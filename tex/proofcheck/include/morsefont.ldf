@@ -1,0 +1,22 @@
+\DeclareFontFamily{U}{morse}{}
+\DeclareFontShape{U}{morse}{m}{n}{<10><10><10><10> gen * morse
+<10><10><10><10><10><10> morse10}{}
+\DeclareSymbolFont{apm}{U}{morse}{m}{n}
+\DeclareFontFamily{U}{mmx}{}
+\DeclareFontShape{U}{mmx}{m}{n}{<10><10><10><10> gen * mmx
+<10><10><10><10><10><10> mmx10}{}
+\DeclareSymbolFont{tpm}{U}{mmx}{m}{n}
+%
+%Font setup
+%
+
+%\font\apm=morse10
+\font\tpm=mmx10
+ 
+\newfam\mmfam \def\mm{\fam\mmfam\tpm}
+\textfont\mmfam=\tpm
+ 
+\font\bigss=cmss12
+\font\bigrm=cmr10 scaled 1500    %  Used in titles
+\font\bgrm=cmr10 scaled 1300   
+

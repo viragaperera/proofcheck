@@ -1,0 +1,20 @@
+%rules_file: rules.tex
+%reductions_file: reduce.tex
+%
+%def_symbol:	\DoT	\.			
+%def_symbol:	\subset	\i
+%def_precedence: 1 n_arycheck 
+%def_precedence: 2 n_arycheck 
+%def_precedence: 4 n_arycheck 
+%def_precedence: 5 n_arycheck 
+%def_precedence: 6 verbcheck
+%associative: \And
+%commutative: \And
+%transitive: rules.tex 74,88
+%transitive: two-ids.tex 
+%identity: =
+%identity: \Iff
+%identity: \ident
+
+%reductions_file: reduce.tex
+%nreductions_file: nreduce.tex

@@ -1,0 +1,31 @@
+%rules_file: rules.tex
+%reductions_file: reduce.tex
+%nreductions_file: nreduce.tex
+%
+%def_symbol:	\DoT	\.			
+%def_symbol:	\subset	\i
+%def_precedence: 1 n_arycheck 
+%def_precedence: 2 n_arycheck 
+%def_precedence: 4 n_arycheck 
+%def_precedence: 5 n_arycheck 
+%def_precedence: 6 verbcheck
+%associative: \And
+%commutative: \And
+%transitive: rules.tex 74,88
+%transitive: two-ids.tex 
+%identity: =
+%identity: \Iff
+%identity: \ident
+
+%undefined_formula: \pt A 
+%undefined_formula: \lin A 
+%undefined_formula: \pln A
+%undefined_formula: \on A a
+%undefined_formula: \btw ABC
+ 
+\def\pt{\mathop{\rm pt}}
+\def\lin{\mathop{\rm lin}}
+\def\pln{\mathop{\rm pln}}
+\def\on{\mathop{\rm on}}
+\def\btw{\mathop{\rm btw}}
+\def\nolin{\mathop{\rm nolin}}

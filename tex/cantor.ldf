@@ -1,0 +1,36 @@
+%undefined_term: \Dmn R
+%undefined_term: \reals
+%set_precedence: \vartriangleleft 6
+%set_precedence: \subseteqq 6
+%undefined_term: \wellordered
+%undefined_formula: (H \vartriangleleft G)
+%undefined_formula: (H \subseteqq G)
+%set_precedence: \toThe 17
+%undefined_term: (x \toThe y)
+%
+%
+%def_symbol:	\DoT	\.			
+%def_symbol:	\subset	\i
+%def_precedence: 1 n_arycheck 
+%def_precedence: 2 n_arycheck 
+%def_precedence: 4 n_arycheck 
+%def_precedence: 5 n_arycheck 
+%def_precedence: 6 verbcheck verbexpand
+%rules_file: rules.tex
+%rules_file: set-rules.tex
+%reductions_file: reduce.tex
+%nreductions_file: nreduce.tex
+%
+%set_precedence: \i \ne 6
+%set_precedence: \subset \ne 6
+%commutative: \And
+%associative: \And 
+%%commutative: \Or
+%associative: \Or
+%transitive: rules.tex 74,88
+%transitive: order-rules.tex
+%transitive: two-ids.tex
+%transitive: set-rules.tex 6,8
+%identity: =
+%identity: \Iff
+%identity: \ident

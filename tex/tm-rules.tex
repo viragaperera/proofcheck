@@ -1,0 +1,3525 @@
+
+\input utility.tdf
+
+\input common.tdf
+
+$(x \i y)$ - $(y \i z)$ \C $(x \i z)$
+
+$(y \i z)$ - $(x \i y)$ \C $(x \i z)$
+
+$(x \i \ne y)$ - $(y \i z)$ \C $(x \i \ne z)$
+
+$(x \i y)$ - $(y \i \ne  z)$ \C $(x \i \ne z)$
+
+$(p \c x \i y)$ - $(p \c y \i z)$ \C $(p \c x \i z)$
+
+$(p \c y \i z)$ - $(p \c x \i y)$ \C $(p \c x \i z)$
+
+\end
+\input utility.tdf
+\input logic.tdf
+
+\centerline{\bigrm Rules of Inference}
+\vskip 1in
+
+		This is a file of rules of inference used by ProofCheck.
+
+Each rule occupies one line.  Any lines in this
+(source) file without {\TeX} dollar
+signs are comment lines.  
+
+The piables in this file taken from the beginning of the alphabet
+are to be taken as fixed in relation to unification.  This forces the
+unifier to match them with free piables.
+Thus the rule that `for all x, pbar(x)' may be inferred from pbar(a)
+even though the logical implication `pbar(y) implies for all x, pbar(x)'
+is not a valid formula.
+
+The unifier may take advantage of commutative and associative properties.
+These properties must be stored in a properties file, (the default is
+"properties.tex").   The choice of rules to be stored in this file
+depends upon the properties that are stored.  This file is based on
+the assumption that the commutative and associative properties of
+logical conjunction are stored but not logical disjunction.
+\lineb 
+
+$ q$ \C $ q$
+
+ \C $( q \c  q)$
+
+ \C $( 0 \c  p)$
+
+ \C $( p \Iff  p)$
+
+%%S \C $(\ovar \Iff  p)$
+
+$ q$ \C $( p \c  q)$
+
+ \C $( q \c ( p \c  q))$
+
+$( p \c  q)$;$ p$ \C $ q$
+
+$( p \Iff  q)$;$ p$ \C $ q$
+
+$( q \Iff  p)$;$ p$ \C $ q$
+
+$ p$,$ q$ \C $( p \Iff  q)$
+
+$ q$,$ p$ \C $( p \Iff  q)$
+
+$ q$ H $ p$ \C $( p \c  q)$
+
+$( p \Iff  q)$ \C $( p \c  q)$
+
+$( p \Iff  q)$ \C $( q \c  p)$
+
+$( q \Iff  p)$ \C $( p \Iff  q)$
+
+$( p \c  q)$;$ p$ \C $( r \c  q)$
+
+$( p \Iff  q)$ ; $ q$ \C $( r \c  p) $
+
+$( q \Iff  p)$ ; $ q$ \C $( r \c  p) $
+
+$( p \c  q \Iff  r)$;$ p$,$ q$ \C $ r$
+
+$( p \c  q \Iff  r)$;$ q$,$ p$ \C $ r$
+
+$( p \c  q \Iff  r)$;$ p$,$ r$ \C $ q$
+
+$( p \c  q \Iff  r)$;$ r$,$ p$ \C $ q$
+
+$( p\c q)$ - $( q\c r)$ \C $( p \c  r)$
+
+$( p \c  q\Iff  r)$;$ q$ \C $( p \c  r)$
+
+$( q \c  p\Iff  r)$;$ q$ \C $( p \c  r)$
+
+$( p\Iff q)$ - $( q\c r)$ \C $( p \c  r)$
+
+$( q\Iff p)$ - $( q\c r)$ \C $( p \c  r)$
+
+$( p\Iff q)$ - $( q\Iff r)$ \C $( p \Iff  r)$
+
+$( p\Iff q)$ - $( r\Iff q)$ \C $( p \Iff  r)$
+
+$( p\c q)$ - $( q\Iff r)$ \C $( p \c  r)$
+
+$( p\c q)$ - $( r\Iff q)$ \C $( p \c  r)$
+
+$( p \c  r\Iff  q)$;$ q$ \C $( p \c  r)$
+
+$( q \c  r\Iff  p)$;$ q$ \C $( p \c  r)$
+
+$( p \Iff  q)$;($( r \c  p)$;$ r$) \C $ q$
+
+$( q \Iff  p)$;($( r \c  p)$;$ r$) \C $ q$
+
+$( p \c  q)$,$( q \c  p)$ \C $( p \Iff  q)$
+
+$( q \c  p)$,$( p \c  q)$ \C $( p \Iff  q)$
+
+$( p\Iff q)$ - $( q\Iff r)$ \C $( p \c  r)$
+
+$( p\Iff q)$ - $( r\Iff q)$ \C $( p \c  r)$
+
+$( q\Iff p)$ - $( q\Iff r)$ \C $( p \c  r)$
+
+$( q\Iff p)$ - $( r\Iff q)$ \C $( p \c  r)$
+
+$( q \c  p)$;($( q \Iff  r)$; $ r$) \C $ p$
+
+$( p \c  q)$ \C $(( r \c  p) \c ( r \c  q))$
+
+$( p \c  q)$, $( q \Iff  r)$ \C $( p \c  r)$
+
+$( p \c  q)$, $( r \Iff  q)$ \C $( p \c  r)$
+
+$( Q \c  q)$;($( R \c  Q)$;$ R$) \C $ q$
+
+$( p \Iff  q)$;($( r \Iff  p)$;$ r$) \C $ q$
+
+$( p \Iff  q)$;($( p \Iff  r)$;$ r$) \C $ q$
+
+$( q \Iff  p)$;($( r \Iff  p)$;$ r$) \C $ q$
+
+$( q \Iff  p)$;($( p \Iff  r)$;$ r$) \C $ q$
+
+($( p \c  q)$ - $( q \c  r)$) ; $ p$ \C $ r$
+
+$( p \c  q \Iff  r)$ \C $( p \c  r \Iff  q)$
+
+$( p \Iff  q)$ \C $( r \Iff  p \c r \Iff  q)$
+
+$( p \Iff  q)$ \C $( p \Iff  r \c  q \Iff  r)$
+
+$( q \Iff  p)$ \C $( p \Iff  r \c  q \Iff  r)$
+
+$( q \Iff  p)$,$( q \Iff  r)$ \C $( p \Iff  r)$
+
+$( r \Iff  q)$,$( p \Iff  q)$ \C $( p \Iff  r)$
+
+$( q \Iff  p)$,$( r \Iff  q)$ \C $( p \Iff  r)$
+
+$( r \Iff  q)$,$( q \Iff  p)$ \C $( p \Iff  r)$
+
+$( p \Iff  r)$,$( q \Iff  r)$ \C $( p \Iff  q)$
+
+$( p \Iff  r)$,$( r \Iff  q)$ \C $( p \Iff  q)$
+
+$( r \Iff  p)$,$( q \Iff  r)$ \C $( q \Iff  p)$
+
+$( r \Iff  p)$,$( r \Iff  q)$ \C $( q \Iff  p)$
+
+$( q \Iff  p)$ \C $( r \Iff  p \c r \Iff   q )$
+
+$( p \Iff  q)$ \C $(( r \c  p) \Iff ( r \c  q))$
+
+$( p \Iff  q)$ \C $(( p \c  r) \Iff ( q \c  r))$
+
+$( p \Iff  q)$ \C $(( r \c  q) \Iff ( r \c  p))$
+
+$( p \Iff  q)$ \C $(( q \c  r) \Iff ( p \c  r))$
+
+%%$( p \Iff  q)$ \C $( p \Onr  r \Iff  q \Onr  r)$
+
+%%$( p \Iff  q)$ \C $( r \Onr  p \Iff  r \Onr  q)$
+
+%%$( q \Iff  p)$ \C $( p \Onr  r \Iff  q \Onr  r)$
+
+%%$( q \Iff  p)$ \C $( r \Onr  p \Iff  r \Onr  q)$
+
+$( q \c  r)$;($( p \c  q)$;$ p$) \C $( s \c  r)$
+
+\C $( p \Iff  q \c ( r \Iff  p) \Iff ( r \Iff  q))$
+
+\C $( p \Iff  q \c ( p \Iff  r) \Iff ( q \Iff  r))$
+
+\C $( p \Iff  q \c ( q \Iff  r) \Iff ( p \Iff  r))$
+
+\C $( p \Iff  q \c ( r \Iff  q) \Iff ( r \Iff  p))$
+
+$( p \Iff  q)$ \C $(( r \Iff  p) \Iff ( r \Iff  q))$
+
+$( p \Iff  q)$ \C $(( p \Iff  r) \Iff ( q \Iff  r))$
+
+$( p \Iff  q)$ \C $(( r \Iff  q) \Iff ( r \Iff  p))$
+
+$( p \Iff  q)$ \C $(( q \Iff  r) \Iff ( p \Iff  r))$
+
+$( Q \c p \Iff  q)$ ; $ Q$ \C $( r \Iff  p \c r \Iff  q)$
+
+$( Q \c p \Iff  q)$ ; $ Q$ \C $( p \Iff  r \c  q \Iff  r)$
+
+$( Q \c q \Iff  p)$ ; $ Q$ \C $( p \Iff  r \c  q \Iff  r)$
+
+$( Q \c q \Iff  p)$ ; $ Q$ \C $( r \Iff  p \c r \Iff   q )$
+
+$( r \c  p \Iff  q)$ ; ( $( s \c  r)$; $ s$ ) \C $( p \c  q)$
+
+$( r \c  q \Iff  p)$ ; ( $( s \c  r)$; $ s$ ) \C $( p \c  q)$
+
+$( p \c  Q)$ - $( Q \c  R)$ - $( R \c  q)$ \C $( p \c  q)$
+
+$( p \Iff  Q)$ - $( Q \c  R)$ - $( R \c  q)$ \C $( p \c  q)$
+
+$( p \c  Q)$ - $( Q \Iff  R)$ - $( R \c  q)$ \C $( p \c  q)$
+
+$( p \c  Q)$ - $( Q \c  R)$ - $( R \Iff  q)$ \C $( p \c  q)$
+
+$( Q \Iff  p)$ - $( Q \c  R)$ - $( R \c  q)$ \C $( p \c  q)$
+
+$( p \c  Q)$ - $( R \Iff  Q)$ - $( R \c  q)$ \C $( p \c  q)$
+
+$( p \c  Q)$ - $( Q \c  R)$ - $( q \Iff  R)$ \C $( p \c  q)$
+
+$( Q \Iff  p)$ - $( Q \Iff  R)$ - $( R \c  q)$ \C $( p \c  q)$
+
+$( Q \Iff  p)$ - $( R \Iff  Q)$ - $( R \c  q)$ \C $( p \c  q)$
+
+$( p \Iff  Q)$ - $( Q \Iff  R)$ - $( R \c  q)$ \C $( p \c  q)$
+
+$( p \Iff  Q)$ - $( R \Iff  Q)$ - $( R \c  q)$ \C $( p \c  q)$
+
+$( Q \Iff  p)$ - $( Q \c  R)$ - $( R \Iff  q)$ \C $( p \c  q)$
+
+$( Q \Iff  p)$ - $( Q \c  R)$ - $( q \Iff  R)$ \C $( p \c  q)$
+
+$( p \Iff  Q)$ - $( Q \c  R)$ - $( R \Iff  q)$ \C $( p \c  q)$
+
+$( p \Iff  Q)$ - $( Q \c  R)$ - $( q \Iff  R)$ \C $( p \c  q)$
+
+$( p \c  Q)$ - $( R \Iff  Q)$ - $( R \Iff  q)$ \C $( p \c  q)$
+
+$( p \c  Q)$ - $( R \Iff  Q)$ - $( q \Iff  R)$ \C $( p \c  q)$
+
+$( p \c  Q)$ - $( Q \Iff  R)$ - $( R \Iff  q)$ \C $( p \c  q)$
+
+$( p \c  Q)$ - $( Q \Iff  R)$ - $( q \Iff  R)$ \C $( p \c  q)$
+
+$( r \c  p \Iff  q)$ ! $( p\c r)$,$( q \c  r)$ \C $( p \Iff  q)$
+
+$( r \c  p \Iff  q)$ ! $( q\c r)$,$( p \c  r)$ \C $( p \Iff  q)$
+
+$( p \Iff  Q)$ - $( Q \Iff  R)$ - $( R \Iff  q)$ \C $( p \c  q)$
+
+
+Rules with And, 
+
+$( p \And  q)$ \C $ q$
+
+$ p$ \C $( p \And  p)$
+
+ \C $( p \And  q \c  q)$
+
+ \C $( p \c  p \And  p )$
+
+ \C $( p \And \U \Iff  p)$
+
+ \C $( p \Iff  p \And \U)$
+
+ \C $( p \And  p \Iff  p)$
+
+ \C $( p \Iff  p \And  p)$
+
+ \C $( 0 \Iff  0 \And  p)$
+
+ \C $( 0 \And  p \Iff  0)$
+
+$ P$,$ q$ \C $( P \And  q)$
+
+$ q$ \C $( p \Iff  p \And  q)$
+
+$ q$ \C $( P \c  P \And  q)$
+
+$( p \And  q)$ \C $( r \c  p)$
+
+$ q$ \C $( R \And  q\Iff  R)$
+
+ \C $(( p \c  q) \And  p \c  q)$
+
+$( p \And  q)$ \C $( p \Iff  q)$
+
+$( p \c  q\And  r)$; $ p$ \C $ q$
+
+$ p$,$ q$ \C $( r \c  p \And  q)$
+
+$( p \And  q \Iff  r)$;$ r$ \C $ q$
+
+$( r \Iff  p \And  q )$;$ r$ \C $ q$
+
+$( p \c  q \And  r)$ \C $( p \c  q)$
+
+$( p \c  q)$ \C $( p \c  p \And  q)$
+
+$( p \c  q)$; $( p \And  r)$ \C $ q$
+
+$( q \And  r\Iff  p)$ \C $( p \c  q)$
+
+$( p \c  q)$ \C $( p \Iff  p\And  q)$
+
+$( q \Iff p)$ ; $( p \And  r)$ \C $ q$
+
+$( p \Iff  q \And  r)$ \C $( p \c  q)$
+
+$( q \And  r)$ \C $( p \c  p \And  q)$
+
+$( p \Iff  q)$ \C $( p \c  p \And  q)$
+
+$( q \Iff  p)$ \C $( p \c  p \And  q)$
+
+$( R \c  r)$ \C $( R \And  q \c  r)$
+
+$( p \c  q)$ \C $( p \And  q \Iff  p)$
+
+$( p \And  q\c  r)$;$ p$,$ q$ \C $ r$
+
+$( p \Iff  q )$ ; $( p \And  r)$ \C $ q$
+
+ \C $( p \And  q \c  p \And  q \And  q)$
+
+$( p \Iff  q)$ \C $( p \And  q \Iff  p)$
+
+$( q \Iff  p)$ \C $( p \And  q \Iff  p)$
+
+$( r\Iff p \And  q)$;$ p$,$ q$ \C $ r$
+
+$( p \And  q\Iff  r)$;$ p$,$ q$ \C $ r$
+
+$ p$,$ q$,$ r$ \C $( p \And  q \And  r)$
+
+$ q$,$ r$ H $ p$ \C $( p \c  q \And  r)$
+
+$( q \Iff  p\And r)$;$ r$ \C $( p \c  q)$
+
+$ q$,$ r$ \C $( P \c  P \And  q\And r)$
+
+$( p \And  q \c  r)$; $ q$ \C $( p \c  r)$
+
+$( p \c  r)$; $ p$ \C $( q \c  q \And  r)$
+
+$( p\And r\Iff  q)$;$ r$ \C $( p \Iff  q)$
+
+$( p\And r\Iff  q)$;$ r$ \C $( q \Iff  p)$
+
+$( p\c  q)$ \C $( Q \c  p \Iff q\And  p)$
+
+$( P\c q)$, $ r$ \C $( P \c  q \And  r)$
+
+$ p$ - $ q$ ; $( p \And  q \c  r)$ \C $ r$
+
+$( p \And  q \c  r)$ \C $( p \c ( q\c  r))$
+
+$( p \c ( q\c  r))$ \C $( p \And  q \c  r)$
+
+$( p \And  r \Iff  q)$;$ r$ \C $( p \c  q)$
+
+$ q$,$ r$ \C $( R \And  q \And  r\Iff R)$
+
+$( p\c  q)$ \C $( Q \c  p \And  q \Iff p)$
+
+$ q$ H $ P$,$ Q$ \C $( P \And  Q\c  q)$
+
+$( p \Iff  q \And r)$;$ r$ \C $( p \Iff  q)$
+
+$( p \Iff  q \And r)$;$ r$ \C $( q \Iff  p)$
+
+$( p \c  q \Iff  r)$ \C $( p \And  q \c  r)$
+
+$( p \c  r \Iff  q)$ \C $( p \And  q \c  r)$
+
+$( p \Iff  q)$ \C $( q \And  r\c  p\And  r)$
+
+$( p \c  q)$ \C $( p \And  r \c  q \And  r)$
+
+$( r \c  q)$ H $ P$ \C $( P \And  r\c  q)$
+
+$( q \And  r\Iff  p)$ \C $( p \c  p \And  q)$
+
+$( p \Iff  q \And  r)$; $ q$ \C $( p  \c  r)$
+
+$ q$,$ r$ \C $( R \Iff  R \And  q \And  r)$
+
+$( p \c  q)$ ; $ p$ \C $( r \Iff  q \And  r)$
+
+$( p \c  q)$ ; $ p$ \C $( q \And  r \Iff  r)$
+
+$( q \Iff  p)$;$ p$ \C $( r \Iff  q \And  r)$
+
+$( q \Iff  p)$;$ p$ \C $( q \And  r \Iff  r)$
+
+$( p \Iff  q)$;$ p$ \C $( r \Iff  q \And  r)$
+
+$( p \Iff  q)$;$ p$ \C $( q \And  r \Iff  r)$
+
+$( Q \Iff  q)$;$ Q$ \C $( p \c  p \And  q)$
+
+$( p \c  q)$; $( p \And  r)$ \C $( Q \c  q)$
+
+$( p \Iff  q \And  r)$ \C $( p \c  p \And  q)$
+
+$( q \Iff  r )$; $ r$ \C $( p  \c  p \And  q)$
+
+$( p \Iff  q)$ \C $( p \And  r \c  q \And  r)$
+
+$( q \And  r)$ \C $( p \And  q \c  p \And  r)$
+
+$( q \And  r)$ \C $( q \And  p \c  r \And  p)$
+
+$( q \Iff  p \And  r)$ \C $( p \c  q \Iff  r)$
+
+$( p \And  q \Iff  r)$ \C $( p \c  q \Iff  r)$
+
+$( p \c  q \And  Q)$ \C $( p  \c  p \And  q )$
+
+\C $( p \Iff  q \c  p \And  r \Iff  q \And  r)$
+
+\C $( p \Iff  q \c  q \And  r \Iff  p \And  r)$
+
+$( p \Iff  q)$ \C $( p \And  r \Iff  q \And  r)$
+
+$( p \Iff  q)$ \C $( q \And  r \Iff  p \And  r)$
+
+$( p \And  q\c  r \And  Q)$;$ p$,$ q$ \C $ r$
+
+\C $( p \And  r \Iff  r)$ $( Q \Iff  p \And  R)$
+
+$( p \c  q \Iff  r \And  s)$ ; $ p$,$ q$ \C $ r$
+
+$( p \c  q \Iff  r \And  s)$ ; $ q$,$ p$ \C $ r$
+
+$( p \c  r \And  s \Iff  q)$ ; $ p$,$ q$ \C $ r$
+
+$( p \c  r \And  s \Iff  q)$ ; $ q$,$ p$ \C $ r$
+
+$( p \c  q)$-$( q \c  r)$ \C $( p \c  p\And  r)$
+
+$( r \And p\c q)$ ! $( p \c  r)$ \C $( p \c  q)$
+
+$( r \And  s \c  q)$ ; $ r$,$ s$ \C $( p \c  q) $
+
+$( p \c  q)$,$( p \c  r)$ \C $( p \c  q \And  r)$
+
+$( p \c  q \Iff  r)$;  $ r$ \C $( p \c  p \And q)$
+
+$( p \c  r \Iff  q)$;  $ r$ \C $( p \c  p \And q)$
+
+$( p \And  q \c  r)$; $ q$ \C $( p \c  p \And  r)$
+
+$( p \c  q)$;($( p \And  s\Iff  r)$; $ r$) \C $ q$
+
+$( p \c  q )$;$( p\And  s)$ \C $( r \c  q\And  r)$
+
+$( p \And  q \c  r)$ ; $( q \And  s)$,$ p$ \C $ r$
+
+$( p \c  r \And  s\Iff  q)$ \C $( p \And  q \c  r)$
+
+$( q \c  p \Iff  r \And  s)$ ; $ q$ \C $( p \c  r)$
+
+$( p \And  r \c  q \And  s)$ ; $ r$ \C $( p \c  q)$
+
+$( p \And  r \c  q)$;$ r$ \C $( p \Iff  p \And  q)$
+
+$( P \Iff q\And r)$; $ q$,$ r$ \C $(\U \c  P)$
+
+$( p \c  q)$ + $( p \c  r)$ \C $( p \c  q \And  r)$
+
+$( p \Iff  q)$ + $( R \Iff  r)$ \C $( p \And  R \c  q \And  r)$
+
+$( q \And  Q\Iff  p)$-$( q \c  r)$ \C $( p \c r )$
+
+$( p \c  q)$;($( r \Iff  p \And  s)$; $ r$) \C $ q$
+
+$( p \And  q \c  r)$ ; $ p$, $( q \And  s)$ \C $ r$
+
+$( p \c  q \Iff  r \And  s)$ \C $( p \And  q \c  r)$
+
+$( p \And  q\And  r\c  s)$;$ p$,$ q$,$ r$ \C $ s$
+
+$( p \c  q\And  r\Iff  s)$;$ p$,$ q$,$ r$ \C $ s$
+
+$( p \c  q\And  r\Iff  s)$;$ q$,$ p$,$ r$ \C $ s$
+
+$( p \c  q\And  r\Iff  s)$;$ r$,$ q$,$ p$ \C $ s$
+
+$( q \c   r \And  s \Iff  p)$ ; $ q$ \C $( p \c  r)$
+
+$( p \c  s\Iff  q\And  r)$;$ p$,$ q$,$ r$ \C $ s$
+
+$( p \c  s\Iff  q\And  r)$;$ q$,$ p$,$ r$ \C $ s$
+
+$( p \c  s\Iff  q\And  r)$;$ r$,$ q$,$ p$ \C $ s$
+
+$( p \And  q \c  r)$ \C $( p \And  q \c  r \And  q)$
+
+$( q\Iff  p)$ \C $( Q \c  p \And  r \Iff q\And  r)$
+
+$( p\Iff  q)$ \C $( Q \c  p \And  r \Iff q\And  r)$
+
+$( q \c  r)$ \C $( p \And  q \c  p \And  q \And  r)$
+
+$(q \And  r\Iff  P)$; $q$,$ r$ \C $(\U \c  P)$
+
+$( p \c  q)$ \C $( r \And  s \And  p \c  q \And  r)$
+
+$( Q \And  p\Iff  q)$;$ Q$ \C $( p \c  p \And  q)$
+
+$( p \c   q \Iff  r)$ \C $( p \And  q \c  r \And  q)$
+
+$( q \c   p \Iff  r)$ \C $( p \And  q \c  r \And  q)$
+
+$( p \c  q \Iff  r)$; $( p \And q)$ \C $( p \And  r)$
+
+$( p \c  r \Iff  q)$; $( p\And  q)$ \C $( p \And  r)$
+
+$( q \c  r)$ \C $( p \And  q \Iff  p \And  q\And  r)$
+
+$( p \c  q \Iff  r)$ \C $( p \And  r\Iff  p \And  q)$
+
+$( p \c  r \Iff  q)$ \C $( p \And  r\Iff  p \And  q)$
+
+$( Q \And  R \Iff  q)$;($( p \c  q)$;$ p$) \C $ Q$
+
+$( Q \And  R \Iff  q \And  r)$ ; $ Q$,$ R$ \C $ q$
+
+$( p \And  q\And  r\Iff  s)$;$ p$,$ q$,$ r$ \C $ s$
+
+$( p \And  q \c  r \Iff  s)$;$ p$,$ q$,$ r$ \C $ s$
+
+$( p \And  q \c  s \Iff  r)$;$ p$,$ q$,$ r$ \C $ s$
+
+$( s \And  q \Iff  p)$ \C $( p \And  r \c  q \And  r)$
+
+$( p \Iff  s \And  q)$ \C $( p \And  r \c  q \And  r)$
+
+$( p\Iff q)$ \C $( p \And  q \And  r \Iff  p \And  r)$
+
+$( q\Iff p)$ \C $( p \And  q \And  r \Iff  p \And  r)$
+
+$( p\Iff q)$ \C $( p \And  r \Iff  p \And  q \And  r)$
+
+$( q\Iff p)$ \C $( p \And  r \Iff  p \And  q \And  r)$
+
+$( q \c  r)$ \C $( p \And  q \And  r \Iff  p \And  q)$
+
+$( p \c  q)$ - $( q \Iff  r \And  R)$ \C $( p \c  r)$
+
+$( p \Iff  q \And  Q)$ - $( q \c  r)$ \C $( p \c  r)$
+
+$( q \Iff  Q \And  R )$;($( p \c  q)$;$ p$) \C $ Q$
+
+$( p \And  r \c  q)$ ;  $( r \And  s)$ \C $( p \c  q)$
+
+$( r \Iff  p \And  q )$;$ r$ \C $( Q \c  Q \And  q)$
+
+$(  q \And  r\Iff  Q \And  R )$ ; $ Q$,$ R$ \C $ q$
+
+$( q \Iff  r)$ H $ p$ \C $( p \And  q \Iff  p \And  r)$
+
+$(  r \Iff  p \And  q) $ \C $( p \And  q \c  p \And  r)$
+
+$ p$,$ q$,$ r$,$ s$ \C $( p \And  q \And  r \And  s)$
+
+$( p \And  q \Iff  r)$ \C $( p \And  q \Iff  r \And  p)$
+
+$( q \And  p \Iff  r \And  p)$ \C $( p \c ( q \Iff  r))$
+
+$ q$, $( Q \And  r)$   \C $( p  \c  p \And  q \And  r)$
+
+ $( Q \And  r)$ ,$ q$  \C $( p  \c  p \And  q \And  r)$
+
+$( p \And  r \c  s \Iff  q)$;$ r$,$ s$ \C $( p \c  q)$
+
+$( p \And  r \c  s \Iff  q)$;$ s$,$ r$ \C $( p \c  q)$
+
+$( p \And  r \c  q \Iff  s)$;$ r$,$ s$ \C $( p \c  q)$
+
+$( p \And  r \c  q \Iff  s)$;$ s$,$ r$ \C $( p \c  q)$
+
+$ q$,$ r$,$ s$ \C $( P \c  P \And  q\And r \And  s)$
+
+$( s\c p\Iff q)$; $ s$ \C $( p \And  r \c  q \And  r)$
+
+$( p \And r \And  s\Iff  q)$;$ r$,$ s$ \C $( p \c  q )$
+
+$( Q \And  R \c  p \Iff  q)$;$ p$,$ Q$,$ R$ \C $ q$
+
+$( Q \And  R \c  p \Iff  q)$;$ Q$,$ p$,$ R$ \C $ q$
+
+$( Q \And  R \c  q \Iff  p)$;$ p$,$ Q$,$ R$ \C $ q$
+
+$( Q \And  R \c  q \Iff  p)$;$ Q$,$ p$,$ R$ \C $ q$
+
+$( p \And  q \c  r)$; $ p$,$ q$ \C $( s \c  r \And  s)$
+
+$( Q \And  R \c  p \Iff  q)$;$ R$,$ Q$,$ p$ \C $ q$
+
+$( q \c  r \Iff  p \And  s)$ ; $ s$,$ q$ \C $( p \c  r)$
+
+$( q \c  r \Iff  p \And  s)$ ; $ q$,$ s$ \C $( p \c  r)$
+
+$( q \And  r \And  s\Iff p)$;$ r$,$ s$ \C $( p \Iff  q)$
+
+$( q \And  r \And  s\Iff p)$;$ r$,$ s$ \C $( q \Iff  p)$
+
+$( q \Iff  p \And r \And  s)$;$ r$,$ s$ \C $( p \c  q )$
+
+$( p \And  q \c  r \Iff  s)$;$ q$ \C $( p \And  r\c  s)$
+
+$( p \And  q \c  s \Iff  r)$;$ q$ \C $( p \And  r\c  s)$
+
+$( s \c  q\Iff  p)$;$ s$ \C $( p \And  r \c  q \And  r)$
+
+$( P \And  Q\c  q\Iff  r)$;$ P$,$ Q$ \C $( q \c  r)$
+
+$( p \And  q \And  r \c  s)$; $ q$, $ r$ \C $( p \c  s)$
+
+$( p\c  q)$ \C $( Q \c  p\And  r \Iff q\And  p\And  r)$
+
+$( p \And  q \c  r)$; $ q$ \C $( p \And  s\c  r\And  s)$
+
+$( s\c p\Iff q)$; $ s$ \C $( p \And  r \Iff  q \And  r)$
+
+$( q \c   p \And  s \Iff  r)$ ; $ s$,$ q$ \C $( p \c  r)$
+
+$( q \c   p \And  s \Iff  r)$ ; $ q$,$ s$ \C $( p \c  r)$
+
+$( P \And  Q \c  r\Iff  q)$;$ P$,$ Q$ \C $( q \c  r)$
+
+ \C $(( p \c ( q \Iff  r)) \c ( p \And  q \Iff  p \And  r))$
+
+$( p \And  q \c  r)$,$( r \c  q)$ \C $( p \c  q \Iff  r)$
+
+$( r \c  q)$,$( p \And  q \c  r)$ \C $( p \c  q \Iff  r)$
+
+$( p \And  q \c  r)$,$( r \c  q)$ \C $( p \c  r \Iff  q)$
+
+$( r \c  q)$,$( p \And  q \c  r)$ \C $( p \c  r \Iff  q)$
+
+$( p\c  q)$ \C $( Q \c  p \And  q \And  r\Iff p\And  r)$
+
+$( p \And  Q \c  q)$;($( R \c  Q)$;$ R$),$ p$ \C $ q$
+
+$( p \And  Q \c  q)$;$ p$,($( R \c  Q)$;$ R$) \C $ q$
+
+$( p \And  t\Iff  q)$;($( s \c  t)$;$ s$) \C $( p \c  q)$
+
+$( p \And  q \c  r)$;$ p$,($( Q \Iff  q)$;$ Q$) \C $ r$
+
+$( p \And  q \c  r)$;$ p$,($( q \Iff  Q)$;$ Q$) \C $ r$
+
+$( p \And  q \c  r)$;($( Q \Iff  q)$;$ Q$),$ p$ \C $ r$
+
+$( p \And  q \c  r)$;($( q \Iff  Q)$;$ Q$),$ p$ \C $ r$
+
+$( p \Iff  q \And  r \And  s)$;$ r$,$ s$ \C $( p \Iff  q)$
+
+$( p \Iff  q \And  r \And  s)$;$ r$,$ s$ \C $( q \Iff  p)$
+
+$( q \Iff  Q\And R)$;$ Q$,$ R$ \C $( p \c  p \And  q)$
+
+$( r \c  q\Iff p)$ ! $( p \c  r)$ \C $( q \And  r\Iff  p)$
+
+$( p \And  r \c  q)$;($( s \Iff  r)$;$ s$) \C $( p \c  q)$
+
+$( q \Iff  p \And  t)$;($( s \c  t)$;$ s$) \C $( p \c  q)$
+
+$( p \And  r \c  q)$;($( r \Iff  s)$;$ s$) \C $( p \c  q)$
+
+$( q \c  r)$; ($( Q \And  R \c  q)$;$ R$,$ Q$) \C $ r$
+
+ \C $(( p \c ( q \Iff  r)) \Iff ( p \And  q \Iff  p \And  r))$
+
+ \C $(( p \And  q \Iff  p \And  r) \Iff ( p \c ( q \Iff  r)))$
+
+$( q \And  s\Iff  p)$;$ s$ \C $( p \And  r\Iff  q \And  r)$
+
+$( q \And  s\Iff  p)$;$ s$ \C $( q \And  r\Iff  p \And  r)$
+
+$( p \c  q)$ + $( p \c  r)$ \C $( p \c  q \And  r \And  p)$
+
+$( r \c  q\Iff p)$ ! $( p \c  r)$ \C $( p \Iff  q \And  r)$
+
+$( r \c  p\Iff q)$ ! $( p \c  r)$ \C $( p \Iff  q \And  r)$
+
+$( r\c q)$ H $ P$, $ Q$ \C $( P \And  Q \And  r \c  q)$
+
+$ p\p$,$ q\p$,$ r\p$ H $ p$ \C $( p \c  p\p \And  q\p \And  r\p)$
+
+$( p \And  Q \c ( q \c  r))$;$ Q$ \C $( p \And  q \c  r)$
+
+$( q \c  r)$;($( p \And  R \c  q)$; $ R$) \C $( p \c r )$
+
+$( Q\c  R \Iff  q )$;$ Q$,$ R$ \C $( p  \c  p \And  q )$
+
+$( Q\c  R \Iff  q )$;$ R$,$ Q$ \C $( p  \c  p \And  q )$
+
+$( Q\c  q \Iff  R )$;$ Q$,$ R$ \C $( p  \c  p \And  q )$
+
+$( Q\c  q \Iff  R )$;$ R$,$ Q$ \C $( p  \c  p \And  q )$
+
+$( p \Iff  q \And  s)$;$ s$ \C $( p \And  r\Iff  q \And  r)$
+
+$( p \Iff  q \And  s)$;$ s$ \C $( q \And  r\Iff  p \And  r)$
+
+$( p \c  Q)$-$( Q\Iff  q)$ \C $( r \And  p \c  r \And  q)$
+
+$( p \c  Q)$-$( q\Iff  Q)$ \C $( r \And  p \c  r \And  q)$
+
+$( p \Iff  q \And  r)$;$ q$,($( Q \Iff  r)$; $ Q$) \C $ p$
+
+$( p \Iff  q \And  r)$;($( Q \Iff  r)$; $ Q$),$ q$ \C $ p$
+
+$( p \Iff  q \And  r)$;$ q$,($( r \Iff  Q)$; $ Q$) \C $ p$
+
+$( p \Iff  q \And  r)$;($( r \Iff  Q)$; $ Q$),$ q$ \C $ p$
+
+$( p \And  Q \c  q)$;($( R \c  Q)$;$ R$) \C $( p \c  q)$
+
+$( Q \Iff  q)$;($( r \c  Q)$;$ r$) \C $( p \c  p \And  q)$
+
+$( q \Iff  Q)$;($( r \c  Q)$;$ r$) \C $( p \c  p \And  q)$
+
+$( p \Iff  q \And  r )$; ($( Q \c  r)$; $ Q$),$ q$ \C $ p$
+
+$( p \Iff  q \And  r )$; $ q$, ($( Q \c  r)$; $ Q$)\C $ p$
+
+$( p \And  q\And  r\c  s \And  Q)$;$ p$,$ q$,$ r$ \C $ s$
+
+$( r \Iff  P \And  Q \And  R )$; $ P$,$ Q$,$ R$ \C $ r$
+
+$( p \And  s \Iff  q)$ ; $ s$ \C $( p \And  r \c  q \And  r)$
+
+$( q \Iff  p \And  s)$ ; $ s$ \C $( p \And  r \c  q \And  r)$
+
+$( p \c  q \And  Q)$ \C $( p \And  r \c  p \And  q \And  r)$
+
+$( p \c  q \Iff  r)$ \C $( p \And  q \And  s \c  r \And  s )$
+
+$( Q \c  q)$ + $( R \c  r)$ \C $( Q \And  R\c  q \And  r)$
+
+$( p \Iff  q \And  r)$;($( Q \Iff  r)$;$ Q$) \C $( q \c  p)$
+
+$( p \Iff  q \And  r)$;($( r \Iff  Q)$;$ Q$) \C $( q \c  p)$
+
+$( p \And  q\And  r\c  s)$;$ p$,$ q$ \C $( r \c  r \And  s)$
+
+ \C $(( p \And ( q \Iff  r)) \Iff ( p \And ( q \And  p \Iff  r)))$
+
+ \C $(( p \And ( p \And  q \Iff  r)) \Iff ( p \And ( q \Iff  r)))$
+
+$ q$ H $ P$ , $ Q$ , $ R$ \C $( P \And  Q \And  R \c  q)$
+
+$( p \And  q\And  r\c  s)$;$ p$,$ q$,$( Q \And  r)$ \C $ s$
+
+$( p \And  q\And  r\c  s)$;$ q$,$( Q \And  r)$,$ p$ \C $ s$
+
+$( p \And  q\And  r\c  s)$;$( Q \And  r)$,$ p$,$ q$ \C $ s$
+
+$( p \c ( Q \c  R))$ H $ q$  \C $( p \And  q \And  Q\c  R)$
+
+$( p \And  q \And  r \c  s)$;$ q$ \C $( p \And  r\c  p \And  s)$
+
+$( p \c  r \And  s)$; $( r \c  q)$, $( s \c  q)$ \C $( p \c  q)$
+
+$( p\And  s\c  q)$; $ s$ \C $( p \And  r \c  p \And  q \And  r)$
+
+$( p \And  q \And  s \c  r)$,$( p \c  s)$ \C $( p \And  q \c  r)$
+
+$( p \c  s)$,$( p \And  q \And  s \c  r)$ \C $( p \And  q \c  r)$
+
+$( p \And  s \c  q \Iff  r)$;$ s$ \C $( p \And  q \c  p \And  r)$
+
+$( p \And  s \c  r \Iff  q)$;$ s$ \C $( p \And  q \c  p \And  r)$
+
+$( p \Iff  q)$ \C $(( r \Iff  s \And  p) \Iff ( r \Iff  s \And  q))$
+
+$( p \c  q)$ - $( p \c  r)$ ;$( q \And  r \c  s)$ \C $( p \c  s)$
+
+$( p \And  q \c  r)$,$( p \And  r \c  q)$ \C $( p \c  q \Iff  r)$
+
+$( p \And  r \c  q)$;($( r \And  t\Iff  s)$;$ s$) \C $( p \c  q)$
+
+$( q \And  r \c  p)$;$ r$,($( r \c  R)$-$( q \Iff  R)$) \C $ p$
+
+$( q \And  r \c  p)$;$ r$,($( r \c  R)$-$( R \Iff  q)$) \C $ p$
+
+$( q \And  r \c  p)$;($( r \c  R)$-$( q \Iff  R)$),$ r$ \C $ p$
+
+$( q \And  r \c  p)$;($( r \c  R)$-$( R \Iff  q)$),$ r$ \C $ p$
+
+$( p\And  s\c  q)$; $ s$ \C $( p \And  r \Iff  p \And  q \And  r)$
+
+$( p \And  q \c  r)$ ;($( s \c  q)$; $ s$) \C $( p \c  p \And  r)$
+
+$( p \And  q \c  r)$ ; $( q \And  s)$,$ p$ \C $( t \c  t \And  r)$
+
+$( p \And  q\And  r \And  Q\c  s)$;$ p$,$ q$,$ r$,$ Q$ \C $ s$
+
+$( q \And  s \Iff  Q \And  R \And  S)$;$ Q$,$ R$,$ S$ \C $ q$
+
+$( P \And  Q \And  R \c  r)$ ; $ P$,$ Q$,$ R$ \C $( s \c  r)$
+
+$( p \And  r \c  q)$;($( s \Iff   r \And  t)$;$ s$) \C $( p \c  q)$
+
+$( p \And  q \c  r)$ ; $ p$, $( q \And  s)$ \C $( t \c  t \And  r)$
+
+$( p \c  r\Iff s)$ \C $( p \And  q \And  r \Iff  p \And  q \And  s)$
+
+$( p \c  s\Iff r)$ \C $( p \And  q \And  r \Iff  p \And  q \And  s)$
+
+$( p \And  q \c  r)$ \C $( p \And  q \And  s \c  p \And  r \And  s)$
+
+$( p \Iff  Q \And  R)$-$( Q\c q)$ \C $( r \And  p \c  r \And  q)$
+
+$( Q \And  p \And  S\Iff  q)$;$ Q$,$ S$ \C $( p \c  p \And  q)$
+
+$( p \And  q \And  Q \c  r \Iff  s)$;$ p$,$ q$,$ Q$,$ r$ \C $ s$
+
+$( p \And  q \And  Q \c  s \Iff  r)$;$ p$,$ q$,$ Q$,$ r$ \C $ s$
+
+$( q \And  r\Iff p)$ \C $( q \And  r \And  s  \c  p \And  q \And  s)$
+
+$( p \And  P \c  q)$ ; $ P$ \C $( r \And  s \And  p \c  q \And  r)$
+
+$( p \c  q \Iff  r)$ ; $ p$ \C $( Q \And  q \And  s \c  r \And  s )$
+
+$( p \c  Q)$-$( Q\Iff  r\p \And  q)$ \C $( r \And  p \c  r \And  q)$
+
+$( Q \Iff  R)$, $( q\p \Iff  r\p)$ \C $( Q \And  q\p \Iff  R \And  r\p)$
+
+$( p \c  p \And  q \Iff  p \And  r)$ \C $( p \And  q \Iff  p \And  r)$
+
+$ p$,$ q$,$ r$,$ s$,$ P$ \C $( p \And  q \And  r \And  s\And  P)$
+
+$( p \Iff  q \And  r)$ \C $( q \And  r \And  s  \c  p \And  q \And  s)$
+
+$( p \c  q)$,$( p \c  r)$,$( p \c  s)$ \C $( p \c  q \And  r \And  s)$
+
+$( p \And  q \c  r)$;$ p$,($( Q \And  R \c  q)$;$ Q$,$ R$) \C $ r$
+
+$( p \And  q \c  r)$;($( Q \And  R \c  q)$;$ Q$,$ R$),$ p$ \C $ r$
+
+$( q \And  r \And  s\Iff p)$;$ r$,($( t \c  s)$; $ t$) \C $( q \c  p)$
+
+$( q \And  r \And  s\Iff p)$;($( t \c  s)$; $ t$),$ r$ \C $( q \c  p)$
+
+ \C $(( p \c  p \And  q \Iff  p \And  r) \c ( p \And  q \Iff  p \And  r))$
+
+ \C $(( p \c ( p \And  q \c  p \And  s)) \Iff ( p \And  q \c  p \And  s))$
+
+$( p \And  Q \And  S\c  q)$;($( R \c  Q)$;$ R$),$ p$,$ S$ \C $ q$
+
+$( p \And  Q \And  S\c  q)$;$ S$,($( R \c  Q)$;$ R$),$ p$ \C $ q$
+
+$( p \And  Q \And  S\c  q)$;$ p$,$ S$,($( R \c  Q)$;$ R$) \C $ q$
+
+$( p \And  q\Iff r)$; ($( Q \And  R \c  q)$;$ Q$,$ R$),$ p$ \C $ r$
+
+$( P \And  Q \c  q \Iff  p)$;$ P$,($( s\c Q)$;$ s$) \C $( p \c  q)$
+
+$( P \And  Q \c  q \Iff  p)$;($( s\c Q)$;$ s$),$ P$ \C $( p \c  q)$
+
+$( P \And  Q \c  p \Iff  q)$;$ P$,($( s\c Q)$;$ s$) \C $( p \c  q)$
+
+$( P \And  Q \c  p \Iff  q)$;($( s\c Q)$;$ s$),$ P$ \C $( p \c  q)$
+
+$( p \And  q \And  r \c  s)$;($( Q \c  q)$;$ Q$),$ r$ \C $( p \c  s)$
+
+$( p \And  q \And  r \c  s)$;$ r$,($( Q \c  q)$;$ Q$) \C $( p \c  s)$
+
+$( p \And  q \c  r)$;($( Q \c  p)$;$ Q$),($( R\c q)$;$ R$) \C $ r $
+
+$( P \And  Q \And  R\c q)$;$ P$,$ Q$,$ R$ \C $( p  \c  p \And  q)$
+
+$( p \And  q\Iff  r)$; $ p$,($( Q \And  R \c  q)$;$ Q$,$ R$) \C $ r$
+
+$( p \Iff  q \And  r \And  s)$;$ r$,($( t \c  s)$; $ t$) \C $( q \c  p)$
+
+$( p \Iff  q \And  r \And  s)$;($( t \c  s)$; $ t$),$ r$ \C $( q \c  p)$
+
+$( Q \And  R \And  S\c  p \Iff  q)$;$ Q$,$ R$,$ S$ \C $( p \c  q)$
+
+$( Q \And  R \And  S\c  q \Iff  p)$;$ Q$,$ R$,$ S$ \C $( p \c  q)$
+
+$( p \And  q \And  Q \And  R \c  r)$; $ q$, $ Q$,$ R$ \C $( p \c  r)$
+
+$ p\p$,$ q\p$,$ r\p$ $ s\p$ H $ p$ \C $( p \c  p\p \And  q\p \And  r\p\And  s\p)$
+
+$( p \And  Q \And  S\c  q)$;($( R \Iff  Q)$;$ R$),$ p$,$ S$ \C $ q$
+
+$( p \And  Q \And  S\c  q)$;$ S$,($( R \Iff  Q)$;$ R$),$ p$ \C $ q$
+
+$( p \And  Q \And  S\c  q)$;$ p$,$ S$,($( R \Iff  Q)$;$ R$) \C $ q$
+
+$( r \Iff  p \And  q)$; $ p$,($( Q \And  R \c  q)$;$ Q$,$ R$) \C $ r$
+
+$( r \Iff  p \And  q)$; ($( Q \And  R \c  q)$;$ Q$,$ R$),$ p$ \C $ r$
+
+$( r \c  q)$;($( Q \And  R \c  r)$;$ Q$,$ R$) \C $( p \c  p \And  q)$
+
+$( p \And  r \c  q)$;($( s \c  r)$;($( Q \c  s)$;$ Q$)) \C $( p \c  q)$
+
+$( p \And  Q \And  R \c  q)$;$ Q$,$ R$ \C $( r \And  p \c  r \And  q)$
+
+$( q \Iff  Q\And R \And S )$;$ Q$,$ R$,$ S$ \C $( p \c  p \And  q)$
+
+$( r\Iff  p \And  q)$;($( p \Iff  Q \And  R)$;$ Q$,$ R$),$ q$ \C $ r $
+
+$( r\Iff  p \And  q)$;$ q$,($( p \Iff  Q \And  R)$;$ Q$,$ R$) \C $ r $
+
+$( p \And  s \c  q)$; ($( t \c  s)$; $ t$) \C $( p \And  r \c  q \And  r)$
+
+$( p\And  q\Iff  r)$;($( Q \And  R\Iff  q)$;$ Q$,$ R$) \C $( p \c  r)$
+
+$( p \And  Q \c  q)$;($( R \And  S\c  Q)$;$ R$,$ S$) \C $( p \c  q)$
+
+$( p\And  q\Iff  r)$;($( q \Iff  Q \And  R)$;$ Q$,$ R$) \C $( p \c  r)$
+
+$( r \Iff  p\And  q)$;($( Q \And  R\Iff  q)$;$ Q$,$ R$) \C $( p \c  r)$
+
+$( p \And  r \c  q)$;($( s \c  r)$;($( s \Iff  Q)$;$ Q$)) \C $( p \c  q)$
+
+$( p \And  r \c  q)$;($( s \c  r)$;($( Q \Iff  s)$;$ Q$)) \C $( p \c  q)$
+
+$( p \And  r \c  q)$;($( r \Iff  s)$;($( Q \c  s)$;$ Q$)) \C $( p \c  q)$
+
+$( p \And  r \c  q)$;($( s \Iff  r)$;($( Q \c  s)$;$ Q$)) \C $( p \c  q)$
+
+$( r \Iff  P \And  Q \And  R \And  S)$; $ P$,$ Q$,$ R$,$ S$ \C $ r$
+
+$( q \Iff  p \And  s \And  S)$ ; $ s$,$ S$ \C $( p \And  r \c  q \And  r)$
+
+$( p \And  s \And  S\Iff  q)$ ; $ s$,$ S$ \C $( p \And  r \c  q \And  r)$
+
+$( Q \c  q)$ H $ P$,$ R$,$ S$ \C $( P \And  R \And  S\And  Q \c  q)$
+
+$( r \Iff  p\And  q)$;($( q \Iff  Q \And  R)$;$ Q$,$ R$) \C $( p \c  r)$
+
+$( Q \And  R \And S\c  q)$;$ Q$,$ R$,$( S\And  s)$ \C $( q \And  s)$
+
+$( Q \And  R \And S\c  q)$;$ R$,$( S\And  s)$,$ Q$ \C $( q \And  s)$
+
+$( Q \And  R \And S\c  q)$;$( S\And  s)$,$ Q$,$ R$ \C $( q \And  s)$
+
+$( p \c ( r \c  q))$ H $ Q$,$ R$  \C $( p \And  Q \And  R \And  r \c  q)$
+
+$ q$ H $ P$ , $ Q$ , $ R$ ,$ S$ \C $( P \And  Q \And  R \And  S\c  q)$
+
+$( R \c  q )$;($( Q \And  p \c  R)$;($( T \c  Q)$;$ T$)) \C $( p \c q )$
+
+$( p \Iff  q \And  r)$;($( r \Iff  Q)$;($( R \c  Q)$;$ R$)) \C $( q \c  p)$
+
+$( p \Iff  q \And  r)$;($( Q \Iff  r)$;($( R \c  Q)$;$ R$)) \C $( q \c  p)$
+
+$( q \And  r \Iff  p)$;($( r \Iff  Q)$;($( R \c  Q)$;$ R$)) \C $( q \c  p)$
+
+$( q \And  r \Iff  p)$;($( Q \Iff  r)$;($( R \c  Q)$;$ R$)) \C $( q \c  p)$
+
+$( p \And  q\And  r\c  s)$;$ p$,$ q$,$( Q \And  r)$ \C $( t \c  t \And  s)$
+
+$( p \And  q\And  r\c  s)$;$ q$,$( Q \And  r)$,$ p$ \C $( t \c  t \And  s)$
+
+$( p \And  q\And  r\c  s)$;$( Q \And  r)$,$ p$,$ q$ \C $( t \c  t \And  s)$
+
+$( p \Iff  Q \And  R)$-$( Q\Iff  r\p \And  q)$ \C $( r \And  p \c  r \And  q)$
+
+ \C $( p \And  q \And ( r \And  p \c  s \And  q) \Iff  p \And  q \And ( r \c  s))$
+
+ \C $( p \And  q \And ( r \And  p \Iff  s \And  q) \c  p \And  q \And ( r \Iff  s))$
+
+$( p \And  q\And  r \And  Q\And  R\c  s)$;$ p$,$ q$,$ r$,$ Q$,$ R$ \C $ s$
+
+$( p \And  q \And  Q \And R\c  s \Iff  r)$;$ p$,$ q$,$ Q$,$ R$,$ r$ \C $ s$
+
+$( P \And  Q \And  R \And  S\c  r)$ ; $ P$,$ Q$,$ R$,$ S$ \C $( s \c  r)$
+
+$( Q \And  R \And  S\c  q)$;($( p \Iff  Q \And  s)$;$ p$),$ R$,$ S$ \C $ q$
+
+$( Q \And  R \And  S\c  q)$;$ R$,($( p \Iff  Q \And  s)$;$ p$),$ S$ \C $ q$
+
+$( Q \And  R \And  S\c  q)$;$ R$,$ S$,($( p \Iff  Q \And  s)$;$ p$) \C $ q$
+
+$( p \And  q \c  r)$ ;$( q \And  s)$,($( Q \c  p)$;$ Q$) \C $( t \c  t \And  r)$
+
+$( p \And  q \c  r)$ ;($( Q \c  p)$;$ Q$),$( q \And  s)$ \C $( t \c  t \And  r)$
+
+$( p \And  q \And  Q\And  R \c  r \Iff  s)$;$ p$,$ q$,$ Q$,$ R$,$ r$ \C $ s$
+
+$( p \And  Q \And  R\c  q)$;$ Q$ \C $( p \And  R \And  r \c  p \And  q \And  r)$
+
+$ p$,$ q$,$ r$,$ s$,$ P$,$ Q$ \C $( p \And  q \And  r \And  s\And  P\And  Q )$
+
+$( p \And  P \And  Q \c  q)$ ; $ P$ , $ Q$ \C $( r \And  s \And  p \c  q \And  r)$
+
+$( p \And  Q \And  S\And  r \c  q)$;$ r$,$ p$,$ S$,($( R \c  Q)$;$ R$) \C $ q$
+
+$( p \And  Q \And  S\And  r \c  q)$;$ r$,$ S$,($( R \c  Q)$;$ R$),$ p$ \C $ q$
+
+$( p \And  Q \And  S\And  r \c  q)$;$ r$,($( R \c  Q)$;$ R$),$ p$,$ S$ \C $ q$
+
+$( p \And  Q \And  S\And  r \c  q)$;($( R \c  Q)$;$ R$),$ p$,$ S$,$ r$ \C $ q$
+
+$( p \And  r \c  q)$;($( Q \And R \And  S\c  r)$;$ Q$,$ R$,$ S$) \C $( p \c  q)$
+
+$( p \And  p\p \And  q\p\And  r\p\And  s\p \c  r)$; $ p\p$,$ q\p$,$ r\p$,$ s\p$ \C $( p \c  r)$
+
+$( p \And  Q \And  R \And  S\c  q)$; $ p$,$ Q$,$ R$,$ S$ \C $( r \c  q \And  r)$
+
+$( Q \And  R \And  S\And  P \c  p \Iff  q)$;$ Q$,$ R$,$ S$,$ P$ \C $( p \c  q)$
+
+$( Q \And  R \And  S\And  P \c  q \Iff  p)$;$ Q$,$ R$,$ S$,$ P$ \C $( p \c  q)$
+
+$( R\c r)$ + $( S\c s)$ \C $( R \And  r\p\c r \And  s)$  $( S\And  s\p\c  r \And  s)$
+
+$( r \Iff  P \And  Q \And  R \And  S\And  p\p)$; $ P$,$ Q$,$ R$,$ S$,$ p\p$ \C $ r$
+
+$( p \And  Q \And  R \And  S\c  q)$; $ Q$,$ R$,$ S$ \C $( p \And  r \c  q \And  r)$
+
+$( P \And  Q \And  R \c  q \Iff  S)$ ; $ P$,$ Q$,$ R$,$ S$ \C $( p \c  q \And  p)$
+
+$( P \And  Q \And  R \c  q \Iff  S)$ ; $ P$,$ Q$,$ S$,$ R$ \C $( p \c  q \And  p)$
+
+$( P \And  Q \And  R \c  q \Iff  S)$ ; $ P$,$ S$,$ R$,$ Q$ \C $( p \c  q \And  p)$
+
+$( P \And  Q \And  R \c  q \Iff  S)$ ; $ S$,$ Q$,$ R$,$ P$ \C $( p \c  q \And  p)$
+
+$( P \And  Q \And  R \c  S\Iff  q)$ ; $ P$,$ Q$,$ R$,$ S$ \C $( p \c  q \And  p)$
+
+$( P \And  Q \And  R \c  S\Iff  q)$ ; $ P$,$ Q$,$ S$,$ R$ \C $( p \c  q \And  p)$
+
+$( P \And  Q \And  R \c  S\Iff  q)$ ; $ P$,$ S$,$ R$,$ Q$ \C $( p \c  q \And  p)$
+
+$( P \And  Q \And  R \c  S\Iff  q)$ ; $ S$,$ Q$,$ R$,$ P$ \C $( p \c  q \And  p)$
+
+$ q$ H $ P$,$ Q$ , $ R$ ,$ S$,$ p\p$ \C $( P \And  Q \And  R \And  S\And  p\p\c  q)$
+
+$( Q \c  q)$ H $ P$,$ R$,$ S$,$ p\p$ \C $( P \And  R \And S\And  p\p \And  Q \c  q)$
+
+$( p \And  p\p \And  q\p\And  r\p \c  r)$; $ p\p$,$ q\p$,($( Q \c  r\p)$;$ Q$) \C $( p \c  r)$
+
+$( p \And  p\p \And  q\p\And  r\p \c  r)$; ($( Q \c  r\p)$;$ Q$),$ p\p$,$ q\p$ \C $( p \c  r)$
+
+$( p \And  p\p \And  q\p\And  r\p \c  r)$; $ p\p$,($( Q \c  r\p)$;$ Q$),$ q\p$ \C $( p \c  r)$
+
+$( r\Iff  p \And  q)$;($( p \Iff  Q \And  R)$;$ Q$,($( p\p \c  R)$;$ p\p$)),$ q$ \C $ r $
+
+$( r\Iff  p \And  q)$;$ q$,($( p \Iff  Q \And  R)$;$ Q$,($( p\p \c  R)$;$ p\p$)) \C $ r $
+
+$( R\Iff r)$ + $( S\Iff s)$ \C $( R \And  r\p\c r \And  s)$  $( S\And  s\p\c  r \And  s)$
+
+$( r\Iff R)$ + $( s\Iff S)$ \C $( R \And  r\p\c r \And  s)$  $( S\And  s\p\c  r \And  s)$
+
+$( Q \And  R \c  p \Iff  q)$;($( p\p \c  Q)$;$ p\p$),($( p\pp \c  R)$;$ p\pp$) \C $( p \c  q)$
+
+$( Q \And  R \c  q \Iff  p)$;($( p\p \c  Q)$;$ p\p$),($( p\pp \c  R)$;$ p\pp$) \C $( p \c  q)$
+
+$( r\Iff R)$ + $( S\Iff s)$ \C $( R \And  r\p\c r \And  s)$  $( S\And  s\p\c  r \And  s)$
+
+$( R\Iff r)$ + $( s\Iff S)$ \C $( R \And  r\p\c r \And  s)$  $( S\And  s\p\c  r \And  s)$
+
+$( r\Iff  p \And  q)$;($( p \Iff  Q \And  R)$;$ Q$,($( p\p \c  R)$;$ p\p$)) \C $( q \c  r)$
+
+$( q \Iff  Q \And  R)$;($( p\p \And  q\p \And  r\p \c  Q)$;$ p\p$ ,$ q\p$ ,$ r\p$ ),$ R$ \C $ q$
+
+$( q \Iff  Q \And  R)$;$ R$,($( p\p \And  q\p \And  r\p \c  Q)$;$ p\p$ ,$ q\p$ ,$ r\p$ ) \C $ q$
+
+$( Q \And  R \And  S\c  q)$ ; $ R$,($( p\p \And  r\p \c  S)$; $ p\p$,$ r\p$) \C $( Q \c  q)$
+
+$( Q \And  R \And  S\c  q)$ ; ($( p\p \And  r\p \c  S)$; $ p\p$,$ r\p$),$ R$ \C $( Q \c  q)$
+
+$( p \And  q\And  r \And  Q\And  R \And  S\c  s)$;$ p$,$ q$,$ r$,$ Q$,$ R$,$ S$ \C $ s$
+
+$ p$,$ q$,$ r$,$ s$,$ P$,$ Q$,$ R$ \C $( p \And  q \And  r \And  s\And  P\And  Q \And  R)$
+
+$( p \And  P \And  Q \And  R \c  q)$ ; $ P$ , $ Q$ , $ R$ \C $( r \And  s \And  p \c  q \And  r)$
+
+$( p \And  p\p \And  q\p\And  r\p\And  s\p \And  p\ppp \c  r)$; $ p\p$,$ q\p$,$ r\p$,$ s\p$,$ p\ppp$ \C $( p \c  r)$
+
+$ q$ H $ P$,$ Q$ , $ R$ ,$ S$,$ p\p$,$ q\p$ \C $( P \And  Q \And  R \And  S\And  p\p \And  q\p \c  q)$
+
+$( Q \c  q)$ H $ P$,$ R$,$ S$,$ p\p$,$ q\p$ \C $( P \And  R \And  S\And  Q \And  p\p \And  q\p \c  q)$
+
+$( P \And  Q \And  R \And  S\And  q \c  r)$;($( p\p \c  q)$; $ p\p$), $ Q$, $ R$,$ S$  \C $( P \c  r)$
+
+$( P \And  Q \And  R \And  S\And  q \c  r)$; $ Q$, $ R$,$ S$ , ($( p\p \c  q)$; $ p\p$) \C $( P \c  r)$
+
+$( P \And  Q \And  R \And  S\And  q \c  r)$; $ Q$ ,($( p\p \c  q)$; $ p\p$) , $ R$,$ S$  \C $( P \c  r)$
+
+$( P \And  Q \And  R \And  S\And  q \c  r)$; $ Q$, $ R$, ($( p\p \c  q)$; $ p\p$), $ S$  \C $( P \c  r)$
+
+$ p$,$ q$,$ r$,$ s$,$ P$,$ Q$,$ R$,$ S$ \C $( p \And  q \And  r \And  s\And  P\And  Q \And  R \And  S)$
+
+$( p \And  p\p \And  q\p\And  r\p\And  s\p \And  p\ppp \And  q\ppp\c  r)$; $ p\p$,$ q\p$,$ r\p$,$ s\p$,$ p\ppp$,$ q\ppp$ \C $( p \c  r)$
+
+$( p \And  P \And  Q \And  R \And  S\c  q)$ ; $ P$ , $ Q$ , $ R$ ,$ S$ \C $( r \And  s \And  p \c  q \And  r)$
+
+$ q$ H $ P$,$ Q$ , $ R$ ,$ S$,$ p\p$,$ q\p$,$ r\p$ \C $( P \And  Q \And  R \And  S\And  p\p \And  q\p \And  r\p \c  q)$
+
+$( Q \c  q)$ H $ P$,$ R$,$ S$,$ p\p$,$ q\p$,$ r\p$ \C $( P \And  R \And  S\And  Q \And  p\p \And  q\p \And  r\p \c  q)$
+
+$( P \And  Q \And  R \And  S\And  T \And  p\p \And  q\p \c  s)$;$ P $,$ Q $,$ R $,$ S$,$ T $,$ p\p $,$ q\p$ \C $ s$
+
+$ q$ H $ P$,$ Q$ , $ R$ ,$ S$,$ p\p$,$ q\p$,$ r\p$,$ s\p$ \C $( P \And  Q \And  R \And  S\And  p\p \And  q\p \And  r\p \And  s\p\c  q)$
+
+$( Q \c  q)$ H $ P$,$ R$,$ S$,$ p\p$,$ q\p$,$ r\p$,$ s\p$ \C $( P \And  R \And  S\And  Q \And  p\p \And  q\p \And  r\p \And  s\p \c  q)$
+
+$( P \And  Q \And  R \And  S\And  T \And  p\p \And  q\p\And  r\p \c  s)$;$ P $,$ Q $,$ R $,$ S$,$ T $,$ p\p $,$ q\p$,$ r\p$ \C $ s$
+
+$ q$ H $ P$,$ Q$ , $ R$ ,$ S$,$ p\p$,$ q\p$,$ r\p$,$ s\p$,$ p\pp$ \C $( P \And  Q \And  R \And  S\And  p\p \And  q\p \And  r\p \And  s\p \And  p\pp\c  q)$
+
+$( Q \c  q)$ H $ P$,$ R$,$ S$,$ p\p$,$ q\p$,$ r\p$,$ s\p$,$ p\pp$ \C $( P \And  R \And  S\And  Q \And  p\p \And  q\p \And  r\p \And  s\p \And  p\pp \c  q)$
+
+$( Q \c  q)$ H $ P$,$ R$,$ S$,$ p\p$,$ q\p$,$ r\p$,$ s\p$,$ p\pp$ \C $( P \And  R \And  S\And  Q \And  p\p \And  q\p \And  r\p \And  s\p \And  p\pp \c  q)$
+
+$( P \And  Q \And  R \And  S\And  T \And  p\p \And  q\p \And  r\p \And  s\p \c  s)$;$ P $,$ Q $,$ R $,$ S$,$ T $,$ p\p $,$ q\p$,$ r\p$,$ s\p$ \C $ s$
+
+$ q$ H $ P$,$ Q$ , $ R$ ,$ S$,$ p\p$,$ q\p$,$ r\p$,$ s\p$,$ p\pp$,$ q\pp$ \C $( P \And  Q \And  R \And  S\And  p\p \And  q\p \And  r\p \And  s\p \And  p\pp\And q\pp\c  q)$
+
+$( Q \c  q)$ H $ P$,$ R$,$ S$,$ p\p$,$ q\p$,$ r\p$,$ s\p$,$ p\pp$,$ q\pp$ \C $( P \And  R \And  S\And  Q \And  p\p \And  q\p \And  r\p \And  s\p \And  p\pp \And  q\pp\c  q)$
+
+$( Q \c  q)$ H $ P$,$ R$,$ S$,$ p\p$,$ q\p$,$ r\p$,$ s\p$,$ p\pp$,$ q\pp$,$ r\pp$ \C $( P \And  R \And  S\And  Q \And  p\p \And  q\p \And  r\p \And  s\p \And  p\pp \And q\pp\And r\pp\c  q)$
+
+$ q$ H $ P$,$ Q$ , $ R$ ,$ S$,$ p\p$,$ q\p$,$ r\p$,$ s\p$,$ p\pp$,$ q\pp$,$ r\pp$ \C $( P \And  Q \And  R \And  S\And  p\p \And  q\p \And  r\p \And  s\p \And  p\pp\And  q\pp\And  r\pp\c  q)$
+
+$( P \And  Q \And  R \And  S\And  p\p \And  q\p \And  r\p \And  s\p \And  p\pp \And  q\pp \c  r)$ ;  $ P $,$   Q $,$   R $,$   S$,$   p\p $,$   q\p $,$   r\p $,$   s\p $,$   p\pp $ ,$  q\pp$ \C $ r$
+
+$( Q \c  q)$ H $ P$,$ R$,$ S$,$ p\p$,$ q\p$,$ r\p$,$ s\p$,$ p\pp$,$ q\pp$,$ r\pp$,$ s\pp$ \C $( P \And  R \And  S\And  Q \And  p\p \And  q\p \And  r\p \And  s\p \And  p\pp \And  q\pp\And r\pp\And s\pp\c  q)$
+
+
+Rules with Or, 
+
+$ p$ \C $( p \Or  q)$
+
+$ q$ \C $( p \Or  q)$
+
+ \C $( p \Or  p \c  p)$
+
+ \C $( p \c  p \Or  q)$
+
+ \C $( q \c  p \Or  q)$
+
+ \C $(\U \Iff \U \Or  p)$
+
+ \C $(\U \Iff  p \Or \U)$
+
+ \C $(\U \Or  p \Iff \U)$
+
+ \C $( p \Or \U \Iff \U)$
+
+ \C $( p \Or  p \Iff  p)$
+
+ \C $( p \Iff  p \Or  p)$
+
+ \C $( p \Iff  p \Or  0)$
+
+ \C $( p \Iff  0 \Or  p)$
+
+ \C $( p \Or  0 \Iff  p)$
+
+ \C $( 0 \Or  p \Iff  p)$
+
+ \C $( p \Or  q \c  q \Or  p)$
+
+$( q \Or  p)$ \C $( p \Or  q)$
+
+$( q \Iff  p \Or  r)$;$ p$ \C $ q$
+
+$( q \Iff  r \Or  p)$;$ p$ \C $ q$
+
+$( q \c  p)$ \C $( p \Or  q \c  p)$
+
+$( p \c  q)$ \C $( p \Or  q \c  q)$
+
+$( p \Or  q \c  r)$ \C $( p \c  r)$
+
+$( q \Or  p \c  r)$ \C $( p \c  r)$
+
+$( p \Or  r\Iff  q)$ \C $( p \c  q)$
+
+$( q \Iff  p \Or  r)$ \C $( p \c  q)$
+
+$( q \Iff  r \Or  p)$ \C $( p \c  q)$
+
+ \C $( p \Or ( p \Or  q)\c  p \Or  q)$
+
+ \C $(( p \Or  q) \Or  q \c  p \Or  q)$
+
+$( p\c  q)$ \C $(  r \Or  p \c  r \Or  q)$
+
+$( p\c  q)$ \C $( p \Or  r \c  q \Or  r )$
+
+$( p \Iff  q)$ \C $( r \Or  p \c  r \Or  q)$
+
+$( p \Iff  q)$ \C $( p \Or  r \c  q \Or  r)$
+
+$( q \Iff  p)$ \C $( p \Or  r \c  q \Or  r)$
+
+$( q \Iff  p)$ \C $( r \Or  p \c  r \Or  q)$
+
+$( r \Or  p)$ - $( p \c  q)$ \C $( r \Or  q)$
+
+$( p \c  q)$ - $( p \Or  r)$ \C $( q \Or  r)$
+
+\C $(( p \Or  q) \Or  r \c  p \Or  q \Or  r)$
+
+$( p\c r)$,$( q \c  r)$;$( p\Or q)$ \C $ r$
+
+$( p\c r)$,$( q \c  r)$;$( q\Or p)$ \C $ r$
+
+$( p\c r)$,$( q\c r)$ \C $( p \Or  q \c r)$
+
+$( p \Iff  q)$ \C $( p \Or  r \Iff  q \Or  r)$
+
+$( q \Iff  p)$ \C $( p \Or  r \Iff  q \Or  r)$
+
+$( p \Iff  q)$ \C $( r \Or  p \Iff  r \Or  q)$
+
+$( q \Iff  p)$ \C $( r \Or  p \Iff  r \Or  q)$
+
+ \C $( p \Or ( q \Or  r) \c  p \Or  q \Or  r)$
+
+ \C $( p \Or ( q \Or  r)\c ( p \Or  r) \Or  q)$
+
+ \C $( p \Or ( q \Or  r)\c ( p \Or  q) \Or  r)$
+
+ \C $(( p \Or  q )\Or  r\c  p \Or ( q \Or  r))$
+
+$( r \c  q)$ \C $( p \Or ( r \Or  q) \c  p \Or  q)$
+
+$( r \c  q)$ \C $(( r \Or  q) \Or  p \c  q \Or  p)$
+
+$( r \c  q)$ \C $( p \Or ( q \Or  r) \c  p \Or  q)$
+
+$( r \c  q)$ \C $(( q \Or  r) \Or  p \c  q \Or  p)$
+
+$( p  \c  r \Iff  Q \Or  R )$;$ p$ \C $( Q \c  r )$
+
+$( p  \c  r \Iff  Q \Or  R )$;$ p$ \C $( R \c  r )$
+
+$( q \c  p)$,$( s \c  r)$;$( q \Or  s)$ \C $( p \Or  r)$
+
+$( s \c  p \Iff  q)$ ; $ s$ \C $( p \Or  r \Iff  q \Or  r)$
+
+$( s \c  q \Iff  p)$ ; $ s$ \C $( p \Or  r \Iff  q \Or  r)$
+
+$( s \c  p \Iff  q)$ ; $ s$ \C $( r \Or  p \Iff  r \Or  q)$
+
+$( s \c  q \Iff  p)$ ; $ s$ \C $( r \Or  p \Iff  r \Or  q)$
+
+$( Q \c  q \Iff  p )$;$ Q$ \C $( p  \Or  r \c  q \Or  r )$
+
+$( Q \c  p \Iff  q )$;$ Q$ \C $( p  \Or  r \c  q \Or  r )$
+
+$( Q \c  q \Iff  p )$;$ Q$ \C $( r  \Or  p \c  r \Or  q )$
+
+$( Q \c  p \Iff  q )$;$ Q$ \C $( r  \Or  p \c  r \Or  q )$
+
+$( p \c  Q \Or R)$-$( Q \c  r)$,$( R \c  r)$ \C $( p \c  r)$
+
+$( Q\c r)$,$( R\c r)$,$( S\c r)$;$( Q\Or R\Or S)$ \C $ r$
+
+$( p \c  Q \Or  R \Or  S)$ - $( Q \c  q)$,$( R \c  q)$,$( S\c  q)$ \C $( p \c  q)$
+
+
+Rules with Not, 
+
+$\Cmpl \Cmpl  p$ \C $ p$
+
+$ p$ \C $\Cmpl \Cmpl  p$
+
+ \C $(\Cmpl \Cmpl  p \c  p)$
+
+$ p $,$\Cmpl p$ \C $ 0$
+
+$\Cmpl p $,$ p$ \C $ 0$
+
+$ p$ H $\Cmpl p$ \C $ p$
+
+$(\Cmpl p \c  p)$ \C $ p$
+
+$ 0$ H $\Cmpl  p$ \C $ p$
+
+$ 0$ H $ p$ \C $\Cmpl  p$
+
+$\Cmpl  p$ \C $( p \c  0)$
+
+$ p$ \C $(\Cmpl  p \c  0)$
+
+$( p \c  0)$ \C $\Cmpl  p $
+
+$(\Cmpl  p \c  0)$ \C $ p $
+
+$\Cmpl p$ \C $( p \Iff  0)$
+
+$\Cmpl p$ \C $( 0 \Iff  p)$
+
+$( p \c \Cmpl p)$ \C $\Cmpl p$
+
+$\Cmpl p$ H $ p$ \C $\Cmpl  p$
+
+%%$\Cmpl p$,$ q$ \C $( p \Onr  q)$
+
+%%$ p $,$\Cmpl q$ \C $( p \Onr  q)$
+
+$( p \Iff  q)$;$\Cmpl q$ \C $\Cmpl p $
+
+$( q \Iff  p)$;$\Cmpl q$ \C $\Cmpl p $
+
+$( p \c  q)$ ; $\Cmpl  q$ \C $\Cmpl  p$
+
+$\Cmpl  p$,$\Cmpl  q$ \C $( p \Iff  q)$
+
+$\Cmpl  q$,$\Cmpl  p$ \C $( p \Iff  q)$
+
+$(\Cmpl  q \c \Cmpl  p)$ \C $( p \c  q)$
+
+$( q \c  p)$ \C $(\Cmpl  p \c \Cmpl  q)$
+
+$( p \Iff  q)$ \C $(\Cmpl  p \c \Cmpl  q)$
+
+$( p \Iff  q)$ \C $(\Cmpl  q \c \Cmpl  p)$
+
+$( p \Iff \Cmpl  q)$ \C $( q \c \Cmpl  p)$
+
+$(\Cmpl p \c  r)$, $( p \c  r)$ \C $ r$
+
+$( p \c  r)$, $(\Cmpl  p \c  r)$ \C $ r$
+
+$( p \Iff  q)$ \C $(\Cmpl  q \Iff \Cmpl  p)$
+
+$( q \c \Cmpl  p)$;$ q$ \C $( p \c  0)$
+
+$( q \c  p)$;$ q$ \C $(\Cmpl  p \c  0)$
+
+$( p \Iff  q)$ \C $(\Cmpl  p \Iff \Cmpl  q)$
+
+$( p \c  q)$,$(\Cmpl p \c \Cmpl q)$ \C $( p \Iff  q)$
+
+$(\Cmpl p \c \Cmpl q)$,$( p \c  q)$ \C $( p \Iff  q)$
+
+$( p \c  q)$,$(\Cmpl p \c \Cmpl q)$ \C $( q \Iff  p)$
+
+$(\Cmpl p \c \Cmpl q)$,$( p \c  q)$ \C $( q \Iff  p)$
+
+
+Rules with And, Or, 
+
+ \C $( p \Or ( q \And  r) \c  p \Or  q)$
+
+ \C $(( p \And  r) \Or  q \c  p \Or  q)$
+
+ \C $( p \And  q \c  p \And ( q \Or  r))$
+
+ \C $( p \And  r \c  p \And ( q \Or  r))$
+
+$( q \And  r \c  p )$;$ r$ \C $( p \Or  q \c p )$
+
+$( q \And  r \c  p )$;$ r$ \C $( q \Or  p \c p )$
+
+$( p \And ( q \Or  r) \Iff  Q)$; $ p$,$ q$ \C $ Q$
+
+$( p \And ( q \Or  r) \Iff  Q)$; $ p$,$ r$ \C $ Q$
+
+$( Q \Iff  p \And ( q \Or  r))$; $ p$,$ q$ \C $ Q$
+
+$( Q \Iff  p \And ( q \Or  r))$; $ p$,$ r$ \C $ Q$
+
+$( p \And ( Q \Or  R) \c  q)$; $ Q$ \C $( p \c  q)$
+
+$( p \And ( Q \Or  R) \c  q)$; $ R$ \C $( p \c  q)$
+
+$( p \And ( Q \Or  R) \c  q)$; $ p$ \C $( Q \c  q)$
+
+$( p \And ( Q \Or  R) \c  q)$; $ p$ \C $( R \c  q)$
+
+$( p \And ( q \Or  r)\Iff  Q)$\C $( p \And  q \c  Q)$
+
+$( p \And ( q \Or  r)\Iff  Q)$\C $( p \And  r \c  Q)$
+
+  $( q \Iff  r \And  Q)$ \C $( p \Or  q \c  p \Or  r)$
+
+$( Q \Iff  p \And ( q \Or  r))$\C $( p \And  q \c  Q)$
+
+$( Q \Iff  p \And ( q \Or  r))$\C $( p \And  r \c  Q)$
+
+$( p \Iff  q \And ( Q \Or  R))$ ; $ q$ \C $( R \c  p)$
+
+$( p \Iff  q \And ( Q \Or  R))$ ; $ q$ \C $( Q \c  p)$
+
+$( q \And  s\Iff  p)$;$ s$ \C $( p \Or  r \c  q \Or  r)$
+
+$( p \And  s\Iff  q)$;$ s$ \C $( p \Or  r \c  q \Or  r)$
+
+$( p \And  Q \c  q)$;$ Q$ \C $( p \Or  r \c  q \Or  r)$
+
+$( p \And  Q \c  q)$;$ Q$ \C $( r \Or  p \c  r \Or  q)$
+
+$( p \Iff  q \And  s)$;$ s$ \C $( p \Or  r \c  q \Or  r)$
+
+$( q \Iff  p \And  s)$;$ s$ \C $( p \Or  r \c  q \Or  r)$
+
+$( q \And  s\Iff  p)$;$ s$ \C $( r \Or  p   \c  r \Or  q  )$
+
+$( p \And  s\Iff  q)$;$ s$ \C $( r \Or  p   \c  r \Or  q  )$
+
+$( p \Iff  q \And  s)$;$ s$ \C $( r \Or  p   \c  r \Or  q  )$
+
+$( q \Iff  p \And  s)$;$ s$ \C $( r \Or  p   \c  r \Or  q  )$
+
+$( Q \c  r)$ ; $ Q$ \C $( p \Or  q \c  p \Or ( q \And  r))$
+
+ \C $(( P \Or  Q )\And  p \Iff ( P \And  p)\Or ( Q \And  p))$
+
+ \C $(( P \And  p)\Or ( Q \And  p)\Iff ( P \Or  Q )\And  p )$
+
+$( p \Iff  q \And  r)$;$ r$ \C $( p \Or  Q  \Iff  q \Or  Q)$
+
+$( p \Iff  q \And  r)$;$ r$ \C $( q \Or  Q  \Iff  p \Or  Q)$
+
+$( p \Iff  q \And  r)$;$ r$ \C $( Q \Or  p  \Iff  Q \Or  q)$
+
+$( p \Iff  q \And  r)$;$ r$ \C $( Q \Or  q  \Iff  Q \Or  p)$
+
+$( Q \And  R \c  r \Iff  p \Or  q)$;$ Q$,$ R$ \C $( p \c  r)$
+
+$( Q \And  R \c  r \Iff  p \Or  q)$;$ Q$,$ R$ \C $( q \c  r)$
+
+$( Q\And R\c q \Iff p)$;$ Q$,$ R$ \C $( p \Or  r \c  q \Or  r)$
+
+$( Q\And R\c p \Iff q)$;$ Q$,$ R$ \C $( r \Or  p \c  r \Or  q)$
+
+$( Q\And R\c q \Iff p)$;$ Q$,$ R$ \C $( r \Or  p \c  r \Or  q)$
+
+$( Q \And  R \c p \Iff  q)$;$ Q$,$ R$ \C $( p \Or  r \c  q \Or  r)$
+
+$( p \And  Q \And  R \c  q)$;$ Q$,$ R$ \C $( p \Or  r \c  q \Or  r)$
+
+$( p \And  Q \And  R \c  q)$;$ Q$,$ R$ \C $( r \Or  p \c  r \Or  q)$
+
+$( p \And  q \c  r)$;($( R\c q)$;$ R$) \C $( Q \Or  p \c  Q \Or  r)$
+
+$( p \And  Q \And  R \Iff  q)$;$ Q$,$ R$ \C $( p \Or  r \c  q \Or  r)$
+
+$( p \And  Q \And  R \Iff  q)$;$ Q$,$ R$ \C $( r \Or  p \c  r \Or  q)$
+
+$( p \And  Q \c  q)$;($( R \Iff  Q)$;$ R$) \C $( p \Or  r\c  q\Or  r)$
+
+$( p \And  Q \c  q)$;($( Q \Iff  R)$;$ R$) \C $( p \Or  r\c  q\Or  r)$
+
+$( q \Iff  p \And  Q \And  R )$;$ Q$,$ R$ \C $( p \Or  r \c  q \Or  r)$
+
+$( q \Iff  p \And  Q \And  R )$;$ Q$,$ R$ \C $( r \Or  p \c  r \Or  q)$
+
+$( q\Iff  p \And  Q)$;$ Q$ \C $(( p \And  r) \Or   s\c ( q \And  r)\Or s)$
+
+$( p \And  Q \c  q)$;($( R \Iff  Q)$;$ R$) \C $( r \Or  p \c r \Or   q)$
+
+$( p \And  Q \c  q)$;($( Q \Iff  R)$;$ R$) \C $( r \Or  p \c r \Or   q)$
+
+$( p \And  Q\Iff  q )$;$ Q$ \C $(( p \And  r) \Or   s\c ( q \And  r)\Or s)$
+
+$( q\Iff  p \And  Q)$;$ Q$ \C $( s \Or  ( p \And  r) \c  s\Or( q \And  r) )$
+
+$(  p \And  Q\Iff  q )$;$ Q$ \C $( s \Or  ( p \And  r) \c  s\Or( q \And  r) )$
+
+ \C $(( P \Or  Q \Or  R)\And  p \Iff ( P \And  p)\Or ( Q \And  p)\Or ( R \And  p))$
+
+ \C $(( P \And  p)\Or ( Q \And  p)\Or ( R \And  p)\Iff ( P \Or  Q\Or  R )\And  p )$
+
+$( Q\And R\c q \Iff p)$;$ Q$,($( S\c  R)$;$ S$) \C $( r \Or  p \c  r \Or  q)$
+
+$( Q\And R\c q \Iff p)$;($( S\c  R)$;$ S$),$ Q$ \C $( r \Or  p \c  r \Or  q)$
+
+$( p \And  s \c  q)$;($( P \And  Q \c  s)$;$ P$,$ Q$) \C $( p \Or  r\c  q \Or  r)$
+
+$( p \And  s \c  q)$;($( P \And  Q \c  s)$;$ P$,$ Q$) \C $( r \Or  p\c  r \Or  q)$
+
+$( p \And  Q \And  R \c  q)$;$ Q$,($( p\p \c  R)$;$ p\p$) \C $( p \Or  r \c  q \Or  r)$
+
+$( p \And  Q \And  R \c  q)$;($( p\p \c  R)$;$ p\p$),$ Q$ \C $( p \Or  r \c  q \Or  r)$
+
+$( p \And  Q \And  R \c  q)$;$ Q$,($( p\p \c  R)$;$ p\p$) \C $( r \Or  p \c  r \Or  q)$
+
+$( p \And  Q \And  R \c  q)$;($( p\p \c  R)$;$ p\p$),$ Q$ \C $( r \Or  p  \c  r \Or  q)$
+
+$( Q\And R\c q \Iff p)$;($( p\p \c  Q)$;$ p\p$),($( S\c  R)$;$ S$) \C $( r \Or  p \c  r \Or  q)$
+
+
+Rules with And, Not, 
+
+ \C $( p \And \Cmpl  p \c  0)$
+
+$\Cmpl  p$ \C $\Cmpl( p \And  q)$
+
+$\Cmpl( p \And  p)$ \C $\Cmpl  p $
+
+ \C $(\Cmpl( p \And  p) \c \Cmpl  p) $
+
+$\Cmpl  p$ \C $( p \And  q \c  0)$
+
+%% \C $( p \And \Cmpl q \c  p \Onr  q)$
+
+%% \C $(\Cmpl p \And  q \c  p \Onr  q)$
+
+%%$( p \And \Cmpl q)$ \C $( p \Onr  q)$
+
+%%$(\Cmpl p \And  q)$ \C $( p \Onr  q)$
+
+$( q \And \Cmpl  p)$ \C $( p \c  0)$
+
+$(\Cmpl \Cmpl  p \And  q)$ \C $( p \And  q)$
+
+$( p \And  q)$ \C $(\Cmpl \Cmpl  p \And  q)$
+
+ \C $( p \And  q \c \Cmpl \Cmpl  p \And  q)$
+
+ \C $(\Cmpl \Cmpl  p \And  q \c  p \And  q)$
+
+$ 0$ H $ p$, $ q$ \C $\Cmpl( p \And  q)$
+
+$ (\Cmpl  p \And  \Cmpl  q)$ \C $( p \Iff  q)$
+
+$( p \And  q \c  0)$; $ q$ \C $\Cmpl  p $
+
+$(  q \c  0)$ \C $( p \c  p \And \Cmpl  q )$
+
+ \C $(\Cmpl( p \And  0) \And  q \Iff \U \And  q)$
+
+$( p\And q\c r)$;$ p$ \C $(\Cmpl  r \c \Cmpl  q)$
+
+   $( p \Iff  q \And \Cmpl  r)$ \C $( r \c \Cmpl  p)$
+
+$( p \And  q \Iff  r)$;$ p$,$\Cmpl r$ \C $\Cmpl  q$
+
+$( r \Iff  p \And  q)$;$ p$,$\Cmpl r$ \C $\Cmpl  q$
+
+$( p \And  q \Iff  r)$;$\Cmpl r$,$ p$ \C $\Cmpl  q$
+
+$( r \Iff  p \And  q)$;$\Cmpl r$,$ p$ \C $\Cmpl  q$
+
+$( p \Iff \Cmpl q \And  r)$;$ r$ \C $(\Cmpl p \c q )$
+
+$( p \Iff  Q \And \Cmpl R)$ ; $ p$,$ R$  \C $ 0$
+
+$( p \Iff  Q \And \Cmpl R)$ ; $ R$,$ p$  \C $ 0$
+
+$( Q \And \Cmpl R \Iff  p)$ ; $ p$,$ R$  \C $ 0$
+
+$( Q \And \Cmpl R \Iff  p)$ ; $ R$,$ p$  \C $ 0$
+
+$( r \c \Cmpl  q)$ \C $( p \And  q \c  p \And \Cmpl r)$
+
+$( p \c  q)$ \C $(\Cmpl  q \And  r \c \Cmpl  p \And  r)$
+
+$( r \And \Cmpl  q \c \Cmpl  p)$ \C $( r \And  p \c  q)$
+
+$( p \Iff  q \And  r)$; $ r$ \C $(\Cmpl  p \c \Cmpl  q)$
+
+$( p \Iff  q \And  r)$; $ r$ \C $(\Cmpl  q \c \Cmpl  p)$
+
+$( p \Iff  q)$ \C $(\Cmpl  p \And  r \c \Cmpl  q \And  r)$
+
+$( q \Iff  p)$ \C $(\Cmpl  p \And  r \c \Cmpl  q \And  r)$
+
+$( p \Iff  q)$ \C $(\Cmpl  p \And  r \Iff \Cmpl  q \And  r)$
+
+$( q \Iff  p)$ \C $(\Cmpl  p \And  r \Iff \Cmpl  q \And  r)$
+
+$( p \And  q \c  0)$; ($( s \c  q)$; $ s$) \C $\Cmpl  p $
+
+$( q \And \Cmpl p \c  r)$, $( q \And  p \c  r)$ \C $( q \c  r)$
+
+$( q \And  p \c  r)$, $( q \And \Cmpl p \c  r)$ \C $( q \c  r)$
+
+$( Q \c  p \Iff q)$;$ Q$ \C $(\Cmpl  p \And  r \c \Cmpl  q\And  r )$
+
+$( Q \c  q \Iff p)$;$ Q$ \C $(\Cmpl  p \And  r \c \Cmpl  q\And  r )$
+
+$( p \Iff \Cmpl q \And  r)$;($( Q \c  r)$;$ Q$) \C $(\Cmpl p \c q )$
+
+$( p \Iff  Q \And  R \And  q)$;$ Q$,$ R$ \C $(\Cmpl  p \c \Cmpl  q)$
+
+$( p \Iff  Q \And  R \And  q)$;$ Q$,$ R$ \C $(\Cmpl  q \c \Cmpl  p)$
+
+$( q \Iff  s)$ \C $(\Cmpl( p \And  q) \And  r \Iff \Cmpl( p \And  s) \And  r)$
+
+$( s \Iff  q)$ \C $(\Cmpl( p \And  q) \And  r \Iff \Cmpl( p \And  s) \And  r)$
+
+$( Q \And  R \And  S\c  p \Iff  q)$;$ Q$,$ R$,$ S$ \C $(\Cmpl p \c \Cmpl q)$
+
+$( Q \And  R \And  S\c  p \Iff  q)$;$ Q$,$ R$,$ S$ \C $(\Cmpl q \c \Cmpl p)$
+
+
+Rules with Or, Not, 
+
+ \C $( p \Or \Cmpl  p)$
+
+ \C $(\Cmpl  p \Or  p)$
+
+$\Cmpl( p \Or  q)$ \C $\Cmpl  p$
+
+$\Cmpl( p \Or  q)$ \C $\Cmpl  q$
+
+$\Cmpl r$ \C $( q \Or  r\Iff  q)$
+
+$\Cmpl r$ \C $( r \Or  q\Iff  q)$
+
+$ p$ \C $(\Cmpl  p \Or  q \c  q)$
+
+$\Cmpl  p$ \C $( p \Or  q \c  q)$
+
+$ p$ \C $( q \Or \Cmpl  p \c  q)$
+
+$\Cmpl  p$ \C $( q \Or  p \c  q)$
+
+$ q$ H $\Cmpl p$ \C $( p \Or  q)$
+
+$ q$ H $\Cmpl p$ \C $( q \Or  p)$
+
+$(  p \Or  q)$; $\Cmpl  p$ \C $ q$
+
+$(  q \Or  p)$; $\Cmpl  p$ \C $ q$
+
+$\Cmpl r$ \C $( q \Iff  q \Or  r)$
+
+$\Cmpl r$ \C $( q \Iff  r \Or  q)$
+
+$( p \Or  q)$ \C $(\Cmpl  p \c  q)$
+
+$( q \Or  p)$ \C $(\Cmpl  p \c  q)$
+
+$(\Cmpl  p \c  q)$ \C $( p \Or  q)$
+
+$\Cmpl( q \Or  p)$ \C $( p \Iff  q)$
+
+$\Cmpl( p \Or  q)$ \C $( p \Iff  q)$
+
+$(\Cmpl  p \c  q)$  \C $( p \Or  q)$
+
+$(\Cmpl  p \c  q)$  \C $( q \Or  p)$
+
+$\Cmpl  p$,$\Cmpl  q$ \C $\Cmpl( p \Or  q)$
+
+$\Cmpl  q$,$\Cmpl  p$ \C $\Cmpl( p \Or  q)$
+
+$( p\Or q\Or r)$ \C $(\Cmpl  p \c  q \Or  r)$
+
+$( q\Or p\Or r)$ \C $(\Cmpl  p \c  q \Or  r)$
+
+$( r\Or q\Or p)$ \C $(\Cmpl  p \c  q \Or  r)$
+
+$( p \Or  q \Or r)$;$\Cmpl  p$ \C $( q \Or  r)$
+
+$( q \Or  p \Or r)$;$\Cmpl  p$ \C $( q \Or  r)$
+
+$( q \Or  r \Or p)$;$\Cmpl  p$ \C $( q \Or  r)$
+
+$( p \c  q)$,$(\Cmpl p \c  r)$ \C $( q \Or  r)$
+
+$(\Cmpl p \c  q)$,$( p \c  r)$ \C $( q \Or  r)$
+
+$( s \c  q)$ H $\Cmpl p$ \C $( s \c  p \Or  q)$
+
+$( s \c  q)$ H $\Cmpl p$ \C $( s \c  q \Or  p)$
+
+$( r \c \Cmpl q)$; $ r$ \C $(  p \Or  q \c  p)$
+
+$( r \c \Cmpl q)$; $ r$ \C $(  q \Or  p \c  p)$
+
+$( p \Or  q \Or r)$;$\Cmpl  p$,$\Cmpl  q$ \C $ r$
+
+$( p \Or  q \Or r)$;$\Cmpl  q$,$\Cmpl  p$ \C $ r$
+
+$( p \Or  r \Or q)$;$\Cmpl  p$,$\Cmpl  q$ \C $ r$
+
+$( p \Or  r \Or q)$;$\Cmpl  q$,$\Cmpl  p$ \C $ r$
+
+$( r \Or  p \Or q)$;$\Cmpl  p$,$\Cmpl  q$ \C $ r$
+
+$( r \Or  p \Or q)$;$\Cmpl  q$,$\Cmpl  p$ \C $ r$
+
+$\Cmpl  p$ \C $(  p \Or  q \Or  r \c  q \Or  r)$
+
+$\Cmpl  q$ \C $(  p \Or  q \Or  r \c  p \Or  r)$
+
+$\Cmpl  r$ \C $(  p \Or  q \Or  r \c  p \Or  q)$
+
+ \C $( p \Or \Cmpl( q \Or  r) \Iff  p \Or \Cmpl( r \Or  q))$
+
+
+Rules with And, Or, Not, 
+
+ \C $(\Cmpl  p \And ( p \Or  q) \c  q)$
+
+ \C $(\Cmpl  p \And ( q \Or  p) \c  q)$
+
+$(\Cmpl  p \And \Cmpl  q)$ \C $\Cmpl( p \Or  q)$
+
+ \C $(\Cmpl ( p \And  q) \c \Cmpl  p \Or \Cmpl  q)$
+
+ \C $((\Cmpl  p \And \Cmpl  q) \c \Cmpl( p \Or  q))$
+
+ \C $(\Cmpl  p \And  q \Iff \Cmpl( p \Or \Cmpl  q))$
+
+ \C $(\Cmpl( p \Or \Cmpl  q) \Iff \Cmpl  p \And  q)$
+
+$( p \c  q \Or  r)$ \C $( p \And \Cmpl q \c  r)$
+
+$( p \c  q \Or  r)$ \C $( p \And \Cmpl r \c  q)$
+
+$\Cmpl  r$ \C $(( p \Or  r)\And  q \c  p \And  q)$
+
+$\Cmpl  r$ \C $(( r \Or  p)\And  q \c  p \And  q)$
+
+ \C $(( p \Or  q \Or  r) \And \Cmpl  p \c  q \Or  r)$
+
+ \C $(( p \Or  q \Or  r) \And \Cmpl  q \c  p \Or  r)$
+
+ \C $(( p \Or  q \Or  r) \And \Cmpl  r \c  p \Or  q)$
+
+$( r \And (  p \Or  q))$; $\Cmpl  p$ \C $( r \And  q)$
+
+$( r \And (  q \Or  p))$; $\Cmpl  p$ \C $( r \And  q)$
+
+$( r \And (  p \Or  q) \And \Cmpl p )$ \C $( r \And  q)$
+
+ \C $( r \And (  p \Or  q) \And \Cmpl p  \c  r \And  q)$
+
+ \C $( r \And (  q \Or  p) \And \Cmpl p  \c  r \And  q)$
+
+%%$( p \Onr  q)$ \C $(( p \And \Cmpl q) \Or (\Cmpl p \And  q))$
+
+%%$( p \Onr  q)$ \C $((\Cmpl p \And  q) \Or ( p \And \Cmpl q))$
+
+%% \C $(( p \Onr  q)\c ( p \And \Cmpl q) \Or (\Cmpl p \And  q))$
+
+%% \C $(( p \Onr  q)\c (\Cmpl p \And  q) \Or ( p \And \Cmpl q))$
+
+$( s \c \Cmpl  r)$;$ s$ \C $(( p \Or  r)\And  q \c  p \And  q)$
+
+$( s \c \Cmpl  r)$;$ s$ \C $(( r \Or  p)\And  q \c  p \And  q)$
+
+$( r \c   s)$;$\Cmpl s$ \C $(( p \Or  r)\And  q \c  p \And  q)$
+
+$( r \c   s)$;$\Cmpl s$ \C $(( r \Or  p)\And  q \c  p \And  q)$
+
+ \C $(\Cmpl ( p \And  q \And  r) \c \Cmpl  p \Or \Cmpl  q \Or \Cmpl  r)$
+
+\C $((( p \And  q) \Or \Cmpl( q \Or  r)) \And  q \Iff  p \And  q)$
+
+\C $( p \And  q \Iff (( p \And  q) \Or \Cmpl( q \Or  r)) \And  q)$
+
+\C $((( p \And  r) \Or \Cmpl( q \Or  r)) \And  r \Iff  p \And  r)$
+
+\C $( p \And  r \Iff (( p \And  r) \Or \Cmpl( q \Or  r)) \And  r)$
+
+$( p \c  q)$ \C $((\Cmpl  q \And  r) \Or   s\c (\Cmpl  p \And  r)\Or s)$
+
+$( p \c  q)$ \C $( s \Or (\Cmpl  q \And  r) \c  s \Or (\Cmpl  p \And  r))$
+
+
+Rules with 
+
+ \C $(x = x)$
+
+S \C $(a =  x)$
+
+ \C $(x = y \c y = x)$
+
+$(y = x)$ \C $(x = y)$
+
+ \C $(x = y \Iff  y = x)$
+
+$(x \ne y)$ \C $\Cmpl(x = y)$
+
+$(x \ne y)$ \C $\Cmpl (x = y)$
+
+$(y = x)$ \C $(y= z \c x =z)$
+
+ \C $(x \ne y \c \Cmpl(x = y))$
+
+$\Cmpl(y = x)$ \C $\Cmpl(x = y)$
+
+$(y = x)$ \C $( p \c x = y)$
+
+$(y = x)$ \C $( p \c x = y)$
+
+ \C $(z =  y \c y =  x)$
+
+$(y =  x)$ \C $(x =  y)$
+
+ \C $(y = x\And y = z \c z = x)$
+
+ \C $(x = y\And z = y \c x = z)$
+
+$(t = u)$, $\ubar u$ \C $\ubar t$
+
+$(u = t)$, $\ubar u$ \C $\ubar t$
+
+$\ubar u$, $(t = u)$ \C $\ubar t$
+
+$\ubar u$, $(u = t)$ \C $\ubar t$
+
+$\ubar u$ \C $(t = u \c \ubar t)$
+
+$\ubar u$ \C $(u = t \c \ubar t)$
+
+$(x = z)$, $(y = z)$ \C $(x = y)$
+
+$(y = z)$, $(x = z)$ \C $(x = y)$
+
+ \C $(x = y \And y = z \c z = x)$
+
+$(y = z)$ \C $(x = y \Iff x = z)$
+
+$(z = y)$ \C $(x = y \Iff x = z)$
+
+$(y = z)$ \C $(y = x \Iff z = x)$
+
+$(z = y)$ \C $(y = x \Iff z = x)$
+
+$\ubar u$, $(u = t)$ \C $\ubar t$
+
+$(t = u)$, $\ubar u$ \C $\ubar t$
+
+$(u = t)$, $\ubar u$ \C $\ubar t$
+
+$\ubar u$ \C $(t = u \c \ubar t)$
+
+$\ubar u$ \C $(u = t \c \ubar t)$
+
+ \C $(x = z \And y = z \c x = y)$
+
+ \C $(y = z \And x = z \c x = y)$
+
+$( p \And x = y)$ \C $(y = x)$
+
+$\ubar y$ - $(y = z)$ \C $\ubar z$
+
+$(y = x)$ \C $(y=  z \c x =z)$
+
+$(y = \An x \ubar x)$ \C $\ubar y$
+
+$(x = y)$, $(x \ne y)$ \C $ 0$
+
+$(x \ne y)$, $(x = y)$ \C $ 0$
+
+$(x \ne y)$ \C $(x = y \c  0)$
+
+$(x = y)$ \C $(x \ne y \c  0)$
+
+$(x = y)$ - $(y = z)$ \C $(x = z)$
+
+$(x = y)$ - $\ubar y$ \C $\ubar x$
+
+$\ubar y$ - $(y = z)$ \C $\ubar z$
+
+$\ubar u$,  $(t = u)$ \C $\ubar t$
+
+$(y = \An x \ubar x)$ \C $\ubar y$
+
+$(x \ne y)$, $(y = x)$ \C $ 0$
+
+$(x = y)$ -  $\ubar y$ \C $\ubar x$
+
+$(\ubar u \And t = u)$ \C $\ubar t$
+
+$(\ubar u \And u = t)$ \C $\ubar t$
+
+$(t = u)$ \C $(\ubar u \c \ubar t)$
+
+$(u = t)$ \C $(\ubar u \c \ubar t)$
+
+$(t = u)$ \C $(\ubar u \c \ubar t)$
+
+$(u = t)$ \C $(\ubar u \c \ubar t)$
+
+$(u = v)$, $(w = u)$  \C $( v = w)$
+
+$(w = u)$, $(u = v)$  \C $( v = w)$
+
+$(u = v)$, $(w = u)$  \C $( w = v)$
+
+$(w = u)$, $(u = v)$  \C $( w = v)$
+
+$(x = y)$ , $(x \ne y)$ \C $ 0$
+
+$(y = x)$ , $(x \ne y)$ \C $ 0$
+
+
+
+ \C $(y = x \And \ubar x \c \ubar y)$
+
+ \C $(x = y \And \ubar x \c \ubar y)$
+
+ \C $(x = y \c \ubar x \Iff \ubar y)$
+
+ \C $(y = x \c \ubar x \Iff \ubar y)$
+
+$(t = u)$ \C $(\ubar t \Iff \ubar u)$
+
+$(u = t)$ \C $(\ubar t \Iff \ubar u)$
+
+ \C $(t = u \c \ubar t \Iff \ubar u)$
+
+ \C $(u = t \c \ubar t \Iff \ubar u)$
+
+$(t = u)$ \C $(\ubar t \Iff \ubar u)$
+
+$(u = t)$ \C $(\ubar t \Iff \ubar u)$
+
+$(y =  z)$ \C $(x = y \Iff x = z)$
+
+$(z =  y)$ \C $(x = y \Iff x = z)$
+
+$(y =  z)$ \C $(y = x \Iff z = x)$
+
+$(z =  y)$ \C $(y = x \Iff z = x)$
+
+$\ubar u$, $(u =  t)$ \C $\ubar t$
+
+$(t =  u)$, $\ubar u$ \C $\ubar t$
+
+$(u =  t)$, $\ubar u$ \C $\ubar t$
+
+$\ubar u$ \C $(t =  u \c \ubar t)$
+
+$\ubar u$ \C $(u =  t \c \ubar t)$
+
+
+
+
+
+ \C $(y =  z \And x = z \c x = y)$
+
+$(x = y)$, $(x =  z)$ \C $(y = z)$
+
+$(x = y)$, $(x =  z)$ \C $(z = y)$
+
+$(x =  z)$, $(x = y)$ \C $(y = z)$
+
+$(x =  z)$, $(x = y)$ \C $(z = y)$
+
+
+
+$(x =  y)$ - $(y = z)$ \C $(x = z)$
+
+$(x = y)$ - $(y =  z)$ \C $(x = z)$
+
+$(x =  y)$ - $\ubar y$ \C $\ubar x$
+
+$\ubar y$ - $(y =  z)$ \C $\ubar z$
+
+ \C $(y = x \c \ubar x =  \ubar y)$
+
+ \C $(x = y \c \ubar x =  \ubar y)$
+
+$(x = y)$ \C $(\vbar x =  \vbar y)$
+
+$(y = x)$ \C $(\vbar x =  \vbar y)$
+
+$\ubar u$,  $(t =  u)$ \C $\ubar t$
+
+$(t =  u)$ \C $(\ubar u \c \ubar t)$
+
+$(u =  t)$ \C $(\ubar u \c \ubar t)$
+
+$( p \c y = x)$; $ p$ \C $(x = y)$
+
+$( p \c x = y)$; $ p$ \C $(y = x)$
+
+ \C $(x \ne y \c \Cmpl(x = y))$
+
+ \C $(x \ne y \c \Cmpl(x = y))$
+
+$(x \ne y)$ \C $ \Cmpl(x = y)$
+
+$(x \ne y)$ \C $ \Cmpl(x = y)$
+
+$(y \ident x)$ \C $( p \c x \ident y)$
+
+ \C $(t \ident u \c \ubar t \Iff \ubar u)$
+
+ \C $(u \ident t \c \ubar t \Iff \ubar u)$
+
+$(t \ident u)$ \C $(\ubar t \Iff \ubar u)$
+
+$(u \ident t)$ \C $(\ubar t \Iff \ubar u)$
+
+$( p \Iff y = x)$; $ p$ \C $(x = y)$
+
+$(x = y \Or  p)$; $(x \ne y)$ \C $ p$
+
+$( p \Or x = y)$; $(x \ne y)$ \C $ p$
+
+$(x \ne y \Or  p)$; $(x = y)$ \C $ p$
+
+$( p \Or x \ne y)$; $(x = y)$ \C $ p$
+
+$(x \ne y)$ \C $(x = y \Or  p \c  p)$
+
+$(x \ne y)$ \C $( p \Or x = y \c  p)$
+
+$(x = y)$ \C $(x \ne y \Or  p \c  p)$
+
+$(x = y)$ \C $( p \Or x \ne y \c  p)$
+
+ \C $(x = y\Or  p \Iff y = x \Or  p)$
+
+ \C $(x \ident y \c \ubar x \ident \ubar y)$
+
+ \C $(y \ident x \c \ubar x \ident \ubar y)$
+
+$(t \ident u)$ \C $(\ubar u \ident \ubar t)$
+
+$(u \ident t)$ \C $(\ubar u \ident \ubar t)$
+
+ \C $( p \Or x = y \Iff  p \Or y = x)$
+
+ \C $( p \And x = y \c  p \And y = x)$
+
+$\Cmpl(x = y)$ \C $(x \ne y)$
+
+$( p \c y = x)$; $ p$ \C $(x \ident y)$
+
+\C $( p \And x \in y \c  p \And x = x)$
+
+\C $( p \And x \in y \c  p \And y = y)$
+
+$(x = y \Or  p)$; $\Cmpl(y = x)$ \C $ p$
+
+$( p \Or x = y)$; $\Cmpl(y = x)$ \C $ p$
+
+$(x \ident y \c  p)$ \C $(x = y \c  p)$
+
+ \C $( p \And x = y \Iff  p \And y = x)$
+
+ \C $(( p \c x = y) \Iff ( p \c y = x))$
+
+$( p \c x = y)$; $ p$ \C $(x \ident y) $
+
+$( p \And x \in y)$ \C $( p \And x = x)$
+
+$( p \And x \in y)$ \C $( p \And y = y)$
+
+$( p \Iff y = x)$; $ p$ \C $(x \ident y)$
+
+ \C $(y = x \And \ubar x \c y = x \And \ubar y)$
+
+ \C $(x = y \And \ubar x \c x = y \And \ubar y)$
+
+$(t = u)$ \C $( p \c \ubar u \ident \ubar t)$
+
+ \C $(x \ident z \And y \ident z \c x \ident y)$
+
+$( p \Iff x = y)$; $ p$ \C $(x \ident y) $
+
+$(x = y \And  p)$ \C $(\ubar x \Iff \ubar y)$
+
+$(y = x \And  p)$ \C $(\ubar x \Iff \ubar y)$
+
+$(x \ident y)$ - $(y \ident z)$ \C $(x \ident z)$
+
+$(u =  t)$ \C $( p \c \ubar u \ident \ubar t)$
+
+ \C $(\ubar x \And x = y \Iff \ubar y \And x = y)$
+
+ \C $(\ubar x \And y = x \Iff \ubar y \And y = x)$
+
+$( p \c u = t)$; $ p$,$\ubar u$ \C $\ubar t$
+
+$( p \c t = u)$; $\ubar u$,$ p$ \C $\ubar t$
+
+$( p \c u = t)$; $\ubar u$,$ p$ \C $\ubar t$
+
+ \C $(\ubar x \And x = y \Iff \ubar y \And x = y)$
+
+ \C $(\ubar x \And y = x \Iff \ubar y \And y = x)$
+
+$( q \c x = y)$ ; $ q$ \C $( r \c y = x)$
+
+$( p \c t = u)$ - $ p$,$\ubar u$ \C $\ubar t$
+
+$( p \c x \ne y)$;$ p$ \C $(x = y \c  0)$
+
+$( p \c x = y)$;$ p$ \C $(x \ne y \c  0)$
+
+$( p \c x = y)$;$ p$ \C $(\ubar x \c \ubar y)$
+
+$( p \c y = x)$;$ p$ \C $(\ubar x \c \ubar y)$
+
+$( p \And x \ne y)$ \C $( p \And \Cmpl(x = y))$
+
+$(t \ident u)$ \C $( p \c \ubar u \ident \ubar t)$
+
+$(u \ident t)$ \C $( p \c \ubar u \ident \ubar t)$
+
+$\ubar y$ \C $(y = x \Or  q \c \ubar x \Or  q)$
+
+$\ubar y$ \C $(x = y \Or  q \c \ubar x \Or  q)$
+
+$(x \ident y \And  p)$ \C $(\ubar x \Iff \ubar y)$
+
+$(y \ident x \And  p)$ \C $(\ubar x \Iff \ubar y)$
+
+$( p\c t = u)$ ;$ p$ \C $(\ubar u \Iff \ubar t)$
+
+$( p \c \ubar y)$; $ p$ \C $(x = y \c \ubar x )$
+
+$( p \c \ubar y)$; $ p$ \C $(y = x \c \ubar x )$
+
+$\ubar y$ \C $( q \Or y = x \c q \Or  \ubar x )$
+
+$\ubar y$ \C $( q \Or x = y \c q \Or  \ubar x )$
+
+$( p \c t = u)$ ; $ p$ \C $(\ubar u \c \ubar t)$
+
+$( p \c u = t)$ ; $ p$ \C $(\ubar u \c \ubar t)$
+
+$( p\c t = u)$ ;$ p$ \C $(\ubar u \Iff \ubar t)$
+
+$\Cmpl(x = y)$, $(x \in u)$, $(y \in v)$ \C $(x \ne y)$
+
+$\Cmpl(x = y)$, $(y \in u)$, $(x \in v)$ \C $(x \ne y)$
+
+$(x \in u)$, $\Cmpl(x = y)$, $(y \in v)$ \C $(x \ne y)$
+
+$(y \in v)$, $\Cmpl(x = y)$, $(x \in u)$ \C $(x \ne y)$
+
+$(x \in u)$, $(y \in v)$, $\Cmpl(x = y)$ \C $(x \ne y)$
+
+$(y \in v)$, $(x \in u)$, $\Cmpl(x = y)$ \C $(x \ne y)$
+
+$(t = u)$, $\ubar u$ \C $( p \c  p \And \ubar t)$
+
+$\ubar u$, $(t = u)$ \C $( p \c  p \And \ubar t)$
+
+$( p \c u = t)$ ;$ p$ \C $(\ubar u \Iff \ubar t)$
+
+$\ubar x$ \C $(x = y \And  p \c \ubar y \And  p)$
+
+$\ubar x$ \C $(y = x \And  p \c \ubar y \And  p)$
+
+$( p \c x = y)$ \C $( p \And \vbar x \c \vbar y)$
+
+$( p \c y = x)$ \C $( p \And \vbar x \c \vbar y)$
+
+$( p \c u = t)$ ;$ p$ \C $(\ubar u \Iff \ubar t)$
+
+$( p \Iff t = u)$ ; $ p$ \C $(\ubar u \c \ubar t)$
+
+$( p \Iff u = t)$ ; $ p$ \C $(\ubar u \c \ubar t)$
+
+$( p \Iff t = u)$ ; $ p$ \C $(\ubar u \c \ubar t)$
+
+$( p \Iff u = t)$ ; $ p$ \C $(\ubar u \c \ubar t)$
+
+$( p \c t = u)$ ;$ p$ \C $(\ubar u \ident \ubar t)$
+
+$( p \c u = t)$ ;$ p$ \C $(\ubar u \ident \ubar t)$
+
+$(x = y\Iff  p)$;$ p$ \C $(\ubar x \ident \ubar y)$
+
+$(y = x\Iff  p)$;$ p$ \C $(\ubar x \ident \ubar y)$
+
+\C $( p \Or (x = y \And \ubar x)\c  p \Or \ubar y)$
+
+$( p \Iff x = y)$;$ p$ \C $(\ubar x \ident \ubar y)$
+
+$( p \Iff y = x)$;$ p$ \C $(\ubar x \ident \ubar y)$
+
+$( p \c t \ident u)$ ; $ p$ \C $(\ubar u \c \ubar t)$
+
+$( p \c u \ident t)$ ; $ p$ \C $(\ubar u \c \ubar t)$
+
+$( p\c t \ident u)$ ;$ p$ \C $(\ubar u \Iff \ubar t)$
+
+ \C $(\ubar x \And x \ident y \Iff \ubar y \And x \ident y)$
+
+ \C $(\ubar x \And y \ident x \Iff \ubar y \And y \ident x)$
+
+$( p \c u \ident t)$ ;$ p$ \C $(\ubar u \Iff \ubar t)$
+
+$( p \And  q \c x = y)$; $ p$, $ q$ \C $(y = x)$
+
+$(x \ident y)$ \C $( p \And z = x \Iff  p \And z = y)$
+
+$(y \ident x)$ \C $( p \And z = x \Iff  p \And z = y)$
+
+$( p \Iff t \ident u)$ ; $ p$ \C $(\ubar u \c \ubar t)$
+
+$( p \Iff u \ident t)$ ; $ p$ \C $(\ubar u \c \ubar t)$
+
+$( p \c y \ident x)$; $ p$ \C $(\vbar x \ident \vbar y)$
+
+$( p \c x \ident y)$; $ p$ \C $(\vbar x \ident \vbar y) $
+
+$( p \And x = y)$ \C $( q \c  p \And y = x \And  q)$
+
+$( p \c \ubar y)$ - $( p \c y = z)$ \C $( p \c \ubar z)$
+
+$( p \c x = y)$ - $( p \c \ubar y)$ \C $( p \c \ubar x)$
+
+$( p \c \ubar y)$ - $( p \c y = z)$ \C $( p \c \ubar z)$
+
+$( p \c x = y)$ -  $( p \c \ubar y)$ \C $( p \c \ubar x)$
+
+$( q \c x = y)$ \C $( q \And \ubar x \c  q \And \ubar y)$
+
+$( q \c y = x)$ \C $( q \And \ubar x \c  q \And \ubar y)$
+
+ \C $( p\And\ubar x\And\Cmpl \ubar y \c  p \And \Cmpl (x = y))$
+
+ \C $( p\And\ubar x\And\Cmpl \ubar y \c  p \And \Cmpl (y = x))$
+
+$( p \c x = y)$; $ p$ \C $( q \c \ubar x \ident \ubar y) $
+
+$( p \c y = x)$; $ p$ \C $( q \c \ubar x \ident \ubar y) $
+
+$( p \Iff x = y)$; $ p$ \C $( q \c \ubar x \ident \ubar y)$
+
+$( p \Iff y = x)$; $ p$ \C $( q \c \ubar x \ident \ubar y)$
+
+$( y = x\Iff  p)$; $ p$ \C $( q \c \ubar x \ident \ubar y)$
+
+$( x = y\Iff  p)$; $ p$ \C $( q \c \ubar x \ident \ubar y)$
+
+$( p \c x \ident y)$ - $( p \c \ubar y)$ \C $( p \c \ubar x)$
+
+$( p \c \ubar y)$ - $( p \c y \ident z)$ \C $( p \c \ubar z)$
+
+ \C $((x = y \And  p) \Or  q \Iff (y = x \And  p) \Or  q)$
+
+$( p \And  q \c x = y)$ ; $ p$, $ q$ \C $( r \c y = x)$
+
+$( p\And q \c t = u)$ ; $ p$,$ q$ \C $(\ubar u \c \ubar t)$
+
+$( p\And q \c u = t)$ ; $ p$,$ q$ \C $(\ubar u \c \ubar t)$
+
+$( p \And  q \c x = y)$; $ p$,$ q$ \C $(\ubar y \c \ubar x)$
+
+$( p \And  q \c x = y)$; $ p$,$ q$ \C $(\ubar x \c \ubar y)$
+
+$( p \And  q \c \ubar x)$; $ p$,$ q$ \C $(x = y \c \ubar y)$
+
+$( p \And  q \c \ubar x)$; $ p$,$ q$ \C $(y = x \c \ubar y)$
+
+$( p\And q \c t = u)$ ;$ p$,$ q$ \C $(\ubar u \Iff \ubar t)$
+
+$( p \c x = y \Iff  q)$;$ p$, $ q$ \C $(\ubar x \c \ubar y)$
+
+$( p \c y = x \Iff  q)$;$ p$, $ q$ \C $(\ubar x \c \ubar y)$
+
+$( p \c x = y \Iff  q)$;$ q$, $ p$ \C $(\ubar x \c \ubar y)$
+
+$( p \c y = x \Iff  q)$;$ q$, $ p$ \C $(\ubar x \c \ubar y)$
+
+$( p\And q \c t = u)$ ;$ p$,$ q$ \C $(\ubar u \Iff \ubar t)$
+
+$( p \And  q\c u = t)$ ;$ p$,$ q$ \C $(\ubar u \Iff \ubar t)$
+
+$( p \And  q\c u = t)$ ;$ p$,$ q$ \C $(\ubar u \Iff \ubar t)$
+
+$( p\And q \c t = u)$ ;$ p$,$ q$ \C $(\ubar u \ident \ubar t)$
+
+ \C $((x = y \And \ubar x) \Or  q \Iff (x = y \And \ubar y) \Or  q)$
+
+ \C $((x = y \And \ubar y) \Or  q \Iff (x = y \And \ubar x) \Or  q)$
+
+$( p \And  q\c u = t)$ ;$ p$,$ q$ \C $(\ubar u \ident \ubar t)$
+
+$( p\And q \c t \ident u)$ ; $ p$,$ q$ \C $(\ubar u \c \ubar t)$
+
+$( p\And q \c u \ident t)$ ; $ p$,$ q$ \C $(\ubar u \c \ubar t)$
+
+$( p\And q \c t \ident u)$ ;$ p$,$ q$ \C $(\ubar u \Iff \ubar t)$
+
+ \C $( p \And x = y \And y = z \c  p \And x = y \And y = z \And x = z)$
+
+$( p \And  q\c u \ident t)$ ;$ p$,$ q$ \C $(\ubar u \Iff \ubar t)$
+
+$( p \And  q \And  r \c x = y)$ ; $ p$,$ q$,$ r$ \C $(y = x)$
+
+ \C $((x \ident y \And  p) \Or  q \Iff (y \ident x \And  p) \Or  q)$
+
+$(x \ident y \c  p\Iff  q)$ \C $(x = y \And  p \Iff x = y \And  q )$
+
+$(x \ident y \c  p\Iff  q)$ \C $(y = x \And  p \Iff y = x \And  q )$
+
+$( p \And  q \c t \ident u)$ ;$ p$, $ q$ \C $(\ubar u \ident \ubar t)$
+
+$( p \And  q \c u \ident t)$ ;$ p$, $ q$ \C $(\ubar u \ident \ubar t)$
+
+ \C $((x \ident y \And \ubar x) \Or  q \Iff (x \ident y \And \ubar y) \Or  q)$
+
+ \C $((x \ident y \And \ubar y) \Or  q \Iff (x \ident y \And \ubar x) \Or  q)$
+
+$( p \And  q \c x = y)$;$ p$,$ q$ \C $( r \c \ubar x \ident \ubar y)$
+
+ \C $(\Cmpl(x = y \And \ubar x) \And  q \Iff \Cmpl(x = y \And \ubar y) \And  q)$
+
+ \C $(\Cmpl(x = y \And \ubar y) \And  q \Iff \Cmpl(x = y \And \ubar x) \And  q)$
+
+$( p\And q \c t = u)$ ; $ q$ \C $( p \And \ubar u \c  p \And \ubar t)$
+
+$( p\And q \c u = t)$ ; $ q$ \C $( p \And \ubar u \c  p \And \ubar t)$
+
+$( p \c x = y)$ ; ($( Q \And  R \c  p)$ ; $ Q$, $ R$)  \C $(y = x)$
+
+$( p\And q \c t \ident u)$ ; $ q$ \C $( p \And \ubar u \c  p \And \ubar t)$
+
+$( p\And q \c u \ident t)$ ; $ q$ \C $( p \And \ubar u \c  p \And \ubar t)$
+
+$( p\And q \And  r \c t = u)$ ; $ p$,$ q$,$ r$ \C $(\ubar u \c \ubar t)$
+
+$( p\And q \And  r \c u = t)$ ; $ p$,$ q$,$ r$ \C $(\ubar u \c \ubar t)$
+
+$( p\And q\And r \c t = u)$ ;$ p$,$ q$,$ r$ \C $(\ubar u \ident \ubar t)$
+
+$( p \And  q\And r\c u = t)$ ;$ p$,$ q$,$ r$ \C $(\ubar u \ident \ubar t)$
+
+$( p \And q\c x = y)$; $ p$,($( Q \c q)$;$ Q$) \C $(\ubar x \c \ubar y)$
+
+$( p \And q\c x = y)$; ($( Q \c q)$;$ Q$),$ p$ \C $(\ubar x \c \ubar y)$
+
+$( p \And  q \And  r \c x = y)$ ; $ p$, $ q$,$ r$ \C $(\ubar x \c \ubar y)$
+
+$( p \And  q \And  r \c x = y)$ ; $ p$, $ q$,$ r$ \C $(\ubar y \c \ubar x)$
+
+ \C $(\Cmpl(x \ident y \And \ubar x) \And  q \Iff \Cmpl(x \ident y \And \ubar y) \And  q)$
+
+ \C $(\Cmpl(x \ident y \And \ubar y) \And  q \Iff \Cmpl(x \ident y \And \ubar x) \And  q)$
+
+$( p\And q \And  r \c t \ident u)$ ; $ p$,$ q$,$ r$ \C $(\ubar u \c \ubar t)$
+
+$( p\And q \And  r \c u \ident t)$ ; $ p$,$ q$,$ r$ \C $(\ubar u \c \ubar t)$
+
+$( p \And  q\And  r \c t \ident u)$ ;$ p$, $ q$,$ r$ \C $(\ubar u \ident \ubar t)$
+
+$( p \And  q\And  r \c u \ident t)$ ;$ p$, $ q$,$ r$ \C $(\ubar u \ident \ubar t)$
+
+$( p \c y = x)$;($( R\Iff p)$;($( Q\c R)$;$ Q$)) \C $(\ubar x \ident \ubar y)$
+
+$( p \c y = x)$;($( p\Iff R)$;($( Q\c R)$;$ Q$)) \C $(\ubar x \ident \ubar y)$
+
+$( p \c x = y)$;($( R\Iff p)$;($( Q\c R)$;$ Q$)) \C $(\ubar x \ident \ubar y)$
+
+$( p \c x = y)$;($( p\Iff R)$;($( Q\c R)$;$ Q$)) \C $(\ubar x \ident \ubar y)$
+
+$( p \And  q \And  r \And  s \c x=y)$;$ p$,$ q$,$ r$,$ s$ \C $(\ubar x \ident \ubar y)$
+
+$( p \And  q \And  r \And  s \c y=x)$;$ p$,$ q$,$ r$,$ s$ \C $(\ubar x \ident \ubar y)$
+
+$(x \ident y \c  p \Iff  q)$ \C $((x \ident y \And  p)\Or  r \Iff (x \ident y \And  q)\Or  r)$
+
+$(y \ident x \c  p \Iff  q)$ \C $((x \ident y \And  p)\Or  r \Iff (x \ident y \And  q)\Or  r)$
+
+$( p \And  p\p \And  q\p\And  r\p\And  s\p \And  p\ppp \And y = x\c  r)$; $ p\p$,$ q\p$,$ r\p$,$ s\p$,$ p\ppp$,$(x = y)$ \C $( p \c  r)$
+
+$( p \And  p\p \And  q\p\And  r\p\And  s\p \And y = x \And  q\ppp\c  r)$; $ p\p$,$ q\p$,$ r\p$,$ s\p$,$(x = y)$,$ q\ppp$ \C $( p \c  r)$
+
+$( p \And  p\p \And  q\p\And  r\p\And y = x \And  p\ppp \And  q\ppp\c  r)$; $ p\p$,$ q\p$,$ r\p$,$(x = y)$,$ p\ppp$,$ q\ppp$ \C $( p \c  r)$
+
+$( p \And  p\p \And  q\p\And y = x\And  s\p \And  p\ppp \And  q\ppp\c  r)$; $ p\p$,$ q\p$,$(x = y)$,$ s\p$,$ p\ppp$,$ q\ppp$ \C $( p \c  r)$
+
+$( p \And  p\p \And y = x\And  r\p\And  s\p \And  p\ppp \And  q\ppp\c  r)$; $ p\p$,$(x = y)$,$ r\p$,$ s\p$,$ p\ppp$,$ q\ppp$ \C $( p \c  r)$
+
+$( p \And y = x \And  q\p\And  r\p\And  s\p \And  p\ppp \And  q\ppp\c  r)$; $(x = y)$,$ q\p$,$ r\p$,$ s\p$,$ p\ppp$,$ q\ppp$ \C $( p \c  r)$
+
+
+Rules with Each, 
+
+$\ubar a$ U \C $\Each x \ubar x$
+
+$\ubar a$ U \C $\Each x \ubar x$
+
+$\Each x \ubar x$\C $\ubar y$
+
+$\Each x \ubar x$ \C $\ubar y$
+
+\C $(\Each x \ubar x \c \ubar y)$
+
+$\Each x \ubar x$ \C $\ubar y$
+
+S \C $\Each x (\w~{1}~{0}x \Iff \ubar x)$
+
+$\ubar a$ U \C $\Each x \ubar x$
+
+S \C $\Each x (\w~{1}~{0}x \ident \ubar x)$
+
+ \C $(\Each x \ubar x \c \ubar y)$
+
+$\vbar a$ U \C $\Each x( \ubar x \c \vbar x)$
+
+$\ubarp ab $ U \C $\Each u \Each v \ubarp uv $
+
+S \C $\Each x,y (\w~{2}~{0}xy \Iff \ubarp xy)$
+
+$\Each x (x = y \Iff x = z)$ \C $(y \ident z)$
+
+$\Each x (x = y \Iff x = z)$ \C $(z \ident y)$
+
+$\Each x (y = x \Iff z = x)$ \C $(y \ident z)$
+
+$\Each x (y = x \Iff z = x)$ \C $(z \ident y)$
+
+ \C $\Each x (\ubar x \And \vbar x \c \vbar x)$
+
+$\Each x \i z \ubar x$; $(y \i z)$ \C $\ubar y$
+
+$\Each x \i z \ubar x$ \C $(y \i z \c \ubar y)$
+
+S \C $\Each x,y (\w~{2}~{0}xy \ident \wbarp xy)$
+
+$\Each x \in z \ubar x$; $(y \in z)$ \C $\ubar y$
+
+$\Each x \in z \ubar x$ \C $(y \in z \c \ubar y)$
+
+$ q$ \C $( r \c \Each x (\ubar x \c  q))$
+
+$(y \in z)$ \C $(\Each x \in z \ubar x \c \ubar y)$
+
+$\Each x \ubar x $ \C $\Each x (\wbar x \c \ubar x)$
+
+$(\Each x \ubar x\c  q)$;($\ubar a$ U) \C $ q$
+
+$(\Each x \ubar x\c  q)$;($\ubar a$ U) \C $ q$
+
+$\vbarp ab$ U \C $\Each x,y (\ubarp xy \c \vbarp xy)$
+
+ \C $(y \in z \And \Each x \in z \ubar x \c \ubar y)$
+
+$(\Each x \ubar x\Iff  q)$;($\ubar a$ U) \C $ q$
+
+$( q \Iff \Each x \ubar x)$;($\ubar a$ U) \C $ q$
+
+$\Each x,y \in A\ubarp xy$ \C $(u,v\in A \c \ubarp uv)$
+
+ \C $(\Each x \vbar x \c \Each x (\wbar x \c \vbar x)) $
+
+($\ubar a$ U), $ q$ \C $(\Each x \ubar x \And  q)$
+
+$ q$, ($\ubar a$ U) \C $(\Each x \ubar x \And  q)$
+
+$\Each x,y \in z\ubarp xy$; $(x,y \in z)$ \C $\ubarp xy$
+
+$(\Each x \ubar x \Iff  q)$;($\ubar a $ U) \C $ q$
+
+ \C $( p \And \Each x (\ubar x \c \ubar x)\Iff  p)$
+
+$( q \Iff \Each x \ubar x )$;($\ubar a $ U) \C $ q$
+
+ \C $( p \Iff  p \And \Each x (\ubar x \c \ubar x))$
+
+($\vbar a$ H $\ubar a$) U \C $\Each x (\ubar x \c \vbar x)$
+
+$(\ubar a \Iff \vbar a)$ U \C $\Each x( \ubar x \c \vbar x)$
+
+$(\vbar a \Iff \ubar a)$ U \C $\Each x( \ubar x \c \vbar x)$
+
+$\Each x \in z \ubar x$; $(y \in z)$ \C $( p \c \ubar y)$
+
+$(\vbar a \Iff \ubar a)$ U \C $\Each x(\ubar x \Iff \vbar x)$
+
+$( p \And \Each x\ubar x)$ \C $\Each x( p \And \ubar x)$
+
+$(\ubar a \c \vbar a)$ U $\Each x\ubar x$ \C $\Each x \vbar x$
+
+$\Each x \in A \ubar x$ \C $(x \in A \c x \in A \And \ubar x)$
+
+$(\ubar a \Iff\vbar a)$ U $\Each x\ubar x$ \C $\Each x \vbar x$
+
+$(\vbar a \Iff\ubar a)$ U $\Each x\ubar x$ \C $\Each x \vbar x$
+
+$(\Each x \ubar x\c  q)$;($\ubar a$ U) \C $( p \c  q)$
+
+$\Each x( p \And \ubar x)$ \C $( p \And \Each x \ubar x)$
+
+$\ubar y$\C $(\Each x (\ubar x \c \vbar x) \c \vbar y)$
+
+$\ubar y$ \C $(\Each x (\ubar x \c \vbar x) \c \vbar y)$
+
+ \C $(\Each x( p \And \ubar x) \c  p \And \Each x\ubar x)$
+
+ \C $( p \And \Each x \ubar x \c \Each x( p \And \ubar x))$
+
+($(\ubar a \c \vbar a)$ U); $\Each x\ubar x$ \C $\Each x \vbar x$
+
+$(\Each x \Each y \ubarp xy \c  q)$;($\ubarp ab$ U) \C $ q$
+
+ \C $( p\And\Each x \vbar x \Iff \Each x( p \And \vbar x))$
+
+ \C $(\Each x( p \And \vbar x)\Iff  p\And\Each x \vbar x )$
+
+$(\ubar a \c \vbar a)$ U \C $(\Each x \ubar x \c \Each x \vbar x)$
+
+$\Each x,y;((x,y) \in A) \ubarp xy$ \C $((u,v)\in A \c \ubarp uv)$
+
+$\Each x (\ubar x \c \vbar x)$ \C $(\ubar y \c \vbar y)$
+
+$\Each x,y \in z \ubarp xy$ \C $(x\in z \And y \in z \c \ubarp xy)$
+
+$\Each x,y \in z \ubarp xy$; $(y \in z)$ \C $(x\in z \c \ubarp xy)$
+
+$\Each x,y \in z \ubarp xy$; $(x \in z)$ \C $(y \in z\c \ubarp xy)$
+
+$(\Each x \Each y \ubarp xy \Iff  q)$;($\ubarp ab$ U) \C $ q$
+
+$( q \Iff \Each x \Each y \ubarp xy)$;($\ubarp ab$ U) \C $ q$
+
+$( p \c \Each x \in A \ubar x)$; $ p$,$(y \in A)$ \C $\ubar y$
+
+$( p \c \Each x \in A \ubar x)$; $(y \in A)$,$ p$ \C $\ubar y$
+
+$\Each x \in A \vbar x$ \C $(y \in A \Or  r \c \vbar y \Or  r)$
+
+$\Each y\in A(\ubar y \c \vbar y)$;$(x \in A)$,$\ubar x$ \C $\vbar x$
+
+$\Each x,y \in z \ubarp xy$; $(x \in z)$ , $(y \in z)$ \C $\ubarp xy$
+
+$\Each x,y \in z \ubarp xy$; $(y \in z)$ , $(x \in z)$ \C $\ubarp xy$
+
+$( q \Iff \Each x \in A \ubar x)$;$ q$,$(y \in A)$ \C $\ubar y$
+
+$( q \Iff \Each x \in A \ubar x)$;$(y \in A)$,$ q$ \C $\ubar y$
+
+$\Each x \i A \ubar x$ \C $(x \i A \And  r \c \ubar x \And  r)$
+
+($\vbarp ab$ H $\ubarp ab$) U \C $\Each x,y (\ubarp xy \c \vbarp xy)$
+
+$\Each x \in A \vbar x$ \C $( r \Or y \in A \c  r \Or \vbar y )$
+
+ \C $(\ubar x \And \Each y(\ubar y \c \vbar y) \c \vbar x)$
+
+$\Each y\in A(\ubar y \c \vbar y)$; $\ubar x$,$(x \in A)$ \C $\vbar x$
+
+$\Each x,y \in A\ubarp xy$ \C $(u,v\in A \c u,v \in A \And \ubarp uv)$
+
+$\Each x(\ubar x \c \vbar x)$ \C $(\Each x \ubar x \c \Each x \vbar x)$
+
+$\Each y \in A(\ubar y \c \vbar y)$;$(x \in A\And\ubar x)$ \C $\vbar x$
+
+$(\vbar a \c \wbar a)$ U \C $\Each x (\ubar x \And \vbar x \c \wbar x)$
+
+$\Each x \i z (\vbar x \c \ubar x)$; $(y \i z)$, $\vbar y$ \C $\ubar y$
+
+$\Each x \i z (\vbar x \c \ubar x)$; $\vbar y$, $(y \i z)$ \C $\ubar y$
+
+$\Each x \in A \ubar x$ \C $(x \in A \And  r \c \ubar x \And  r)$
+
+$(\vbar a \Iff \wbar a)$ U \C $(\Each x  \vbar x \Iff \Each x  \wbar x)$
+
+$\Each x,y \in A\ubarp xy$,$(u,v \in A)$ \C $(u,v \in A \And \ubarp uv)$
+
+$(u,v \in A)$,$\Each x,y \in A\ubarp xy$ \C $(u,v \in A \And \ubarp uv)$
+
+$( Q \And \Each x \ubar x\c  q)$;($\ubar a$ U),$ Q$ \C $ q$
+
+$( Q \And \Each x \ubar x\c  q)$;$ Q$,($\ubar a$ U) \C $ q$
+
+$\Each x (\ubar x \Iff \vbar x)$ \C $(\An x \ubar x \ident \An x \vbar x)$
+
+$\Each x(\ubar x \Iff \vbar x)$ \C $(\Each x \ubar x \Iff \Each x \vbar x)$
+
+$\Each x \in z (\ubar x \c \vbar x)$ \C $(y \in z \And \ubar y \c \vbar y)$
+
+$(x \in A)$,$\ubar x$ \C $(\Each y \in A (\ubar y \c \vbar y) \c  \vbar x)$
+
+$\ubar x$,$(x \in A)$ \C $(\Each y \in A (\ubar y \c \vbar y) \c  \vbar x)$
+
+$( Q \And \Each x \ubar x\Iff  q)$;$ Q$,($\ubar a$ U) \C $ q$
+
+$( Q \And \Each x \ubar x\Iff  q)$;($\ubar a$ U),$ Q$ \C $ q$
+
+$\Each x(\wbar x \c \ubar x \And \vbar x)$ \C $\Each x (\wbar x \c \ubar x)$
+
+$( Q \And \Each x \ubar x\c  q)$;($\ubar a$ U) \C $( Q \c  q)$
+
+$( q \Iff  Q \And \Each x \ubar x)$;$ Q$,($\ubar a$ U) \C $ q$
+
+$( q \Iff  Q \And \Each x \ubar x)$;($\ubar a$ U),$ Q$ \C $ q$
+
+$\Each x \Cmpl\ubar x $ \C $(\Each x (\ubar x \Or \vbar x) \c \Each x \vbar x )$
+
+$\Each t \in A \Each u \in B \ubarp tu$;$(y \in B)$ \C $(x \in A \c \ubarp xy)$
+
+$\Each t \in A \Each u \in B \ubarp tu$;$(x \in A)$ \C $(y \in B \c \ubarp xy)$
+
+ \C $(\Each x (\wbar x \c \ubar x \And \vbar x)\c \Each x (\wbar x \c \ubar x))$
+
+$( p \c  q \Iff \Each x,y \ubarp xy)$; $ p$,($\ubarp ab$ U) \C $ q $
+
+$( p \c  q \Iff \Each x,y \ubarp xy)$; ($\ubarp ab$ U),$ p$ \C $ q $
+
+$\Each x (\ubar x \Iff \vbar x)$ \C $(A = \An x \ubar x \Iff A = \An x \vbar x)$
+
+$\Each x (\ubar x \Iff \vbar x)$ \C $(\An x \ubar x  = A \Iff\An x \vbar x = A)$
+
+$( p \Iff  q \And \Each t \in A  \ubar t)$;$ p$,$(y \in A)$ \C $\ubar y$
+
+$( p \Iff  q \And \Each t \in A  \ubar t)$;$(y \in A)$,$ p$ \C $\ubar y$
+
+$\ubarp xy$ \C $(\Each u,v (\ubarp uv \c \vbarp uv) \c \vbarp xy)$
+
+$( p \Iff \Each y \in z \vbar y)$;$( r \And x \in z)$ \C $( p \c\vbar x )$
+
+$\Each u,v (\ubarp uv \c \vbarp uv)$ \C $(\ubarp xy \c \vbarp xy)$
+
+$\Each x,y;((x,y)\in A) \ubarp xy$,$((u,v) \in A)$ \C $((u,v) \in A \And \ubarp uv)$
+
+$\Each u,v \in A(\ubarp uv \c \vbarp uv)$;$(x,y \in A \And \ubarp xy)$ \C $\vbarp xy$
+
+$\Each x ; \ubar x (\vbar x \Iff \wbar x)$ \C $\Each x ; \ubar x(\vbar x \c \wbar x)$
+
+$\Each x ; \ubar x (\wbar x \Iff \vbar x)$ \C $\Each x ; \ubar x(\vbar x \c \wbar x)$
+
+$( p \Iff  R \And \Each x \in A \ubar x )$;$(y \in A)$ \C $( p \c \ubar y)$
+
+$((u,v) \in A)$,$\Each x,y; ((x,y) \in A)\ubarp xy$ \C $((u,v) \in A \And \ubarp uv)$
+
+$( p \Iff \Each y(\ubar y \c \vbar y))$; $\ubar x$ \C $( p \c\vbar x )$
+
+$(\ubar a \And \vbar b \c \wbarp ab)$ U \C $\Each x ;\ubar x \Each y ;\vbar y \wbarp xy$
+
+$(\ubar a \Iff\vbar a)$ U $\Each x(\wbar x \c \ubar x)$ \C $\Each x(\wbar x \c  \vbar x)$
+
+$(\vbar a \Iff\ubar a)$ U $\Each x(\wbar x \c \ubar x)$ \C $\Each x(\wbar x \c  \vbar x)$
+
+$\Each t \in A \Each u \in B \ubarp tu$;$( p \And y \in B)$ \C $(x \in A \c \ubarp xy)$
+
+$\Each t \in A \Each u \in B \ubarp tu$;$( p \And x \in A)$ \C $(y \in B \c \ubarp xy)$
+
+$\Each y\in A(\ubar y \And \wbar y\c \vbar y)$;$(x \in A)$,$\ubar x$,$\wbar x$ \C $\vbar x$
+
+ \C $(\Each x(\ubar x \c \vbar x \Or \wbar x) \c \Each x (\ubar x \c \wbar x \Or \vbar x))$
+
+$\Each y\in A(\ubar y \And \wbar y\c \vbar y)$; $\ubar x$,$(x \in A)$,$\wbar x$ \C $\vbar x$
+
+$\Each y\in A(\ubar y \And \wbar y\c \vbar y)$; $\ubar x$,$\wbar x$,$(x \in A)$ \C $\vbar x$
+
+$(\vbar a \c \wbar a)$ U \C $(\Each x (\ubar x \c \vbar x) \c \Each x (\ubar x \c \wbar x))$
+
+$( p \Iff \Each y\in z \vbar y)$ \C $( p \And  r \And x \in z\c\vbar x \And  r)$
+
+$\Each x;\ubar x(\vbar x\c\wbar x)$ \C $(\Each x; \ubar x \vbar x \c\Each x;\ubar x \wbar x)$
+
+$(\ubar a \And \vbar a\c\wbar a)$ U \C $(\Each x; \ubar x \vbar x \c\Each x;\ubar x \wbar x)$
+
+$(\wbar a \Iff \vbar a)$ U \C $(\Each x (\ubar x \c \vbar x) \c \Each x (\ubar x \c \wbar x))$
+
+$(\vbar a \Iff \wbar a)$ U \C $(\Each x (\ubar x \c \vbar x) \c \Each x (\ubar x \c \wbar x))$
+
+$( Q \And \Each x \ubar x\c  q)$;($\ubar a$ U),($( R\c Q)$;$ R$) \C $ q$
+
+$( Q \And \Each x \ubar x\c  q)$;($( R\c Q)$;$ R$),($\ubar a$ U) \C $ q$
+
+$( Q \And  R \And \Each x \ubar x\c  q)$;$ Q$,$ R$,($\ubar a$ U) \C $ q$
+
+$( Q \And  R \And \Each x \ubar x\c  q)$;$ Q$,($\ubar a$ U),$ R$ \C $ q$
+
+$( Q \And  R \And \Each x \ubar x\c  q)$;($\ubar a$ U),$ R$,$ Q$ \C $ q$
+
+$( q \Iff Q \And  R\And \Each x\ubar x)$;$ Q$,$ R$,($\ubar a$ U) \C $ q$
+
+$( q \Iff Q \And  R\And \Each x\ubar x)$;$ Q$,($\ubar a$ U),$ R$ \C $ q$
+
+$( q \Iff Q \And  R\And \Each x\ubar x)$;($\ubar a$ U),$ Q$,$ R$ \C $ q$
+
+$( Q \And  R \And \Each x\ubar x\Iff q)$;$ Q$,$ R$,($\ubar a$ U) \C $ q$
+
+$( Q \And  R \And \Each x\ubar x\Iff q)$;$ Q$,($\ubar a$ U),$ R$ \C $ q$
+
+$( Q \And  R \And \Each x\ubar x\Iff q)$;($\ubar a$ U),$ Q$,$ R$ \C $ q$
+
+$( Q \And  R \c \Each x \ubar x\Iff  q)$;$ Q$,$ R$,($\ubar a$ U) \C $ q$
+
+$( Q \And  R \c \Each x \ubar x\Iff  q)$;$ R$,($\ubar a$ U),$ R$ \C $ q$
+
+$( Q \And  R \c \Each x \ubar x\Iff  q)$;($\ubar a$ U),$ R$,$ Q$ \C $ q$
+
+$( Q \And  R \c  q \Iff\Each x \ubar x)$;$ Q$,$ R$,($\ubar a$ U) \C $ q$
+
+$( Q \And  R \c  q \Iff\Each x \ubar x)$;$ R$,($\ubar a$ U),$ R$ \C $ q$
+
+$( Q \And  R \c  q \Iff\Each x \ubar x)$;($\ubar a$ U),$ R$,$ Q$ \C $ q$
+
+$( p \And \Each x \ubar x\Iff  q)$;($( r \c  p)$;$ r$),($\ubar a$ U) \C $ q$
+
+$( p \And \Each x \ubar x\Iff  q)$;($\ubar a$ U),($( r \c  p)$;$ r$) \C $ q$
+
+$( q \Iff  p \And \Each x \ubar x)$;($( r \c  p)$;$ r$),($\ubar a$ U) \C $ q$
+
+$( q \Iff  p \And \Each x \ubar x)$;($\ubar a$ U),($( r \c  p)$;$ r$) \C $ q$
+
+$(\vbar a \Iff \wbar a)$ U \C $(\Each x (\ubar x \c \vbar x) \Iff \Each x (\ubar x \c \wbar x))$
+
+$( q \Iff  p \And\Each x \vbar x \And  s)$;($\vbar a$ U),$ s$ \C $( p \c  q )$
+
+$( q \Iff  p \And\Each x \vbar x \And  s)$;$ s$,($\vbar a$ U) \C $( p \c  q )$
+
+$( Q \And  R \And \Each x \ubar x\c  q)$;$ R$,($\ubar a$ U) \C $( Q \c q)$
+
+$( p \And \Each x \ubar x\Iff  q)$;($( p \Iff  r)$;$ r$),($\ubar a$ U) \C $ q$
+
+$( p \And \Each x \ubar x\Iff  q)$;($( r \Iff  p)$;$ r$),($\ubar a$ U) \C $ q$
+
+$( p \And \Each x \ubar x\Iff  q)$;($\ubar a$ U),($( r \Iff  p)$;$ r$) \C $ q$
+
+$( p \And \Each x \ubar x\Iff  q)$;($\ubar a$ U),($( p \Iff  r)$;$ r$) \C $ q$
+
+$\Each x(\vbar x \c \wbar x)$ \C $(\Each x (\ubar x \c \vbar x) \c \Each x (\ubar x \c \wbar x))$
+
+$( Q \And  R \And \Each x \ubar x\c  q)$;($\ubar a$ U),$ R$ \C $( Q \c  q)$
+
+$( q \Iff  p \And \Each x \ubar x)$;($( p \Iff  r)$;$ r$),($\ubar a$ U) \C $ q$
+
+$( q \Iff  p \And \Each x \ubar x)$;($( r \Iff  p)$;$ r$),($\ubar a$ U) \C $ q$
+
+$( q \Iff  p \And \Each x \ubar x)$;($\ubar a$ U),($( r \Iff  p)$;$ r$) \C $ q$
+
+$( q \Iff  p \And \Each x \ubar x)$;($\ubar a$ U),($( p \Iff  r)$;$ r$) \C $ q$
+
+$( p \Iff \Each y(\ubar y \c \vbar y))$;$( r \And \ubar x)$ \C $( p \c\vbar x )$
+
+$( p \And \Each x (\ubar x \c \vbar x) \c  q)$;$ p$,($(\ubar a \Iff \vbar a)$ U) \C $ q$
+
+$( p \And \Each x (\ubar x \c \vbar x) \c  q)$;$ p$,($(\vbar a \Iff \ubar a)$ U) \C $ q$
+
+$( Q \And  R \And \Each x,y \ubarp xy\c  q)$;($\ubarp ab$ U),$ Q$,$ R$ \C $ q$
+
+$( Q \And  R \And \Each x,y \ubarp xy\c  q)$;$ R$,($\ubarp ab$ U),$ Q$ \C $ q$
+
+$( Q \And  R \And \Each x,y \ubarp xy\c  q)$;$ Q$,$ R$,($\ubarp ab$ U) \C $ q$
+
+$( p \And \Each x (\ubar x \c \vbar x) \c  q)$; ($(\ubar a \Iff \vbar a)$ U),$ p$ \C $ q$
+
+$( p \And \Each x (\ubar x \c \vbar x) \c  q)$; ($(\vbar a \Iff \ubar a)$ U),$ p$ \C $ q$
+
+$(\ubar a \c \vbar a \Iff \wbar a)$ U \C $(\Each x(\ubar x \c \vbar x) \Iff \Each x (\ubar x \c \wbar x))$
+
+$\vbar a $ U $\Each x (\ubar x \And \vbar x \c \wbar x)$ \C $(\ubar x \And \vbar x \c \wbar x)$
+
+$( p \Iff \Each y(\ubar y \c \vbar y))$;$\ubar x$ \C $( p \And  r \c \vbar x \And  r)$
+
+$(\vbar a \Iff \wbar a \And \ubar a)$ U \C $(\Each x (\ubar x \c \vbar x) \c \Each x (\ubar x \c \wbar x))$
+
+$( p \And \Each x \ubar x \And \Each x \vbar x \c  q)$;$ p$,($\ubar a$ U),($\vbar b$ U) \C $ q$
+
+$( p \And \Each x \ubar x \And \Each x \vbar x \c  q)$;($\ubar a$ U),$ p$,($\vbar b$ U) \C $ q$
+
+$( p \And \Each x \ubar x \And \Each x \vbar x \c  q)$;($\ubar a$ U),($\vbar b$ U),$ p$ \C $ q$
+
+$\Each u,v (\ubarp uv \And \wbarp uv\c \vbarp uv)$; $\wbarp xy$ \C $(\ubarp xy \c \vbarp xy)$
+
+$( p \Iff \Each y(\ubar y \c \vbar y))$ \C $( p \And  r \And \ubar x\c\vbar x \And  r)$
+
+$( p \And  q \And \Each x \ubar x \c  r)$;($\ubar a$ U),($( Q \c  q)$;$ Q$),$ p$ \C $ r$
+
+$( p \And  q \And \Each x \ubar x \c  r)$;($\ubar a$ U),$ p$,($( Q \c  q)$;$ Q$) \C $ r$
+
+$( p \And  q \And \Each x \ubar x \c  r)$;$ p$,($\ubar a$ U),($( Q \c  q)$;$ Q$) \C $ r$
+
+$( p \And  q \And \Each x \ubar x \c  r)$;($( Q \c  q)$;$ Q$),($\ubar a$ U),$ p$ \C $ r$
+
+$( p \And  q \And \Each x \ubar x \c  r)$;($( Q \c  q)$;$ Q$),$ p$,($\ubar a$ U) \C $ r$
+
+$( p \And  q \And \Each x \ubar x \c  r)$;$ p$,($( Q \c  q)$;$ Q$),($\ubar a$ U) \C $ r$
+
+$( q \Iff p \And  R\And \Each x\ubar x)$;($\ubar a$ U),$ R$,($( Q \c  p)$;$ Q$) \C $ q$
+
+$( q \Iff p \And  R\And \Each x\ubar x)$;($\ubar a$ U),($( Q \c  p)$;$ Q$),$ R$ \C $ q$
+
+$( q \Iff p \And  R\And \Each x\ubar x)$;$ R$,($\ubar a$ U),($( Q \c  p)$;$ Q$) \C $ q$
+
+$( q \Iff p \And  R\And \Each x\ubar x)$;$ R$,($( Q \c  p)$;$ Q$),($\ubar a$ U) \C $ q$
+
+$( q \Iff p \And  R\And \Each x\ubar x)$;($( Q \c  p)$;$ Q$),($\ubar a$ U),$ R$ \C $ q$
+
+$( q \Iff p \And  R\And \Each x\ubar x)$;($( Q \c  p)$;$ Q$),$ R$,($\ubar a$ U) \C $ q$
+
+$\Each x (\wbar x \c \Cmpl\ubar x )$ \C $(\Each x (\wbar x \c \ubar x \Or \vbar x) \c \Each x (\wbar x \c \vbar x)) $
+
+$( p \And  q \And \Each x \ubar x \c  r)$;$ p$,($( Q \Iff  q)$;$ Q$),($\ubar a$ U) \C $ r$
+
+$( p \And  q \And \Each x \ubar x \c  r)$;($( Q \Iff  q)$;$ Q$),$ p$,($\ubar a$ U) \C $ r$
+
+$( p \And  q \And \Each x \ubar x \c  r)$;($( Q \Iff  q)$;$ Q$),($\ubar a$ U),$ p$ \C $ r$
+
+$( p \And  q \And \Each x \ubar x \c  r)$;($\ubar a$ U),$ p$,($( Q \Iff  q)$;$ Q$) \C $ r$
+
+$( p \And  q \And \Each x \ubar x \c  r)$;($\ubar a$ U),($( Q \Iff  q)$;$ Q$),$ p$ \C $ r$
+
+$( p \And  q \And \Each x \ubar x \c  r)$;$ p$,($\ubar a$ U),($( Q \Iff  q)$;$ Q$) \C $ r$
+
+$( q \Iff  r \And \Each x \ubar x)$;($\ubar a$ U),($( Q \And  R \c r)$;$ Q$,$ R$) \C $ q$
+
+$( q \Iff  r \And \Each x \ubar x)$;($( Q \And  R \c r)$;$ Q$,$ R$),($\ubar a$ U) \C $ q$
+
+$( q \Iff  p \And\Each x \vbar x \And  s)$;($( r \c  s)$; $ r$ ),($\vbar a$ U) \C $( p \c  q )$
+
+$( q \Iff  p \And\Each x \vbar x \And  s)$;($\vbar a$ U),($( r \c  s)$; $ r$ ) \C $( p \c  q )$
+
+$( p \And \Each x ;\ubar x \Each y ;\vbar y \wbarp xy\c  q)$;($(\ubar a \And \vbar b \c \wbarp ab)$ U),$ p$ \C $ q$
+
+$\Each u,v (\ubarp uv \And \wbarp uv\c \vbarp uv)$ \C $(\ubarp xy\And \wbarp xy \c \wbarp xy \And \vbarp xy)$
+
+$( p \And \Each x ;\ubar x \Each y ;\vbar y \wbarp xy\c  q)$; $ p$,($(\ubar a \And \vbar b \c \wbarp ab)$ U) \C $ q$
+
+$(\w~{1}~{01}a \c \w~{1}~{02}a)$ U \C $(\Each x (\ubar x \c \wbar x \Or \w~{1}~{01}x )\c \Each x (\ubar x \c \wbar x \Or \w~{1}~{02}x))$
+
+$(\w~{1}~{01}a \c \w~{1}~{02}a)$ U \C $(\Each x (\ubar x \c  \w~{1}~{01}x \Or \wbar x)\c \Each x (\ubar x \c \w~{1}~{02}x \Or \wbar x))$
+
+$( p \And  q \And \Each x \ubar x \c  r)$;($( Q \c  q)$;$ Q$),($( R \c  p)$; $ R$),($\ubar a$ U) \C $ r$
+
+$( p \And  q \And \Each x \ubar x \c  r)$;($\ubar a$ U),($( Q \c  q)$;$ Q$),($( R \c  p)$; $ R$) \C $ r$
+
+$( p \And  q \And \Each x \ubar x \c  r)$;($( Q \c  q)$;$ Q$),($\ubar a$ U),($( R \c  p)$; $ R$) \C $ r$
+
+$( p \And \Each x,y ;\ubarp xy \Each z;\vbarpp xyz \wbarpp xyz \c  s)$;$ p$,($(\ubarp ab \And \vbarpp abc \c \wbarpp abc)$ U ) \C $ s$
+
+ \C $(\Each x (\ubar x \c \w~{1}~{01}x \Or (\w~{1}~{02}x \Or \w~{1}~{03}x))\c \Each x (\ubar x \c \w~{1}~{01}x \Or \w~{1}~{02}x \Or \w~{1}~{03}x))$
+
+ \C $(\Each x (\ubar x \c (\w~{1}~{01}x \Or \w~{1}~{02}x) \Or \w~{1}~{03}x)\c \Each x (\ubar x \c \w~{1}~{01}x \Or \w~{1}~{02}x \Or \w~{1}~{03}x))$
+
+$( p \And \Each x,y ;\ubarp xy \Each z;\vbarpp xyz \wbarpp xyz \c  s)$; ($(\ubarp ab \And \vbarpp abc \c \wbarpp abc)$ U ),$ p$ \C $ s$
+
+$(\ubar a \c (\w~{1}~{01}a \c \w~{1}~{02}a))$ U \C $(\Each x (\ubar x \c \w~{1}~{01}x \Or \wbar x)\c \Each x (\ubar x \c \w~{1}~{02}x \Or \wbar x))$
+
+$(\ubar a \And \w~{1}~{01}a \c \w~{1}~{02}a)$ U \C $(\Each x (\ubar x \c \w~{1}~{01}x \Or \wbar x)\c \Each x (\ubar x \c \w~{1}~{02}x \Or \wbar x))$
+
+ \C $(\Each x (\ubar x \c (\w~{1}~{01}x \Or \w~{1}~{02}x) \Or \w~{1}~{03}x)\c \Each x (\ubar x \c \w~{1}~{01}x \Or (\w~{1}~{02}x \Or \w~{1}~{03}x)))$
+
+$(\ubar a \And \w~{1}~{01}a \c \w~{1}~{02}a)$ U \C $(\Each x (\ubar x \c \wbar x\Or \w~{1}~{01}x )\c \Each x (\ubar x \c \wbar x \Or \w~{1}~{02}x ))$
+
+$( p \And  q\And \Each x;\ubar x \Each y;\vbarp xy \wbarp xy \c  s)$; $ p$,$ q$,($(\ubar a \And \vbarp ab \c \wbarp ab)$ U ) \C $ s$
+
+$( p \And  q\And \Each x;\ubar x \Each y;\vbarp xy \wbarp xy \c  s)$; $ p$,($(\ubar a \And \vbarp ab \c \wbarp ab)$ U ),$ q$ \C $ s$
+
+$( p \And  q\And \Each x;\ubar x \Each y;\vbarp xy \wbarp xy \c  s)$; ($(\ubar a \And \vbarp ab \c \wbarp ab)$ U ),$ q$,$ p$ \C $ s$
+
+$( p \And  q\And \Each x,y ;\ubarp xy \Each z;\vbarpp xyz \wbarpp xyz \c  s)$;$ p$,($(\ubarp ab \And \vbarpp abc \c \wbarpp abc)$ U ),$ q$ \C $ s$
+
+$( p \And  q\And \Each x,y ;\ubarp xy \Each z;\vbarpp xyz \wbarpp xyz \c  s)$;$ p$,$ q$,($(\ubarp ab \And \vbarpp abc \c \wbarpp abc)$ U ) \C $ s$
+
+$( p \And  q\And \Each x,y ;\ubarp xy \Each z;\vbarpp xyz \wbarpp xyz \c  s)$; ($(\ubarp ab \And \vbarpp abc \c \wbarpp abc)$ U ),$ q$,$ p$ \C $ s$
+
+$( p \And  q \And  r \And  s \And \ubar a \c \vbar a)$ U $ q$,$ r$,$ s$ \C $( p \And \Each x \in A\ubar x \c  p \And \Each x \in A \vbar x)$
+
+$(\w~{1}~{02} a\c \w~{1}~{03} a)$ U \C $(\Each x (\ubar x \c \w~{1}~{01} x \Or \w~{1}~{02} x \Or \w~{1}~{03} x) \c\Each x (\ubar x \c \w~{1}~{01} x  \Or \w~{1}~{03} x ))$
+
+
+Rules with Some, 
+
+ \C $(\Some s  p \c  p)$
+
+ \C $(\Some s,t  p \c  p)$
+
+
+$\ubar y$ \C $\Some x \ubar x$
+
+\C $(\ubar y \c \Some x \ubar x)$
+
+ \C $(\ubar y \c \Some x \ubar x)$
+
+ \C $(\Some x (\vbar x \And  p) \c  p)$
+
+ \C $(\Some x (x = y \And \ubar x) \c \ubar y)$
+
+ \C $(\Some x (y = x \And \ubar x) \c \ubar y)$
+
+$(y \in z)$,$\ubar y$ \C $\Some x \in z \ubar x$
+
+$\ubar y$, $(y \in z)$ \C $\Some x \in z \ubar x$
+
+$\ubar y$ \C $(y \in z \c \Some x \in z \ubar x)$
+
+ \C $(\Some x \Some y ; \ubarp xy  q \c  q)$
+
+ \C $( p \Or \Some x  q \c  p \Or  q)$
+
+ \C $(\Some x  p \Or  q \c  p \Or  q)$
+
+$(y \in z\And \ubar y)$ \C $\Some x \in z \ubar x$
+
+$\Some x \ubar x$,$(A = \An x \ubar x)$ \C $\ubar A$
+
+$(y \in z)$ \C $(\ubar y \c \Some x \in z \ubar x)$
+
+ \C $( p \And \Some x   q\c  p \And  q)$
+
+ \C $(y \in z \And \ubar y \c \Some x \in z \ubar x)$
+
+\C $( p \And \Some x (y = x)\Iff  p )$
+
+
+\C $( p \Iff  p \And \Some x (y = x))$
+
+$\ubarp uv$, $(u,v \in z)$ \C $\Some x,y \in z\ubarp xy$
+
+$(u,v \in z)$,$\ubarp uv$ \C $\Some x,y \in z \ubarp xy$
+
+$\Some s \ubar s$,$(x \ident \An s \ubar s)$ \C $\ubar x$
+
+$\Cmpl p $ \C $(\Some x ( p \And \ubar x)\c  0)$
+
+$(x \ident \An s \ubar s)$, $\Some s \ubar s$ \C $\ubar x$
+
+ \C $(\Some x (\ubar x \And \vbar x) \c \Some x \ubar x )$
+
+$ p$ \C $(\Some x\ubar x \c\Some x(\ubar x \And p))$
+
+$ \ubarp uv$ \C $\Some x \Some y \ubarp xy$
+
+$ \Some y \Some x \ubarp xy$ \C $\Some x \Some y \ubarp xy$
+
+$(u,v \in z \And \ubarp uv)$ \C $\Some x,y \in z \ubarp xy$
+
+$(x \ident \An s \ubar s)$ \C $(\Some s \ubar s \c \ubar x)$
+
+ \C $(\ubarp xy \c \Some x,y \ubarp xy)$
+
+ \C $(\Some x \Some y \ubarp xy \c \Some y \Some x \ubarp xy)$
+
+$\vbar y$ \C $(\ubar y\c\Some x (\ubar x \And \vbar x))$
+
+ \C $(\Some x \Some y \ubarp xy \Iff \Some y \Some x \ubarp xy)$
+
+$\vbar y$ \C $(\ubar y\c\Some x (\ubar x \And \vbar x))$
+
+ \C $(\Some x \vbar x \And  p\c \Some x (\vbar x \And  p))$
+
+ \C $(\Some x(\vbar x \And  p)\c \Some x \vbar x \And  p )$
+
+ \C $(\Some x (x = y \And \ubar x)\Or  p \c \ubar y \Or  p)$
+
+ \C $(\Some x (y = x \And \ubar x)\Or  p \c \ubar y \Or  p)$
+
+ \C $(\Some x (\ubar x \And \Some y (x = y))\Iff \Some x \ubar x)$
+
+ \C $(\Some x \ubar x \Iff \Some x (\ubar x\And \Some y (x = y)))$
+
+ \C $(\Some x (\ubar x \And \Some y (y = x))\Iff \Some x \ubar x)$
+
+ \C $(\Some x \ubar x \Iff \Some x (\ubar x\And \Some y (y = x)))$
+
+ \C $(\Some x (\ubar x \And \Cmpl \ubar x \And \vbar x) \c  0)$
+
+$(\ubar a \c \vbar a)$ U \C $(\Some x \ubar x \c \Some x \vbar x)$
+
+$(\ubar a \Iff\vbar a)$ U \C $(\Some x \ubar x \c \Some x\vbar x)$
+
+$(\vbar a \Iff\ubar a)$ U \C $(\Some x \ubar x \c \Some x\vbar x)$
+
+ \C $( p \Or \Some x (x = y \And \ubar x) \c  p \Or \ubar y)$
+
+ \C $( p \Or \Some x (y = x \And \ubar x) \c  p \Or \ubar y)$
+
+ \C $(\Some x (\ubar x \And x = y)\Iff \Some x (\ubar y \And x=y))$
+
+ \C $(\Some x (\vbar x \And  p) \And  q \c  p \And  q)$
+
+ \C $(\Some x,y (\ubarp xy \And \vbarp xy) \c \Some x,y\ubarp xy )$
+
+ \C $( p \And \Some x \vbar x \Iff \Some x ( p \And \vbar x))$
+
+$(\ubar a \Iff\vbar a)$ U \C $(\Some x \ubar x \Iff \Some x\vbar x)$
+
+$(\vbar a \Iff\ubar a)$ U \C $(\Some x \ubar x \Iff \Some x\vbar x)$
+
+ \C $( \Some x ( p \And \vbar x)\Iff p \And \Some x \vbar x ) $
+
+ \C $(\ubar y \Iff \Some x\ubar x\And \ubar y)$
+
+$(\ubar a \c  q)$ U \C $(\Some x (\ubar x \And \vbar x)\c   q)$
+
+ \C $(\Some x\ubar x\And \ubar y \Iff  \ubar y )$
+
+ \C $(\Some x (\ubar x \And y = x) \Iff  \Some x (\ubar y \And y = x))$
+
+ \C $(\Some x (\ubar x \And y = x) \Iff  \ubar y \And \Some x (y = x))$
+
+$(x \ident \An s \in y \ubar s)$ \C $(\Some s \in y \ubar s \c \ubar x)$
+
+$(\vbar a \Iff \wbar a)$ U \C $(\Some x  \vbar x \Iff \Some x  \wbar x)$
+
+$\ubar a $ U \C $(\ubar y \Iff \Some x (x = y \And  \ubar x))$
+
+$\Some y \Some x;\ubar x\ubarp xy$ \C $\Some x;\ubar x \Some y \ubarp xy$
+
+$(y \in z)$,$\ubar y$,$\vbar y$ \C $\Some x \in z (\ubar x \And \vbar x)$
+
+$\ubar y$,$(y \in z)$,$\vbar y$ \C $\Some x \in z (\ubar x \And \vbar x)$
+
+$\ubar y$,$\vbar y$,$(y \in z)$ \C $\Some x \in z (\ubar x \And \vbar x)$
+
+ \C $(\Some x;\ubar x \Some y \ubarp xy\c\Some y \Some x;\ubar x\ubarp xy)$
+
+$(u \in z\And \ubar u)$,$\vbar u$ \C $\Some x \in z (\ubar x \And \vbar x)$
+
+$\Some y; \vbar y \Some x \ubarp xy$ \C $\Some x \Some y; \vbar y \ubarp xy$
+
+$\vbar u$, $(u \in z\And \ubar u)$ \C $\Some x \in z (\ubar x \And \vbar x)$
+
+ \C $(\Some x;\ubar x \Some y \ubarp xy\Iff\Some y \Some x;\ubar x\ubarp xy)$
+
+ \C $(\Some x (\ubar x \And \vbar x) \Or  p \c \Some x \ubar x \Or  p)$
+
+$(\ubar a \Iff\vbar a)$ U \C $(\Some x \ubar x \Iff \Some x\vbar x)$
+
+$(\vbar a \Iff\ubar a)$ U \C $(\Some x \ubar x \Iff \Some x\vbar x)$
+
+$(\ubar a\c\vbar a)$ U \C $(\Some x (\ubar x \And \wbar x)\c\Some x \vbar x)$
+
+$(x \in y)$, $\ubar x$ \C $(\vbar x \c \Some x \in y (\ubar x \And \vbar x))$
+
+$\ubar x$, $(x \in y)$ \C $(\vbar x \c \Some x \in y (\ubar x \And \vbar x))$
+
+\C $(\Some x (\ubar x \Or \vbar x) \Iff \Some x \ubar x \Or \Some x \vbar x)$
+
+ \C $( p \Or \Some x (\ubar x \And \vbar x) \c  p \Or \Some x \ubar x )$
+
+$(\ubarp ab \c \vbarp ab)$ U \C $(\Some x,y \ubarp xy \c \Some x,y \vbarp xy)$
+
+$(x \ident \An s \ubar s)$,($( p \c \Some s \ubar s)$;$ p$) \C $\ubar x$
+
+($( p \c \Some s \ubar s)$;$ p$),$(x \ident \An s \ubar s)$ \C $\ubar x$
+
+$(x \ident \An s \ubar s)$,($(\Some s \ubar s\Iff p)$;$ p$) \C $\ubar x$
+
+($(\Some s \ubar s\Iff  p)$;$ p$),$(x \ident \An s \ubar s)$ \C $\ubar x$
+
+ \C $(\Some x \Some y; \vbar y \ubarp xy \c \Some y; \vbar y \Some x \ubarp xy)$
+
+$(x \ident \An s \ubar s)$,($( p \Iff \Some s \ubar s)$;$ p$) \C $\ubar x$
+
+($( p \Iff \Some s \ubar s)$;$ p$),$(x \ident \An s \ubar s)$ \C $\ubar x$
+
+$( p \Iff \Some x(x \in A \And \ubar x))$;$(y \in A \And \ubar y)$ \C $ p$
+
+$( q \Iff \Some y (y \in A \And \ubar y))$; $\ubar x$ \C $(x \in A \c  q)$
+
+$(\Some x,y \in A \ubarp xy\Iff  p)$ \C $(u,v \in A \And \ubarp uv \c  p)$
+
+$(x \in y)$ \C $(\ubar x = \vbar x \c \Some x (x \in y \And \vbar x = \ubar x))$
+
+$(\ubar a \c \vbar a)$ U \C $(\Some x \ubar x \c \Some x (\ubar x \And \vbar x))$
+
+$( p \Iff \Some x(x \in A \And \ubar x))$ \C $(y \in A \And \ubar y \c  p)$
+
+$( p \Iff \Some x,y \in A \ubarp xy)$ \C $(u,v \in A \And \ubarp uv \c  p)$
+
+$(y \ident \An x \ubar x)$ \C $( p \And \Some x \ubar x \c  p \And \ubar y)$
+
+ \C $(\Some x(\ubar \ubar x \And \ubar x = y)\c\Some x(\ubar y \And \ubar x = y))$
+
+ \C $(\Some x \Some y; \vbar y \ubarp xy \Iff \Some y; \vbar y \Some x \ubarp xy)$
+
+$(\ubar a \c \vbar a)$ U \C $(\Some x (\ubar x\And \vbar x) \Iff \Some x \ubar x)$
+
+$( q \Iff \Some y (y \in A \And \ubar y))$; $(x \in A)$ \C $(\ubar x \c  q)$
+
+$(\ubar a \c \vbar a)$ U \C $(\Some x \ubar x \Iff \Some x (\ubar x \And \vbar x))$
+
+$(\ubar a\c\vbar a)$ U \C $(\Some x \ubar x \Or  p \c \Some x \vbar x \Or  p)$
+
+ \C $(\Some x(\ubar \ubar x \And y = \ubar x)\c\Some x(\ubar y \And  y = \ubar x ))$
+
+$\ubarp uv$,$\vbarp uv$,$(u,v \in A)$ \C $\Some x,y \in A(\ubarp xy \And \vbarp xy)$
+
+$\ubarp uv$,$(u,v \in A)$,$\vbarp uv$ \C $\Some x,y \in A(\ubarp xy \And \vbarp xy)$
+
+$(u,v \in A)$,$\ubarp uv$,$\vbarp uv$ \C $\Some x,y \in A (\ubarp xy \And \vbarp xy)$
+
+$(\ubar a \c \vbar a)$ U \C $(\Some x \ubar x \And  p\c \Some x \vbar x\And  p)$
+
+$\Some x(\ubar x \And \vbar x)$ ; $(y \ident \An x(\ubar x \And \vbar x))$ \C $\ubar y$
+
+$(\ubar a \Iff \vbar a)$ U \C $(\Some x \ubar x \And  p\c \Some x \vbar x\And  p)$
+
+$(\ubar a \Iff \vbar a \And  p)$ U $ p$ \C $(\Some x \ubar x \Iff \Some x \vbar x)$
+
+ \C $( p \And \ubarp xy \c  p \And\Some x \Some y \ubarp xy)$
+
+$(x \ident \An s (\ubar s\And \vbar s))$ \C $(\Some s (\ubar s \And \vbar s) \c \ubar x)$
+
+$\Some x (\ubar x \And \vbar x)$, $(y \ident \An x(\ubar x \And \vbar x))$  \C  $\ubar y$
+
+$(y \ident \An x(\ubar x \And \vbar x))$ , $\Some x (\ubar x \And \vbar x)$ \C  $\ubar y$
+
+$(\vbar a \And  p \Iff \ubar a)$ U $ p$ \C $(\Some x \ubar x \Iff \Some x \vbar x)$
+
+ \C $( p \And \ubar y \Iff p \And \Some x\ubar x\And \ubar y )$
+
+$(\Some x,y;((x,y) \in A) \ubarp xy\Iff  p)$ \C $((u,v) \in A \And \ubarp uv \c  p)$
+
+$(x \in y)$,$\vbar x$,$(\ubar x = \vbar x)$ \C $\Some x\in y(\vbar x =\ubar x\And\vbar x)$
+
+ \C $(\Some x \Some y (\ubarp xy \And \vbar x)\Iff\Some x(\Some y \ubarp xy \And \vbar x))$
+
+$(x \in y)$,$(\ubar x = \vbar x)$, $\vbar x$ \C $\Some x\in y(\vbar x =\ubar x\And\vbar x)$
+
+$\vbar x$,$(\ubar x = \vbar x)$,$(x \in y)$ \C $\Some x\in y(\vbar x =\ubar x\And \vbar x)$
+
+$(\vbar a \Iff \wbar a)$ U \C $( p \And \Some x \vbar x \Iff  p \And \Some x \wbar x)$
+
+$(\wbar a \Iff \vbar a)$ U \C $( p \And \Some x \vbar x \Iff  p \And \Some x \wbar x)$
+
+$( p \Iff \Some x,y; ((x,y) \in A) \ubarp xy)$ \C $((u,v) \in A \And \ubarp uv \c  p)$
+
+$(\ubar x = \vbar x)$,$\vbar x$, $(x \in y)$ \C $\Some x\in y(\vbar x =\ubar x\And \vbar x)$
+
+$(\ubar x = \vbar x)$, $(x \in y)$,$\vbar x$ \C $\Some x \in y(\vbar x =\ubar x\And\vbar x)$
+
+ \C $(  p \And \Some x\ubar x\And \ubar y \Iff  p \And \ubar y )$
+
+$\Some y;\vbar y \Some x; \ubar x \ubarp xy$ \C $\Some x; \ubar x \Some y; \vbar y \ubarp xy$
+
+$(\ubar a \c \vbar a)$ U \C $(\Some x (\ubar x \And \wbar x)\c \Some x (\vbar x\And \wbar x))$
+
+$(\vbar a\Iff\ubar a)$ U \C $(\Some x(\ubar x \And \wbar x) \c \Some x(\vbar x \And \wbar x))$
+
+$(\ubar a\Iff\vbar a)$ U \C $(\Some x(\ubar x \And \wbar x) \c \Some x(\vbar x \And \wbar x))$
+
+ \C $(\Some x; \ubar x \Some y; \vbar y \ubarp xy\c\Some y;\vbar y \Some x; \ubar x \ubarp xy)$
+
+ \C $(\Some x; \ubar x \Some y; \vbar y \ubarp xy\Iff\Some y;\vbar y \Some x; \ubar x\ubarp xy)$
+
+$(\ubar a \Iff \vbar a)$ U \C $(\Some x (\ubar x \And \wbar x)\Iff \Some x(\vbar x\And\wbar x))$
+
+$(\vbar a \Iff \ubar a)$ U \C $(\Some x (\ubar x \And \wbar x)\Iff \Some x (\vbar x\And\wbar x))$
+
+$( p \And \ubarp ab \c \vbarp ab)$ U $ p$ \C $(\Some x,y \ubarp xy \c \Some x,y \vbarp xy)$
+
+$( q \c  r )$ \C $(\Some x (\ubar x \And  q \And  r) \Iff \Some x (\ubar x \And  q))$
+
+ \C $(\Some x ; \ubar x (\vbar x \Or \wbar x)\c \Some x;\ubar x \vbar x \Or \Some x ;\ubar x \wbar x)$
+
+$(\ubar a \And \wbar a \c \vbar a)$ U \C $(\Some x(\ubar x \And \wbar x) \c \Some x(\vbar x \And \wbar x))$
+
+$(\ubar a \c \vbar a)$ U \C $(\Some x (\ubar x \And \wbar x) \c \Some x (\ubar x \And \vbar x \And \wbar x))$
+
+$( p \And \ubar a\c\vbar a)$ U $ p$ \C $(\Some x(\ubar x \And \wbar x) \c \Some x(\vbar x \And \wbar x))$
+
+$(\vbarp ab \c \wbarp ab)$ U \C $(\Some x \Some y ; \ubarp xy \vbarp xy \c \Some x \Some y ;\ubarp xy \wbarp xy)$
+
+$(\ubar a \c \vbar a)$ U \C $(\Some x (\ubar x \And \wbar x) \Or  p \c \Some x (\vbar x \And \wbar x)\Or  p)$
+
+$(\wbarp ab \Iff \vbarp ab)$ U \C $(\Some x \Some y ; \ubarp xy \wbarp xy \c \Some x \Some y ;\ubarp xy \vbarp xy)$
+
+$(\wbarp ab \Iff \vbarp ab)$ U \C $(\Some x \Some y ; \ubarp xy \vbarp xy \c \Some x \Some y ;\ubarp xy \wbarp xy)$
+
+$(\ubar a \c \vbar a)$ U \C $( p \Or \Some x (\ubar x \And \wbar x) \c  p \Or \Some x (\vbar x \And \wbar x))$
+
+$( p \c \ubar a \Iff \vbar a)$ U $ p$ \C $(\Some x (\ubar x \And \wbar x) \Iff \Some x(\vbar x \And \wbar x))$
+
+$( p \c \ubar a \Iff \vbar a)$ U $ p$ \C $(\Some x (\vbar x \And \wbar x) \Iff \Some x(\ubar x \And \wbar x))$
+
+$( p \And \vbar a \Iff \wbar a)$ U $ p$ \C $(\Some x (\ubar x \And \vbar x) \c \Some x (\ubar x \And \wbar x))$
+
+$(\wbarp ab \Iff \vbarp ab)$ U \C $(\Some x \Some y ; \ubarp xy \wbarp xy \Iff \Some x \Some y ;\ubarp xy \vbarp xy)$
+
+$(\wbarp ab \Iff \vbarp ab)$ U \C $(\Some x \Some y ; \ubarp xy \vbarp xy \Iff \Some x \Some y ;\ubarp xy \wbarp xy)$
+
+ \C $(\Some x (\ubar x \And \Some y (\ubarp xy \And z = y))\Iff \Some x(\ubar x \And \Some y (\ubarp xz \And z = y)))$
+
+$(\ubar a \c \vbar a)$ U \C $( p \And \Some x (\ubar x \And \wbar x) \c  p \And \Some x (\vbar x \And \wbar x))$
+
+$( Q \And R \c  p \Iff \Some x,y \in A \ubarp xy)$;$ Q$,$ R$ \C $(u,v \in A \And \ubarp uv \c  p)$
+
+ \C $(\Some x (\vbar x \And \Some y (\ubar x  \And \ubarp x y)) \Iff \Some x (\vbar x \And \ubar x \And \Some y \ubarp x y))$
+
+ \C $( \Some x (\vbar x \And \ubar x \And \Some y \ubarp x y) \Iff \Some x (\vbar x \And \Some y (\ubar x  \And \ubarp x y)) )$
+
+$( Q \And R \c  p \Iff \Some x,y;((x,y) \in A) \ubarp xy)$;$ Q$,$ R$ \C $((u,v) \in A \And \ubarp uv \c  p)$
+
+$( p \And \ubarp ab \c \vbarp ab)$ U $ p$ \C $(\Some x,y \in A(\ubarp xy \And \wbarp xy)\c\Some x,y \in A(\vbarp xy \And \wbarp xy))$
+
+$(\vbarp ab \Iff \wbarp ab)$ U \C $(\Some x(\ubar x \And \Some y (\ubarp xy \And \vbarp xy))\Iff\Some x(\ubar x \And \Some y (\ubarp xy \And \wbarp xy)))$
+
+
+Rules with Unq, 
+
+%%$(\ubar a \And \ubar b \c a = b)$ U \C $\Unq t \ubar t$
+
+%%$(\vbar a \c \ubar a)$ U \C $(\Unq x \ubar x \c \Unq x \vbar x)$
+
+%%$(\ubar a \c \vbar a)$ U \C $(\Unq x \vbar x \c \Unq x \ubar x)$
+
+
+Rules with One, 
+
+$(\ubar a\Iff\vbar a)$ U \C $(\One x\ubar x \Iff\One x\vbar x)$
+
+$(\ubar a\Iff\vbar a)$ U \C $(\One x\vbar x \Iff\One x\ubar x)$
+
+$( p \c \ubar a \Iff \vbar a)$ U $ p$ \C $(\One x (\ubar x \And \wbar x) \Iff \One x(\vbar x \And \wbar x))$
+
+$( p \c \ubar a \Iff \vbar a)$ U $ p$ \C $(\One x (\vbar x \And \wbar x) \Iff \One x(\ubar x \And \wbar x))$
+
+$( p \And \vbar a \Iff \wbar a)$ U $ p$ \C $(\One x (\ubar x \And \vbar x) \c \One x (\ubar x \And \wbar x))$
+
+
+Rules with The, 
+
+$(y  =  \notarianThe x\ubar x)$, $\Cmpl(y = U)$ \C $\ubar y$
+
+$\Cmpl(y = \U)$, $(y  =  \notarianThe x\ubar x)$ \C $\ubar y$
+
+ \C $(y = \notarianThe x \ubar x \And \Cmpl(y = \U) \c \ubar y)$
+
+$(y = \notarianThe x \ubar x\And \Cmpl(y = \U) )$ \C $(\ubar x \c x = y)$
+
+
+Rules with Each, Some, 
+
+$\Each x(\ubar x \c \vbar x)$ \C $(\Some x \ubar x \c \Some x \vbar x)$
+
+ \C $(\Each x(\ubar x \Iff \vbar x) \c \Some x\ubar x \Iff \Some x\vbar x)$
+
+$\Each x (\ubar x \Iff \vbar x)$ \C $(\Some x \ubar x \Iff \Some x\vbar x)$
+
+ \C $(\Each x(\ubar x \c \vbar x) \Iff \Cmpl \Some x(\ubar x \And \Cmpl \vbar x))$
+
+ \C $(\Cmpl \Some x(\ubar x \And \Cmpl \vbar x) \Iff \Each x(\ubar x \c \vbar x))$
+
+ \C $(\Cmpl \Some x (\ubar x \And \vbar x) \c \Each x (\ubar x \c \Cmpl \vbar x))$
+
+ \C $(\Cmpl \Each x (\ubar x \c \vbar x) \c \Some x (\ubar x \And \Cmpl \vbar x))$
+
+$\Each x(\ubar x \c \vbar x)$ \C $(\Some x; \ubar x \wbar x \c \Some x;\vbar x \wbar x)$
+
+$\Each x ; \ubar x (\vbar x \c \wbar x)$ \C $(\Some x;\ubar x \vbar x \c \Some x ;\ubar x \wbar x)$
+
+$\Each x,y(\ubarp xy \c \vbarp xy)$ \C $(\Some x,y; \ubarp xy \wbarp xy \c \Some x,y;\vbarp xy \wbarp xy)$
+
+$\Some x \ubar x$ \C $(\Each x (\ubar x \c  p \And \vbar x) \Iff  p \And \Each x (\ubar x \c \vbar x))$
+
+$\Each x (\wbar x \c \ubar x \Or \vbar x)$ \C $(\Some x(\wbar x \And \ubar x) \Or \Each x(\wbar x \c \vbar x))$
+
+$\Each x (\wbar x \c \ubar x \Or \vbar x)$ \C $(\Each x(\wbar x \c \vbar x)\Or \Some x(\wbar x \And \ubar x) )$
+
+$\Each x (\wbar x \c \vbar x \Or \ubar x)$ \C $(\Some x(\wbar x \And \ubar x) \Or \Each x(\wbar x \c \vbar x))$
+
+$\Each x (\wbar x \c \vbar x \Or \ubar x)$ \C $(\Each x(\wbar x \c \vbar x)\Or \Some x(\wbar x \And \ubar x) )$
+
+ \C $(\Each x (\wbar x \c \ubar x \Or \vbar x) \c \Some x(\wbar x \And \ubar x) \Or \Each x(\wbar x \c \vbar x))$
+
+ \C $(\Each x (\wbar x \c \ubar x \Or \vbar x) \c \Each x(\wbar x \c \vbar x)\Or \Some x(\wbar x \And \ubar x) )$
+
+ \C $(\Each x (\wbar x \c \vbar x \Or \ubar x) \c \Some x(\wbar x \And \ubar x) \Or \Each x(\wbar x \c \vbar x))$
+
+ \C $(\Each x (\wbar x \c \vbar x \Or \ubar x) \c \Each x(\wbar x \c \vbar x)\Or \Some x(\wbar x \And \ubar x) )$
+
+$\Each x(\wbar x \c \ubar x \Iff \vbar x)$ \C $(\Some x (\wbar x \And \ubar x)\Iff \Some x (\wbar x \And \vbar x))$
+
+$(\vbar a \And \wbar a \c  0)$ U $\Some x; \ubar x \wbar x$ , $\Some x \ubar x$ \C $(\Each x ; \ubar x \vbar x \c  0)$
+
+$(\vbar a \And \wbar a \c  0)$ U $\Each x; \ubar x \wbar x$ , $\Some x \ubar x$ \C $(\Some x ; \ubar x \vbar x \c  0)$
+
+$(\vbar a \And \wbar a \c  0)$ U $\Some x \ubar x$ , $\Each x; \ubar x \wbar x$ \C $(\Some x ; \ubar x \vbar x \c  0)$
+
+$(\vbar a \And \wbar a \c  0)$ U  $\Some x \ubar x $ , $\Some x; \ubar x \wbar x$ \C $(\Each x ; \ubar x \vbar x \c  0)$
+
+$\Each x(\wbar x \And \ubar x \c \vbar x)$ \C $(\Some x (\wbar x \And \ubar x) \And  q \c \Some x (\wbar x \And \vbar x) \And  q)$
+
+$(\w~{2}~{01}ab \c \vbarp ab \Iff \wbarp ab)$ U $\Each x \Each y ; \ubarp xy \w~{2}~{01}xy$ \C $(\Some x \Some y ; \ubarp xy \vbarp xy \Iff \Some x \Some y ; \ubarp xy \wbarp xy)$
+
+$(\w~{2}~{01}ab \c \wbarp ab \Iff \vbarp ab)$ U $\Each x \Each y ; \ubarp xy \w~{2}~{01}xy$ \C $(\Some x \Some y ; \ubarp xy \vbarp xy \Iff \Some x \Some y ; \ubarp xy \wbarp xy)$
+
+($( Q \And \Each x,y ;\ubarp xy \w~{2}~{01}xy \c  p \Iff \Some x \Some y ; \ubarp xy \vbarp xy)$;($(\ubarp cd \c \w~{2}~{01}cd)$ U),$ Q$)-($(\w~{2}~{01}ab \c \vbarp ab \Iff \wbarp ab)$ U) \C $( p \Iff \Some x \Some y ;\ubarp xy \wbarp xy)$
+
+($( Q \And \Each x,y ;\ubarp xy \w~{2}~{01}xy \c  p \Iff \Some x \Some y ; \ubarp xy \vbarp xy)$;$ Q$,($(\ubarp cd \c \w~{2}~{01}cd)$ U))-($(\w~{2}~{01}ab \c \vbarp ab \Iff \wbarp ab)$ U) \C $( p \Iff \Some x \Some y ;\ubarp xy \wbarp xy)$
+
+
+%%Rules with Each, Unq, 
+
+%%$\Each x(\ubar x \c x = y)$ \C $\Unq t \ubar t$
+
+%%$\Each x(\ubar x \c y = x)$ \C $\Unq t \ubar t$
+
+%% \C $(\Each x (\ubar x \c x = y)\c \Unq t \ubar t )$
+
+%%$\Each x,y (\ubar x \And \ubar y \c x = y)$ \C $\Unq x \ubar x$
+
+%%$(\ubarp ac \And \ubarp bc \c a = b)$ U \C $\Each s\Unq t \ubarp ts$
+
+%%$( q \Iff  p \And \Each s\Unq t \ubarp ts)$;($(\ubarp ac \And \ubarp bc \c a = b)$ U),$ p$ \C $ q$
+
+%%$( q \Iff  p \And \Each s\Unq t \ubarp ts)$;$ p$,($(\ubarp ac \And \ubarp bc \c a = b)$ U) \C $ q$
+
+
+Rules with Some, Unq, 
+
+%%$\Cmpl\Unq t \ubar t$ \C $\Some x,y(\ubar x \And \ubar y \And x\ne y)$
+
+
+Rules with Some, One, 
+
+$\One x \ubar x$ \C $\Some x\ubar x$
+
+ \C $(\One x \ubar x\c\Some x \ubar x)$
+
+$\Some x (x = y \And \ubar x)$ \C $\One x (x = y \And \ubar x)$
+
+ \C $(\One x (x = y \And \ubar x)\Iff\Some x(x = y \And \ubar x))$
+
+ \C $(\Some x (x = y \And \ubar x)\Iff\One x(x = y \And \ubar x))$
+
+ \C $(\Some x \One y(\ubarp xy \And \ubar x)\Iff \Some x(\One y\ubarp xy \And \ubar x))$
+
+ \C $(\Some y \One x(\ubarpp xy\ubar x\And \ubar x = s) \Iff \Some y \One x (\ubarpp x y s \And \ubar x = s))$
+
+$(\ubarp ab\Iff\vbarp ab)$ U \C $(\Some x\One y (\ubarp xy \And \wbarp xy)\Iff\Some x\One y(\vbarp xy \And \wbarp xy))$
+
+$(\vbarp ab\Iff\ubarp ab)$ U \C $(\Some x\One y (\ubarp xy \And \wbarp xy)\Iff\Some x\One y(\vbarp xy \And \wbarp xy))$
+
+
+Rules with Unq, The, 
+
+%%$\ex y$, $\Unq x \ubar x$, $\ubar y $ \C $(y = \notarianThe x \ubar x)$
+
+%%$\ex y$,$\ubar y$ \C $(\Unq x \ubar x \c y = \notarianThe x \ubar x)$
+
+%%$\Unq x \ubar x$, $\ex y $,$\ubar y$ \C $(y = \notarianThe x \ubar x)$
+
+%%$\ex y$, $\ubar y$, $\Unq x \ubar x$ \C $(y = \notarianThe x \ubar x)$
+
+%%$\ubar y$, $\ex y$, $\Unq x \ubar x$ \C $(y = \notarianThe x \ubar x)$
+
+%%$\ubar y$, $\ex y$ \C $(\Unq x \ubar x \c y = \notarianThe x \ubar x)$
+
+%%$\Unq x \ubar x$, $\ex y$ \C $(\ubar y \c y = \notarianThe x \ubar x)$
+
+%%$\ex y$, $\Unq x \ubar x$ \C $(\ubar y \c y = \notarianThe x \ubar x)$
+
+%%$\ubar y$, $\Unq x \ubar x$, $\ex y $ \C $(y = \notarianThe x \ubar x)$
+
+
+Rules with One, The, 
+
+%%$\One x \ubar x$ \C $\ex \notarianThe x \ubar x$
+
+%%$\ex \notarianThe x \ubar x$ \C $\One x \ubar x $
+
+ \C $(\Cmpl(\notarianThe x \ubar x =\U)\c\One x \ubar x )$
+
+$\One x \ubar x$ \C $(y = \notarianThe x \ubar x \c \ubar y)$
+
+$\One x\ubar x $, $ (y = \notarianThe x \ubar x)$ \C $\ubar y$
+
+$(x = \notarianThe s \ubar s)$ \C $(\One s \ubar s \c \ubar x)$
+
+$(y  =  \notarianThe x\ubar x)$ , $\One x \ubar x$ \C $\ubar y$
+
+$\One x\ubar x $, $ (y \ident \notarianThe x \ubar x)$ \C $\ubar y$
+
+$ (y \ident \notarianThe x \ubar x)$, $\One x\ubar x $ \C $\ubar y$
+
+$(x \ident \notarianThe s \ubar s)$ \C $(\One s \ubar s \c \ubar x)$
+
+$(y \ident \notarianThe x\ubar x)$ \C $(\One x \ubar x\c y = \notarianThe x \ubar x)$
+
+$\One x\ubar x $,$(y \ident \notarianThe x \ubar x)$ \C $(y = \notarianThe x \ubar x)$
+
+$ (y \ident \notarianThe x \ubar x)$ , $\One x\ubar x $ \C $(y = \notarianThe x \ubar x)$
+
+ \C $(\One x\ubar x \And y = \notarianThe x \ubar x\Iff\One x\ubar x\And \ubar y )$
+
+ \C $( \One x\ubar x\And \ubar y \Iff \One x\ubar x \And y = \notarianThe x \ubar x)$
+
+ \C $( p \And \One x\ubar x \And y = \notarianThe x \ubar x\Iff p \And \One x\ubar x\And \ubar y )$
+
+ \C $( p \And  \One x\ubar x\And \ubar y \Iff  p \And \One x\ubar x \And y = \notarianThe x \ubar x)$
+
+
+Rules with Some, Unq, One, 
+
+%%$\Some x \ubar x$, $\Unq x \ubar x$ \C $\One x \ubar x$
+
+\C $( p \Or  p \Or  r \c  p \Or  r)$
+
+$\Cmpl( p \And  q)$;($( Q \Iff  r\p \And  q)$;$ Q$) \C $\Cmpl  p$
+
+$( p \Iff  q)$ \C $( p \And  r \c  p \And  q \And  r)$
+
+$( q \Iff  p)$ \C $( p \And  r \c  p \And  q \And  r)$
+
+$( Q \Iff  p \And  q \And  r)$ ; $( q \And  R)$, $ p$, $ r$ \C $ Q$
+
+$( Q \Iff  p \And  q \And  r)$ ; $ p$, $( q \And  R)$, $ r$ \C $ Q$
+
+$( Q \Iff  p \And  q \And  r)$ ; $ p$, $ r$, $( q \And  R)$ \C $ Q$
+
+$( p \And  q \And  r \Iff  Q)$ ; $( q \And  R)$, $ p$, $ r$ \C $ Q$
+
+$( p \And  q \And  r \Iff  Q)$ ; $ p$, $( q \And  R)$, $ r$ \C $ Q$
+
+$( p \And  q \And  r \Iff  Q)$ ; $ p$, $ r$, $( q \And  R)$ \C $ Q$
+
+$( p \c  q \Iff  r)$; $ p $ \C  $( q \Iff  r)$
+
+$( p \c  r \Iff  q)$; $ p $ \C  $( q \Iff  r)$
+
+$( p \c  q \Iff  r)$; $ p $ \C  $( q \And  Q \Iff  r\And  Q )$
+
+$( p \c  r \Iff  q)$; $ p $ \C  $( q \And  Q \Iff  r\And  Q )$
+
+$( p \And  R \c  q \Iff  r)$; $ p$,$ R$ \C  $( q \And  Q \Iff  r\And  Q )$
+
+$( p \And  R \c  r \Iff  q)$; $ p$ ,$ R$\C  $( q \And  Q \Iff  r\And  Q )$
+
+$( p \Iff  q)$ \C  $(( p \And  R)\Or  Q \Iff ( q \And  R)\Or  Q )$
+
+$( q \Iff  p)$ \C  $(( p \And  R)\Or  Q \Iff ( q \And  R)\Or  Q )$
+
+$( p \Iff  q)$ \C  $( Q \Or ( p \And  R) \Iff  Q \Or ( q \And  R))$
+
+$( q \Iff  p)$ \C  $( Q \Or ( p \And  R) \Iff  Q \Or ( q \And  R))$
+
+$( p \Iff  q \And  r)$ ; $ r$ \C $(\Cmpl  p \Iff \Cmpl  q)$ 
+
+$( p \Iff  q \And  r)$ ; $ r$ \C $(\Cmpl  q \Iff \Cmpl  p)$ 
+
+$( p \And  r \Iff  q)$ ; $ r$ \C $(\Cmpl  p \Iff \Cmpl  q)$ 
+
+$( p \And  r \Iff  q)$ ; $ r$ \C $(\Cmpl  q \Iff \Cmpl  p)$ 
+
+
+ \C $(\Cmpl ( p \And  q) \Iff \Cmpl  p \Or \Cmpl  q)$ 
+
+ \C $(\Cmpl ( p \Or  q) \Iff \Cmpl  p \And \Cmpl  q)$ 
+
+ \C $(\Cmpl  p \And \Cmpl  q \Iff \Cmpl ( p \Or  q))$
+
+ \C $(\Cmpl  p \Or \Cmpl  q \Iff \Cmpl ( p \And  q))$
+
+$( p\p \And  r\p \c  p \Iff  q)$; $ p\p$, $ r\p$ \C $( p \Or  R \Iff  q \Or  R)$
+
+$( p\p \And  r\p \c  q \Iff  p)$; $ p\p$, $ r\p$ \C $( p \Or  R \Iff  q \Or  R)$
+
+$( p\p \And  r\p \c  p \Iff  q)$; $ p\p$, $ r\p$ \C $( R \Or  p \Iff  R\Or  q)$
+
+$( p\p \And  r\p \c  q \Iff  p)$; $ p\p$, $ r\p$ \C $( R \Or  p \Iff  R\Or  q)$
+
+$( p\p \c  p \Iff  q)$; $ p\p$ \C $(( p \And  Q)\Or  R \Iff ( q \And  Q) \Or  R)$
+
+$( p\p \c  q \Iff  p)$; $ p\p$ \C $(( p \And  Q)\Or  R \Iff ( q \And  Q) \Or  R)$
+
+$( p\p \c  p \Iff  q)$; $ p\p$ \C $( R \Or ( p \And  Q) \Iff  R \Or ( q \And  Q))$
+
+$( p\p \c  q \Iff  p)$; $ p\p$ \C $( R \Or ( p \And  Q) \Iff  R \Or ( q \And  Q))$
+$( p\p \And  q\p \And  r\p \c  p \Iff  q)$; $ p\p$,$ q\p$,$ r\p$ \C $(( p \And  Q)\Or  R \Iff ( q \And  Q) \Or  R)$
+
+$( p\p \And  q\p \And  r\p \c  q \Iff  p)$; $ p\p$,$ q\p$,$ r\p$ \C $(( p \And  Q)\Or  R \Iff ( q \And  Q) \Or  R)$
+
+$( p\p \And  q\p \And  r\p \c  p \Iff  q)$; $ p\p$,$ q\p$,$ r\p$ \C $( R \Or ( p \And  Q) \Iff  R \Or ( q \And  Q))$
+
+$( p\p \And  q\p \And  r\p \c  q \Iff  p)$; $ p\p$,$ q\p$,$ r\p$ \C $( R \Or ( p \And  Q) \Iff  R \Or ( q \And  Q))$
+\C $( q  \c  p \Or \Cmpl  q \Iff  p)$
+
+\C $( q  \c  p \Iff  p \Or \Cmpl  q)$
+
+\C $( q  \c \Cmpl  q \Or  p \Iff  p)$
+
+\C $( q  \c  p \Iff \Cmpl  q \Or  p)$
+$\Each x(\ubar x\c\vbar x)$ \C $(\Some x(\ubar x\And\wbar x)\Iff\Some x(\ubar x\And\vbar x\And\wbar x))$
+
+$\Each x(\ubar x\c\vbar x)$ \C $(\Some x(\ubar x\And\vbar x\And\wbar x)\Iff\Some x(\ubar x\And\wbar x))$
+\C $(\Each x(\wbar x \And \ubar x\c\vbar x) \c (\Each x (\wbar x \c \ubar x) \c \Each x (\wbar x \c \vbar x)))$
+
+$(( p \c  q) \c  q)$ ; $ p$ \C $ q$
+$ p$ \C $(( p \c  q) \c  q)$ 
+
+\C $(\Each x (\ubar x \c \vbar x)  \And  p \c \Each x (\ubar x \c \vbar x \And  p))$
+
+$( p \c  r \Iff  q)$; $ p$ \C $(\Cmpl  q \Iff \Cmpl  r)$
+
+$( p \c  q \Iff  r)$; $ p$ \C $(\Cmpl  q \Iff \Cmpl  r)$
+
+$( p \c \Each x (x \in A \c \vbar x))$;$(y \in A)$ \C $( p \c \vbar y)$ 
+$( P \And  Q \And  R \And  S\And  T \And  p\p \And  q\p \And  r\p \And  s\p \And  t\p \c  s)$;$ P $,$ Q $,$ R $,$ S$,$ T $,$ p\p $,$ q\p$,$ r\p$,$ s\p$,$ t\p$ \C $ s$
+$( P \And  Q \And  R \And  S\And  T \And  p\p \And  q\p \And  r\p \And  s\p \And  t\p \And  p\pp \c  s)$;$ P $,$ Q $,$ R $,$ S$,$ T $,$ p\p $,$ q\p$,$ r\p$,$ s\p$,$ t\p$,$ p\pp$ \C $ s$
+$( P \And  Q \And  R \And  S\And  T \And  p\p \And  q\p \And  r\p \And  s\p \And  t\p \And  p\pp \And  q\pp \c  s)$;$ P $,$ Q $,$ R $,$ S$,$ T $,$ p\p $,$ q\p$,$ r\p$,$ s\p$,$ t\p$,$ p\pp$,$ q\pp$ \C $ s$
+$( P \And  Q \And  R \And  S\And  T \And  p\p \And  q\p \And  r\p \And  s\p \And  t\p \And  p\pp \And  q\pp \And  r\pp \c  s)$;$ P $,$ Q $,$ R $,$ S$,$ T $,$ p\p $,$ q\p$,$ r\p$,$ s\p$,$ t\p$,$ p\pp$,$ q\pp$,$ r\pp$ \C $ s$
+$( P \And  Q \And  R \And  S\And  T \And  p\p \And  q\p \And  r\p \And  s\p \And  t\p \And  p\pp \And  q\pp \And  r\pp \And  s\pp \c  s)$;$ P $,$ Q $,$ R $,$ S$,$ T $,$ p\p $,$ q\p$,$ r\p$,$ s\p$,$ t\p$,$ p\pp$,$ q\pp$,$ r\pp$,$ s\pp$ \C $ s$
+$( P \And  Q \And  R \And  S\And  T \And  p\p \And  q\p \And  r\p \And  s\p \And  t\p \And  p\pp \And  q\pp \And  r\pp \And  s\pp \And  t\pp \c  s)$;$ P $,$ Q $,$ R $,$ S$,$ T $,$ p\p $,$ q\p$,$ r\p$,$ s\p$,$ t\p$,$ p\pp$,$ q\pp$,$ r\pp$,$ s\pp$,$ t\pp$ \C $ s$
+%%$\Unq x \ubar x$;$\ex y$, $\ex z$,$\ubar y$, $\ubar z$ \C $(y = z)$
+%%$\Unq x \ubar x$;$\ex y$, $\ex z$,$\ubar z$, $\ubar y$ \C $(y = z)$
+%%$\Unq x \ubar x$;$\ex y$, $\ex z$,$\ubar y$, $\ubar z$ \C $(z = y)$
+%%$\Unq x \ubar x$;$\ex y$, $\ex z$,$\ubar z$, $\ubar y$ \C $(z = y)$
+%%$\Unq x \ubar x$; $\ubar y$, $\ubar z$, $\ex y$, $\ex z$ \C $(y = z)$
+%%$\Unq x \ubar x$; $\ubar y$, $\ubar z$, $\ex z$, $\ex y$ \C $(y = z)$
+%%$\Unq x \ubar x$; $\ubar y$, $\ubar z$, $\ex y$, $\ex z$ \C $(z = y)$
+%%$\Unq x \ubar x$; $\ubar y$, $\ubar z$, $\ex z$, $\ex y$ \C $(z = y)$
+%%$\Unq x \ubar x$; $\ex y$, $\ubar y$, $\ex z$, $\ubar z$ \C $(y = z)$
+%%$\Unq x \ubar x$; $\ex y$, $\ubar y$, $\ex z$, $\ubar z$ \C $(z = y)$
+%%$\Unq x \ubar x$; $\ubar y$, $\ex y$, $\ubar z$, $\ex z$ \C $(y = z)$
+%%$\Unq x \ubar x$; $\ubar y$, $\ex y$, $\ubar z$, $\ex z$ \C $(z = y)$
+$\Some x (\ubar x \And \vbar x)$ \C $\Some x \ubar x$
+$\Some x ( p \And \vbar x)$ \C $( p \And \Some x \vbar x)$
+$\Cmpl\Some x \ubar x$ \C $\Each x \Cmpl \ubar x$
+$\Cmpl( p \And  q)$ ; $ p$ \C $\Cmpl q$
+$\Cmpl( p \And  q )$ \C $(\Cmpl p \Or \Cmpl q)$
+$\Cmpl( p \And  q \And  r)$ \C $(\Cmpl p \Or \Cmpl q\Or\Cmpl r)$
+$\Cmpl( p \And  q \And  r\And s)$ \C $(\Cmpl p \Or \Cmpl q\Or\Cmpl r\Or\Cmpl s)$

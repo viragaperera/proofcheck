@@ -1,0 +1,234 @@
+\input utility.ldf
+\input lukasiewicz.ldf
+
+\documentclass{article}
+
+\title{Checking Standard Logic for Mathematics}
+\begin{document}
+
+\maketitle
+
+\section{{\L}ukasiewicz Sentence Logic}
+
+%undefined_formula: (\pvar \c \qvar)
+
+%undefined_formula: \Not \pvar
+
+
+
+\subsection{Primitive Formulas}
+
+{\L}ukasiewcz used two primitives in his axiom system for sentence logic,
+a binary operator for logical implication which he wrote using prefix or
+"Polish" notation and a unary negation operator.  Using an  infix operator
+for implication we write his primitive formulas as follows:
+
+{\bf{Implication:}}   $(\pvar \c \qvar)$
+
+{\bf{Negation:}}   $\Not \pvar$
+
+\subsection{Primitive Rule of Inference}
+
+His rules of inference were substitution and modus ponens.  
+Many of his substitution steps were shown explicitly.  Since
+all such substitution steps can be obtained from the unification
+algorithm, proofs become shorter and easier, if not clearer,
+if unification is allowed to do the work of specifying the
+substitutions.  By a rule of inference then we mean an explicit
+expression which is matched by unification.  
+As an explicit expression modus ponens is as follows:
+
+{\bf{Modus Ponens}} 
+$(\pvar \c \qvar)$ ; $\pvar$ \C $\qvar$
+
+
+For example the proof of 1.6 below is given as '1.4;1.1'  Because at present
+there is only one rule of inference available for a match
+this one step proof must match modus ponens and therefore
+'1.4' with $(\pvar \c \qvar)$, '1.1' with $\pvar$, and '1.6' itself with $\qvar$,
+where the variables $\pvar$ and $\qvar$ in the rule and in the referenced
+propositions 1.4 and 1.1 are altered to avoid clashing with those in 1.6, which are
+fixed and not subject to replacement by the unifier.
+
+Accordingly
+we may say that {\L}ukasiewicz used only one rule of inference,
+namely modus ponens.  To distinguish it from derived
+rules of inference we call it a primitive rule of inference. 
+%The only additional primitive rule of inference we shall need comes
+%from the (metamathematical) deduction theorem.
+
+
+\subsection{Axioms}
+
+\prop 1.1 $((\pvar \c \qvar) \c ((\qvar \c \rvar) \c (\pvar \c \rvar)))$
+
+\prop 1.2 $((\Not \pvar \c \pvar) \c \pvar)$
+
+\prop 1.3 $(\pvar \c (\Not \pvar \c \qvar))$
+
+\subsection{Theorems}
+
+Except for that of Theorem 1.27, the following proofs are obtained from
+those given by {\L}ukasiewicz by replacing the explicit specification
+of the subsitutions with their specification implicitly given
+by means of unification.  
+
+\prop 1.4 $((((\qvar \c \rvar)\c (\pvar\c\rvar))\c\svar)\c((\pvar \c \qvar)\c \svar))$ 
+\By 1.1;1.1
+
+\prop 1.5 $((\pvar \c (\qvar \c \rvar)) \c ((\svar \c\qvar) \c (\pvar \c (\svar \c \rvar))))$
+\By 1.4;1.4
+
+\prop 1.6 $((\pvar \c \qvar) \c (((\pvar \c \rvar) \c \svar)\c ((\qvar \c \rvar) \c \svar)))$
+\By 1.4;1.1
+
+\prop 1.7 $((\tvar\c((\pvar\c\rvar)\c\svar))\c((\pvar\c\qvar)\c(\tvar\c((\qvar\c\rvar)\c\svar))))$
+\By 1.5;1.6
+
+\prop 1.8 $((\qvar\c\rvar) \c ((\pvar\c\qvar) \c ((\rvar\c\svar) \c (\pvar \c \svar))))$
+\By 1.7;1.1
+
+\prop 1.9 $(((\Not \pvar \c \qvar) \c \rvar) \c (\pvar \c \rvar))$
+\By 1.1;1.3
+
+\prop 1.10 $(\pvar \c (((\Not\pvar\c\pvar)\c \pvar) \c ((\qvar \c \pvar) \c \pvar)))$
+\By 1.9;1.6
+
+\prop 1.11 $((\qvar \c((\Not\pvar\c\pvar) \c \pvar)) \c ((\Not\pvar\c\pvar) \c \pvar))$
+\lineb  Proof:
+
+\note 1 $(((\Not((\Not\pvar\c\pvar)\c \pvar)\c((\Not\pvar\c\pvar)\c\pvar))\c
+									 ((\Not\pvar\c\pvar)\c\pvar))\c$
+\linee			$((\qvar\c((\Not\pvar\c\pvar)\c\pvar))\c((\Not\pvar\c\pvar)\c\pvar)))$ \By 1.10;1.2
+\lineb \Bye .1;1.2
+
+\prop 1.12 $(\tvar \c ((\Not\pvar \c \pvar) \c \pvar))$ \By 1.9;1.11
+
+\prop 1.13 $((\Not \pvar \c \qvar)\c (\tvar \c ((\qvar \c \pvar) \c \pvar)))$ \By 1.7;1.12
+
+\prop 1.14 $(((\tvar \c ((\qvar \c \pvar)\c \pvar))\c\rvar)\c ((\Not \pvar \c \qvar)\c\rvar))$
+\By 1.1;1.13
+
+\prop 1.15 $((\Not \pvar \c \qvar)\c ((\qvar \c \pvar)\c\pvar))$ \By 1.14;1.2
+
+\prop 1.16 $(\pvar \c \pvar)$ \By 1.9;1.2
+
+\prop 1.17 $(\pvar \c ((\qvar \c \pvar) \c \pvar))$ \By 1.9;1.15
+
+\prop 1.18 $(\qvar \c (\pvar \c \qvar))$
+\lineb Proof:
+\note 1 $((\pvar \c (\Not\pvar \c \qvar))\c(\qvar\c(\pvar\c\qvar)))$ \By 1.5;1.17
+\lineb \Bye .1;1.3
+
+\prop 1.19 $(((\pvar \c \qvar) \c \rvar) \c (\qvar \c \rvar))$ \By 1.1;1.18
+
+\prop 1.20 $(\pvar \c ((\pvar \c \qvar) \c \qvar))$ \By 1.19;1.15
+
+\prop 1.21 $((\pvar \c (\qvar \c \rvar)) \c (\qvar \c (\pvar \c \rvar)))$ \By 1.5;1.20
+
+\prop 1.22 $((\qvar\c \rvar)\c ((\pvar \c \qvar)\c(\pvar \c \rvar)))$ \By 1.21;1.1
+
+\prop 1.23 $(((\qvar\c (\pvar \c \rvar)) \c \svar)\c ((\pvar \c (\qvar \c \rvar)) \c \svar))$
+\By 1.1;1.21
+
+\prop 1.24 $(((\pvar \c \qvar) \c \pvar) \c \pvar)$ 
+\lineb Proof:
+\note 1 $((\pvar\c (\Not\pvar \c \qvar))\c(((\pvar \c \qvar)\c\pvar)\c\pvar))$ \By 1.23;1.15
+\lineb \Bye .1;1.3
+
+\prop 1.25 $(((\pvar \c \rvar) \c \svar)\c ((\pvar\c\qvar) \c ((\qvar \c \rvar)\c \svar)))$
+\By 1.21;1.6
+
+\prop 1.26 $(((\pvar \c \qvar) \c \rvar) \c ((\rvar \c \pvar) \c \pvar))$ \By 1.25;1.24
+
+\prop 1.27 $(((\pvar \c \qvar) \c \qvar) \c ((\qvar \c \pvar) \c \pvar))$ \By 1.25;1.24
+\lineb This theorem also follows directly as {\L}ukasiewicz obtained it, simply
+by substitution into 1.26.  But since unification is invoked here only to match a 
+rule of inference,
+this approach requires the rule: $\pvar$ \C $\pvar$ which we have not stated yet.
+
+\prop 1.28$((((\rvar \c \pvar) \c \pvar) \c \svar)\c (((\pvar \c\qvar)\c\rvar)\c\svar))$
+\By 1.1;1.26
+
+\prop 1.29 $(((\pvar \c \qvar) \c \rvar)\c ((\pvar \c \rvar) \c \rvar))$ \By 1.28;1.27
+
+\prop 1.30 $((\pvar \c (\pvar \c \qvar)) \c (\pvar \c \qvar))$ \By 1.29;1.16
+
+\prop 1.31 $((\pvar \c \svar) \c (((\pvar \c \qvar) \c \rvar)\c ((\svar \c \rvar)\c\rvar)))$
+\By 1.7;1.29
+
+\prop 1.32 $(((\pvar \c \qvar) \c \rvar)\c ((\pvar \c \svar) \c ((\svar \c \rvar)\c\rvar)))$
+\By 1.21;1.31
+
+\prop 1.33 $((\pvar \c \svar) \c ((\svar \c (\qvar \c(\pvar \c \rvar)))\c(\qvar\c(\pvar\c\rvar))))$
+\By 1.32;1.18
+
+\prop 1.34 $((\svar\c(\qvar\c(\pvar \c \rvar)))\c((\pvar \c \svar)\c(\qvar\c(\pvar\c\rvar))))$
+\By 1.21;1.33
+
+\prop 1.35 $((\pvar \c (\qvar \c \rvar))\c ((\pvar \c \qvar) \c (\pvar \c \rvar)))$
+\By 1.34;1.22
+
+\prop 1.36 $(\Not \pvar \c (\pvar \c \qvar))$ \By 1.21;1.3
+
+\prop 1.37 $(((\pvar \c \qvar) \c \rvar) \c (\Not \pvar \c \rvar))$ \By 1.1;1.36
+
+\prop 1.38 $((\pvar \c \Not \pvar) \c \Not \pvar)$ \By 1.27;1.2
+
+\prop 1.39 $(\Not\Not\pvar \c \pvar)$ \By 1.37;1.2
+
+\prop 1.40 $(\pvar \c \Not \Not \pvar)$ \By 1.9;1.38
+
+\prop 1.41 $((\pvar \c \qvar)\c(\Not\Not\pvar \c \qvar))$ \By 1.1;1.39
+
+\prop 1.42 $(((\Not \Not \pvar \c \qvar) \c \rvar) \c ((\pvar \c \qvar) \c \rvar))$ \By 1.1;1.41
+
+\prop 1.43 $((\pvar \c \qvar) \c ((\qvar \c \Not \pvar) \c \Not \pvar))$ \By 1.42;1.15
+
+\prop 1.44 $((\svar \c (\qvar \c \Not \pvar))\c((\pvar \c \qvar)\c(\svar\c\Not\pvar)))$
+\By 1.5;1.43
+
+\prop 1.45 $((\svar \c (\qvar \c \pvar))\c((\Not\pvar \c \qvar)\c(\svar \c \pvar)))$ \By 1.5;1.15
+
+\prop 1.46 $((\pvar \c \qvar) \c (\Not\qvar \c \Not\pvar))$ \By 1.44;1.36
+
+\prop 1.47 $((\pvar \c \Not\qvar) \c (\qvar \c \Not\pvar))$ \By 1.44;1.3
+
+\prop 1.48 $((\Not\pvar \c \qvar) \c (\Not \qvar \c \pvar))$ \By 1.45;1.36
+
+\prop 1.49 $((\Not\pvar \c \Not\qvar) \c (\qvar \c \pvar))$ \By 1.45;1.3
+
+\section{Derived Rules of Inference}
+
+{\bf{Reiteration:}} 
+$\pvar$ \C $\pvar$
+\lineb Proof:
+\note 1 $\pvar$ \By P
+\lineb \Bye 1.16;.1
+
+$\Not\Not\pvar$ \C $\pvar$
+\lineb Proof:
+\note 1 $\Not\Not \pvar $ \By P
+\lineb \Bye 1.39;.1
+
+$(\pvar \c \qvar)$ ; $\Not\qvar$ \C $\Not\pvar$
+\lineb Proof:
+\note 1 $(\pvar \c \qvar)$ \By P
+\note 2 $(\Not \qvar \c \Not \pvar)$ \By 1.46;.1
+\note 3 $\Not \qvar$ \By P
+\lineb \Bye .2;.3
+%\prop 2.1 $(\pvar \c \pvar)$
+
+%\prop 2.2 $((\pvar \c(\qvar \c \rvar)) \c ((\pvar \c \qvar) \c (\pvar \c \rvar)))$
+
+%\prop 2.3 $((\pvar \c (\qvar \c \rvar)) \c (\qvar \c (\pvar \c \rvar)))$
+
+%\prop 2.4 $((\qvar \c \rvar) \c ((\pvar \c \qvar) \c (\pvar \c \rvar)))$
+
+%Proposition 2.1 is the same as 1.16
+%Proposition 2.2 is the same as 1.35
+%Proposition 2.3 is the same as 1.21
+%Proposition 2.4 is the same as 1.22
+\lineb
+
+\end{document}

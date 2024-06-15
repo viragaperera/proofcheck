@@ -1,0 +1,3754 @@
+\input utility.tdf
+\input logic.tdf
+
+\centerline{\bigrm Rules of Inference}
+\vskip 1in
+
+		This is a file of rules of inference used by ProofCheck.
+
+Each rule occupies one line.  Any lines in this
+(source) file without {\TeX} dollar
+signs are comment lines.  
+
+The variables in this file taken from the beginning of the alphabet
+are to be taken as fixed in relation to unification.  This forces the
+unifier to match them with free variables.
+Thus the rule that `for all x, pbar(x)' may be inferred from pbar(a)
+even though the logical implication `pbar(y) implies for all x, pbar(x)'
+is not a valid formula.
+
+The unifier may take advantage of commutative and associative properties.
+These properties must be stored in a properties file, (the default is
+"properties.tex").   The choice of rules to be stored in this file
+depends upon the properties that are stored.  This file is based on
+the assumption that the commutative and associative properties of
+logical conjunction are stored but not logical disjunction.
+\lineb 
+
+$\qvar$ \C $\qvar$
+
+ \C $(\qvar \c \qvar)$
+
+ \C $(\false \c \pvar)$
+
+ \C $(\pvar \Iff \pvar)$
+
+S \C $(\ovar \Iff \pvar)$
+
+$\qvar$ \C $(\pvar \c \qvar)$
+
+ \C $(\qvar \c (\pvar \c \qvar))$
+
+$(\pvar \c \qvar)$;$\pvar$ \C $\qvar$
+
+$(\pvar \Iff \qvar)$;$\pvar$ \C $\qvar$
+
+$(\qvar \Iff \pvar)$;$\pvar$ \C $\qvar$
+
+$\pvar$,$\qvar$ \C $(\pvar \Iff \qvar)$
+
+$\qvar$,$\pvar$ \C $(\pvar \Iff \qvar)$
+
+$\qvar$ H $\pvar$ \C $(\pvar \c \qvar)$
+
+$(\pvar \Iff \qvar)$ \C $(\pvar \c \qvar)$
+
+$(\pvar \Iff \qvar)$ \C $(\qvar \c \pvar)$
+
+$(\qvar \Iff \pvar)$ \C $(\pvar \Iff \qvar)$
+
+$(\pvar \c \qvar)$;$\pvar$ \C $(\rvar \c \qvar)$
+
+$(\pvar \Iff \qvar)$ ; $\qvar$ \C $(\rvar \c \pvar) $
+
+$(\qvar \Iff \pvar)$ ; $\qvar$ \C $(\rvar \c \pvar) $
+
+$(\pvar \c \qvar \Iff \rvar)$;$\pvar$,$\qvar$ \C $\rvar$
+
+$(\pvar \c \qvar \Iff \rvar)$;$\qvar$,$\pvar$ \C $\rvar$
+
+$(\pvar \c \qvar \Iff \rvar)$;$\pvar$,$\rvar$ \C $\qvar$
+
+$(\pvar \c \qvar \Iff \rvar)$;$\rvar$,$\pvar$ \C $\qvar$
+
+$(\pvar\c\qvar)$ - $(\qvar\c\rvar)$ \C $(\pvar \c \rvar)$
+
+$(\pvar \c \qvar\Iff \rvar)$;$\qvar$ \C $(\pvar \c \rvar)$
+
+$(\qvar \c \pvar\Iff \rvar)$;$\qvar$ \C $(\pvar \c \rvar)$
+
+$(\pvar\Iff\qvar)$ - $(\qvar\c\rvar)$ \C $(\pvar \c \rvar)$
+
+$(\qvar\Iff\pvar)$ - $(\qvar\c\rvar)$ \C $(\pvar \c \rvar)$
+
+$(\pvar\Iff\qvar)$ - $(\qvar\Iff\rvar)$ \C $(\pvar \Iff \rvar)$
+
+$(\pvar\Iff\qvar)$ - $(\rvar\Iff\qvar)$ \C $(\pvar \Iff \rvar)$
+
+$(\pvar\c\qvar)$ - $(\qvar\Iff\rvar)$ \C $(\pvar \c \rvar)$
+
+$(\pvar\c\qvar)$ - $(\rvar\Iff\qvar)$ \C $(\pvar \c \rvar)$
+
+$(\pvar \c \rvar\Iff \qvar)$;$\qvar$ \C $(\pvar \c \rvar)$
+
+$(\qvar \c \rvar\Iff \pvar)$;$\qvar$ \C $(\pvar \c \rvar)$
+
+$(\pvar \Iff \qvar)$;($(\rvar \c \pvar)$;$\rvar$) \C $\qvar$
+
+$(\qvar \Iff \pvar)$;($(\rvar \c \pvar)$;$\rvar$) \C $\qvar$
+
+$(\pvar \c \qvar)$,$(\qvar \c \pvar)$ \C $(\pvar \Iff \qvar)$
+
+$(\qvar \c \pvar)$,$(\pvar \c \qvar)$ \C $(\pvar \Iff \qvar)$
+
+$(\pvar\Iff\qvar)$ - $(\qvar\Iff\rvar)$ \C $(\pvar \c \rvar)$
+
+$(\pvar\Iff\qvar)$ - $(\rvar\Iff\qvar)$ \C $(\pvar \c \rvar)$
+
+$(\qvar\Iff\pvar)$ - $(\qvar\Iff\rvar)$ \C $(\pvar \c \rvar)$
+
+$(\qvar\Iff\pvar)$ - $(\rvar\Iff\qvar)$ \C $(\pvar \c \rvar)$
+
+$(\qvar \c \pvar)$;($(\qvar \Iff \rvar)$; $\rvar$) \C $\pvar$
+
+$(\pvar \c \qvar)$ \C $((\rvar \c \pvar) \c (\rvar \c \qvar))$
+
+$(\pvar \c \qvar)$, $(\qvar \Iff \rvar)$ \C $(\pvar \c \rvar)$
+
+$(\pvar \c \qvar)$, $(\rvar \Iff \qvar)$ \C $(\pvar \c \rvar)$
+
+$(\pqvar \c \qvar)$;($(\prvar \c \pqvar)$;$\prvar$) \C $\qvar$
+
+$(\pvar \Iff \qvar)$;($(\rvar \Iff \pvar)$;$\rvar$) \C $\qvar$
+
+$(\pvar \Iff \qvar)$;($(\pvar \Iff \rvar)$;$\rvar$) \C $\qvar$
+
+$(\qvar \Iff \pvar)$;($(\rvar \Iff \pvar)$;$\rvar$) \C $\qvar$
+
+$(\qvar \Iff \pvar)$;($(\pvar \Iff \rvar)$;$\rvar$) \C $\qvar$
+
+($(\pvar \c \qvar)$ - $(\qvar \c \rvar)$) ; $\pvar$ \C $\rvar$
+
+$(\pvar \c \qvar \Iff \rvar)$ \C $(\pvar \c \rvar \Iff \qvar)$
+
+$(\pvar \Iff \qvar)$ \C $(\rvar \Iff \pvar \c\rvar \Iff \qvar)$
+
+$(\pvar \Iff \qvar)$ \C $(\pvar \Iff \rvar \c \qvar \Iff \rvar)$
+
+$(\qvar \Iff \pvar)$ \C $(\pvar \Iff \rvar \c \qvar \Iff \rvar)$
+
+$(\qvar \Iff \pvar)$,$(\qvar \Iff \rvar)$ \C $(\pvar \Iff \rvar)$
+
+$(\rvar \Iff \qvar)$,$(\pvar \Iff \qvar)$ \C $(\pvar \Iff \rvar)$
+
+$(\qvar \Iff \pvar)$,$(\rvar \Iff \qvar)$ \C $(\pvar \Iff \rvar)$
+
+$(\rvar \Iff \qvar)$,$(\qvar \Iff \pvar)$ \C $(\pvar \Iff \rvar)$
+
+$(\pvar \Iff \rvar)$,$(\qvar \Iff \rvar)$ \C $(\pvar \Iff \qvar)$
+
+$(\pvar \Iff \rvar)$,$(\rvar \Iff \qvar)$ \C $(\pvar \Iff \qvar)$
+
+$(\rvar \Iff \pvar)$,$(\qvar \Iff \rvar)$ \C $(\qvar \Iff \pvar)$
+
+$(\rvar \Iff \pvar)$,$(\rvar \Iff \qvar)$ \C $(\qvar \Iff \pvar)$
+
+$(\qvar \Iff \pvar)$ \C $(\rvar \Iff \pvar \c\rvar \Iff  \qvar )$
+
+$(\pvar \Iff \qvar)$ \C $((\rvar \c \pvar) \Iff (\rvar \c \qvar))$
+
+$(\pvar \Iff \qvar)$ \C $((\pvar \c \rvar) \Iff (\qvar \c \rvar))$
+
+$(\pvar \Iff \qvar)$ \C $((\rvar \c \qvar) \Iff (\rvar \c \pvar))$
+
+$(\pvar \Iff \qvar)$ \C $((\qvar \c \rvar) \Iff (\pvar \c \rvar))$
+
+$(\pvar \Iff \qvar)$ \C $(\pvar \Onr \rvar \Iff \qvar \Onr \rvar)$
+
+$(\pvar \Iff \qvar)$ \C $(\rvar \Onr \pvar \Iff \rvar \Onr \qvar)$
+
+$(\qvar \Iff \pvar)$ \C $(\pvar \Onr \rvar \Iff \qvar \Onr \rvar)$
+
+$(\qvar \Iff \pvar)$ \C $(\rvar \Onr \pvar \Iff \rvar \Onr \qvar)$
+
+$(\qvar \c \rvar)$;($(\pvar \c \qvar)$;$\pvar$) \C $(\svar \c \rvar)$
+
+\C $(\pvar \Iff \qvar \c (\rvar \Iff \pvar) \Iff (\rvar \Iff \qvar))$
+
+\C $(\pvar \Iff \qvar \c (\pvar \Iff \rvar) \Iff (\qvar \Iff \rvar))$
+
+\C $(\pvar \Iff \qvar \c (\qvar \Iff \rvar) \Iff (\pvar \Iff \rvar))$
+
+\C $(\pvar \Iff \qvar \c (\rvar \Iff \qvar) \Iff (\rvar \Iff \pvar))$
+
+$(\pvar \Iff \qvar)$ \C $((\rvar \Iff \pvar) \Iff (\rvar \Iff \qvar))$
+
+$(\pvar \Iff \qvar)$ \C $((\pvar \Iff \rvar) \Iff (\qvar \Iff \rvar))$
+
+$(\pvar \Iff \qvar)$ \C $((\rvar \Iff \qvar) \Iff (\rvar \Iff \pvar))$
+
+$(\pvar \Iff \qvar)$ \C $((\qvar \Iff \rvar) \Iff (\pvar \Iff \rvar))$
+
+$(\pqvar \c\pvar \Iff \qvar)$ ; $\pqvar$ \C $(\rvar \Iff \pvar \c\rvar \Iff \qvar)$
+
+$(\pqvar \c\pvar \Iff \qvar)$ ; $\pqvar$ \C $(\pvar \Iff \rvar \c \qvar \Iff \rvar)$
+
+$(\pqvar \c\qvar \Iff \pvar)$ ; $\pqvar$ \C $(\pvar \Iff \rvar \c \qvar \Iff \rvar)$
+
+$(\pqvar \c\qvar \Iff \pvar)$ ; $\pqvar$ \C $(\rvar \Iff \pvar \c\rvar \Iff  \qvar )$
+
+$(\rvar \c \pvar \Iff \qvar)$ ; ( $(\svar \c \rvar)$; $\svar$ ) \C $(\pvar \c \qvar)$
+
+$(\rvar \c \qvar \Iff \pvar)$ ; ( $(\svar \c \rvar)$; $\svar$ ) \C $(\pvar \c \qvar)$
+
+$(\pvar \c \pqvar)$ - $(\pqvar \c \prvar)$ - $(\prvar \c \qvar)$ \C $(\pvar \c \qvar)$
+
+$(\pvar \Iff \pqvar)$ - $(\pqvar \c \prvar)$ - $(\prvar \c \qvar)$ \C $(\pvar \c \qvar)$
+
+$(\pvar \c \pqvar)$ - $(\pqvar \Iff \prvar)$ - $(\prvar \c \qvar)$ \C $(\pvar \c \qvar)$
+
+$(\pvar \c \pqvar)$ - $(\pqvar \c \prvar)$ - $(\prvar \Iff \qvar)$ \C $(\pvar \c \qvar)$
+
+$(\pqvar \Iff \pvar)$ - $(\pqvar \c \prvar)$ - $(\prvar \c \qvar)$ \C $(\pvar \c \qvar)$
+
+$(\pvar \c \pqvar)$ - $(\prvar \Iff \pqvar)$ - $(\prvar \c \qvar)$ \C $(\pvar \c \qvar)$
+
+$(\pvar \c \pqvar)$ - $(\pqvar \c \prvar)$ - $(\qvar \Iff \prvar)$ \C $(\pvar \c \qvar)$
+
+$(\pqvar \Iff \pvar)$ - $(\pqvar \Iff \prvar)$ - $(\prvar \c \qvar)$ \C $(\pvar \c \qvar)$
+
+$(\pqvar \Iff \pvar)$ - $(\prvar \Iff \pqvar)$ - $(\prvar \c \qvar)$ \C $(\pvar \c \qvar)$
+
+$(\pvar \Iff \pqvar)$ - $(\pqvar \Iff \prvar)$ - $(\prvar \c \qvar)$ \C $(\pvar \c \qvar)$
+
+$(\pvar \Iff \pqvar)$ - $(\prvar \Iff \pqvar)$ - $(\prvar \c \qvar)$ \C $(\pvar \c \qvar)$
+
+$(\pqvar \Iff \pvar)$ - $(\pqvar \c \prvar)$ - $(\prvar \Iff \qvar)$ \C $(\pvar \c \qvar)$
+
+$(\pqvar \Iff \pvar)$ - $(\pqvar \c \prvar)$ - $(\qvar \Iff \prvar)$ \C $(\pvar \c \qvar)$
+
+$(\pvar \Iff \pqvar)$ - $(\pqvar \c \prvar)$ - $(\prvar \Iff \qvar)$ \C $(\pvar \c \qvar)$
+
+$(\pvar \Iff \pqvar)$ - $(\pqvar \c \prvar)$ - $(\qvar \Iff \prvar)$ \C $(\pvar \c \qvar)$
+
+$(\pvar \c \pqvar)$ - $(\prvar \Iff \pqvar)$ - $(\prvar \Iff \qvar)$ \C $(\pvar \c \qvar)$
+
+$(\pvar \c \pqvar)$ - $(\prvar \Iff \pqvar)$ - $(\qvar \Iff \prvar)$ \C $(\pvar \c \qvar)$
+
+$(\pvar \c \pqvar)$ - $(\pqvar \Iff \prvar)$ - $(\prvar \Iff \qvar)$ \C $(\pvar \c \qvar)$
+
+$(\pvar \c \pqvar)$ - $(\pqvar \Iff \prvar)$ - $(\qvar \Iff \prvar)$ \C $(\pvar \c \qvar)$
+
+$(\rvar \c \pvar \Iff \qvar)$ ! $(\pvar\c\rvar)$,$(\qvar \c \rvar)$ \C $(\pvar \Iff \qvar)$
+
+$(\rvar \c \pvar \Iff \qvar)$ ! $(\qvar\c\rvar)$,$(\pvar \c \rvar)$ \C $(\pvar \Iff \qvar)$
+
+$(\pvar \Iff \pqvar)$ - $(\pqvar \Iff \prvar)$ - $(\prvar \Iff \qvar)$ \C $(\pvar \c \qvar)$
+
+
+Rules with And, 
+
+$(\pvar \And \qvar)$ \C $\qvar$
+
+$\pvar$ \C $(\pvar \And \pvar)$
+
+ \C $(\pvar \And \qvar \c \qvar)$
+
+ \C $(\pvar \c \pvar \And \pvar )$
+
+ \C $(\pvar \And \true \Iff \pvar)$
+
+ \C $(\pvar \Iff \pvar \And \true)$
+
+ \C $(\pvar \And \pvar \Iff \pvar)$
+
+ \C $(\pvar \Iff \pvar \And \pvar)$
+
+ \C $(\false \Iff \false \And \pvar)$
+
+ \C $(\false \And \pvar \Iff \false)$
+
+$\ppvar$,$\qvar$ \C $(\ppvar \And \qvar)$
+
+$\qvar$ \C $(\pvar \Iff \pvar \And \qvar)$
+
+$\qvar$ \C $(\ppvar \c \ppvar \And \qvar)$
+
+$(\pvar \And \qvar)$ \C $(\rvar \c \pvar)$
+
+$\qvar$ \C $(\prvar \And \qvar\Iff \prvar)$
+
+ \C $((\pvar \c \qvar) \And \pvar \c \qvar)$
+
+$(\pvar \And \qvar)$ \C $(\pvar \Iff \qvar)$
+
+$(\pvar \c \qvar\And \rvar)$; $\pvar$ \C $\qvar$
+
+$\pvar$,$\qvar$ \C $(\rvar \c \pvar \And \qvar)$
+
+$(\pvar \And \qvar \Iff \rvar)$;$\rvar$ \C $\qvar$
+
+$(\rvar \Iff \pvar \And \qvar )$;$\rvar$ \C $\qvar$
+
+$(\pvar \c \qvar \And \rvar)$ \C $(\pvar \c \qvar)$
+
+$(\pvar \c \qvar)$ \C $(\pvar \c \pvar \And \qvar)$
+
+$(\pvar \c \qvar)$; $(\pvar \And \rvar)$ \C $\qvar$
+
+$(\qvar \And \rvar\Iff \pvar)$ \C $(\pvar \c \qvar)$
+
+$(\pvar \c \qvar)$ \C $(\pvar \Iff \pvar\And \qvar)$
+
+$(\qvar \Iff\pvar)$ ; $(\pvar \And \rvar)$ \C $\qvar$
+
+$(\pvar \Iff \qvar \And \rvar)$ \C $(\pvar \c \qvar)$
+
+$(\qvar \And \rvar)$ \C $(\pvar \c \pvar \And \qvar)$
+
+$(\pvar \Iff \qvar)$ \C $(\pvar \c \pvar \And \qvar)$
+
+$(\qvar \Iff \pvar)$ \C $(\pvar \c \pvar \And \qvar)$
+
+$(\prvar \c \rvar)$ \C $(\prvar \And \qvar \c \rvar)$
+
+$(\pvar \c \qvar)$ \C $(\pvar \And \qvar \Iff \pvar)$
+
+$(\pvar \And \qvar\c \rvar)$;$\pvar$,$\qvar$ \C $\rvar$
+
+$(\pvar \Iff \qvar )$ ; $(\pvar \And \rvar)$ \C $\qvar$
+
+ \C $(\pvar \And \qvar \c \pvar \And \qvar \And \qvar)$
+
+$(\pvar \Iff \qvar)$ \C $(\pvar \And \qvar \Iff \pvar)$
+
+$(\qvar \Iff \pvar)$ \C $(\pvar \And \qvar \Iff \pvar)$
+
+$(\rvar\Iff\pvar \And \qvar)$;$\pvar$,$\qvar$ \C $\rvar$
+
+$(\pvar \And \qvar\Iff \rvar)$;$\pvar$,$\qvar$ \C $\rvar$
+
+$\pvar$,$\qvar$,$\rvar$ \C $(\pvar \And \qvar \And \rvar)$
+
+$\qvar$,$\rvar$ H $\pvar$ \C $(\pvar \c \qvar \And \rvar)$
+
+$(\qvar \Iff \pvar\And\rvar)$;$\rvar$ \C $(\pvar \c \qvar)$
+
+$\qvar$,$\rvar$ \C $(\ppvar \c \ppvar \And \qvar\And\rvar)$
+
+$(\pvar \And \qvar \c \rvar)$; $\qvar$ \C $(\pvar \c \rvar)$
+
+$(\pvar \c \rvar)$; $\pvar$ \C $(\qvar \c \qvar \And \rvar)$
+
+$(\pvar\And\rvar\Iff \qvar)$;$\rvar$ \C $(\pvar \Iff \qvar)$
+
+$(\pvar\And\rvar\Iff \qvar)$;$\rvar$ \C $(\qvar \Iff \pvar)$
+
+$(\pvar\c \qvar)$ \C $(\pqvar \c \pvar \Iff\qvar\And \pvar)$
+
+$(\ppvar\c\qvar)$, $\rvar$ \C $(\ppvar \c \qvar \And \rvar)$
+
+$\pvar$ - $\qvar$ ; $(\pvar \And \qvar \c \rvar)$ \C $\rvar$
+
+$(\pvar \And \qvar \c \rvar)$ \C $(\pvar \c (\qvar\c \rvar))$
+
+$(\pvar \c (\qvar\c \rvar))$ \C $(\pvar \And \qvar \c \rvar)$
+
+$(\pvar \And \rvar \Iff \qvar)$;$\rvar$ \C $(\pvar \c \qvar)$
+
+$\qvar$,$\rvar$ \C $(\prvar \And \qvar \And \rvar\Iff\prvar)$
+
+$(\pvar\c \qvar)$ \C $(\pqvar \c \pvar \And \qvar \Iff\pvar)$
+
+$\qvar$ H $\ppvar$,$\pqvar$ \C $(\ppvar \And \pqvar\c \qvar)$
+
+$(\pvar \Iff \qvar \And\rvar)$;$\rvar$ \C $(\pvar \Iff \qvar)$
+
+$(\pvar \Iff \qvar \And\rvar)$;$\rvar$ \C $(\qvar \Iff \pvar)$
+
+$(\pvar \c \qvar \Iff \rvar)$ \C $(\pvar \And \qvar \c \rvar)$
+
+$(\pvar \c \rvar \Iff \qvar)$ \C $(\pvar \And \qvar \c \rvar)$
+
+$(\pvar \Iff \qvar)$ \C $(\qvar \And \rvar\c \pvar\And \rvar)$
+
+$(\pvar \c \qvar)$ \C $(\pvar \And \rvar \c \qvar \And \rvar)$
+
+$(\rvar \c \qvar)$ H $\ppvar$ \C $(\ppvar \And \rvar\c \qvar)$
+
+$(\qvar \And \rvar\Iff \pvar)$ \C $(\pvar \c \pvar \And \qvar)$
+
+$(\pvar \Iff \qvar \And \rvar)$; $\qvar$ \C $(\pvar  \c \rvar)$
+
+$\qvar$,$\rvar$ \C $(\prvar \Iff \prvar \And \qvar \And \rvar)$
+
+$(\pvar \c \qvar)$ ; $\pvar$ \C $(\rvar \Iff \qvar \And \rvar)$
+
+$(\pvar \c \qvar)$ ; $\pvar$ \C $(\qvar \And \rvar \Iff \rvar)$
+
+$(\qvar \Iff \pvar)$;$\pvar$ \C $(\rvar \Iff \qvar \And \rvar)$
+
+$(\qvar \Iff \pvar)$;$\pvar$ \C $(\qvar \And \rvar \Iff \rvar)$
+
+$(\pvar \Iff \qvar)$;$\pvar$ \C $(\rvar \Iff \qvar \And \rvar)$
+
+$(\pvar \Iff \qvar)$;$\pvar$ \C $(\qvar \And \rvar \Iff \rvar)$
+
+$(\pqvar \Iff \qvar)$;$\pqvar$ \C $(\pvar \c \pvar \And \qvar)$
+
+$(\pvar \c \qvar)$; $(\pvar \And \rvar)$ \C $(\pqvar \c \qvar)$
+
+$(\pvar \Iff \qvar \And \rvar)$ \C $(\pvar \c \pvar \And \qvar)$
+
+$(\qvar \Iff \rvar )$; $\rvar$ \C $(\pvar  \c \pvar \And \qvar)$
+
+$(\pvar \Iff \qvar)$ \C $(\pvar \And \rvar \c \qvar \And \rvar)$
+
+$(\qvar \And \rvar)$ \C $(\pvar \And \qvar \c \pvar \And \rvar)$
+
+$(\qvar \And \rvar)$ \C $(\qvar \And \pvar \c \rvar \And \pvar)$
+
+$(\qvar \Iff \pvar \And \rvar)$ \C $(\pvar \c \qvar \Iff \rvar)$
+
+$(\pvar \And \qvar \Iff \rvar)$ \C $(\pvar \c \qvar \Iff \rvar)$
+
+$(\pvar \c \qvar \And \pqvar)$ \C $(\pvar  \c \pvar \And \qvar )$
+
+\C $(\pvar \Iff \qvar \c \pvar \And \rvar \Iff \qvar \And \rvar)$
+
+\C $(\pvar \Iff \qvar \c \qvar \And \rvar \Iff \pvar \And \rvar)$
+
+$(\pvar \Iff \qvar)$ \C $(\pvar \And \rvar \Iff \qvar \And \rvar)$
+
+$(\pvar \Iff \qvar)$ \C $(\qvar \And \rvar \Iff \pvar \And \rvar)$
+
+$(\pvar \And \qvar\c \rvar \And \pqvar)$;$\pvar$,$\qvar$ \C $\rvar$
+
+\C $(\pvar \And \rvar \Iff \rvar)$ $(\pqvar \Iff \pvar \And \prvar)$
+
+$(\pvar \c \qvar \Iff \rvar \And \svar)$ ; $\pvar$,$\qvar$ \C $\rvar$
+
+$(\pvar \c \qvar \Iff \rvar \And \svar)$ ; $\qvar$,$\pvar$ \C $\rvar$
+
+$(\pvar \c \rvar \And \svar \Iff \qvar)$ ; $\pvar$,$\qvar$ \C $\rvar$
+
+$(\pvar \c \rvar \And \svar \Iff \qvar)$ ; $\qvar$,$\pvar$ \C $\rvar$
+
+$(\pvar \c \qvar)$-$(\qvar \c \rvar)$ \C $(\pvar \c \pvar\And \rvar)$
+
+$(\rvar \And\pvar\c\qvar)$ ! $(\pvar \c \rvar)$ \C $(\pvar \c \qvar)$
+
+$(\rvar \And \svar \c \qvar)$ ; $\rvar$,$\svar$ \C $(\pvar \c \qvar) $
+
+$(\pvar \c \qvar)$,$(\pvar \c \rvar)$ \C $(\pvar \c \qvar \And \rvar)$
+
+$(\pvar \c \qvar \Iff \rvar)$;  $\rvar$ \C $(\pvar \c \pvar \And\qvar)$
+
+$(\pvar \c \rvar \Iff \qvar)$;  $\rvar$ \C $(\pvar \c \pvar \And\qvar)$
+
+$(\pvar \And \qvar \c \rvar)$; $\qvar$ \C $(\pvar \c \pvar \And \rvar)$
+
+$(\pvar \c \qvar)$;($(\pvar \And \svar\Iff \rvar)$; $\rvar$) \C $\qvar$
+
+$(\pvar \c \qvar )$;$(\pvar\And \svar)$ \C $(\rvar \c \qvar\And \rvar)$
+
+$(\pvar \And \qvar \c \rvar)$ ; $(\qvar \And \svar)$,$\pvar$ \C $\rvar$
+
+$(\pvar \c \rvar \And \svar\Iff \qvar)$ \C $(\pvar \And \qvar \c \rvar)$
+
+$(\qvar \c \pvar \Iff \rvar \And \svar)$ ; $\qvar$ \C $(\pvar \c \rvar)$
+
+$(\pvar \And \rvar \c \qvar \And \svar)$ ; $\rvar$ \C $(\pvar \c \qvar)$
+
+$(\pvar \And \rvar \c \qvar)$;$\rvar$ \C $(\pvar \Iff \pvar \And \qvar)$
+
+$(\ppvar \Iff \qpvar\And\rvar)$; $\qpvar$,$\rvar$ \C $(\true \c \ppvar)$
+
+$(\pvar \c \qvar)$ + $(\pvar \c \rvar)$ \C $(\pvar \c \qvar \And \rvar)$
+
+$(\pvar \Iff \qvar)$ + $(\prvar \Iff \rvar)$ \C $(\pvar \And \prvar \c \qvar \And \rvar)$
+
+$(\qvar \And \pqvar\Iff \pvar)$-$(\qvar \c \rvar)$ \C $(\pvar \c\rvar )$
+
+$(\pvar \c \qvar)$;($(\rvar \Iff \pvar \And \svar)$; $\rvar$) \C $\qvar$
+
+$(\pvar \And \qvar \c \rvar)$ ; $\pvar$, $(\qvar \And \svar)$ \C $\rvar$
+
+$(\pvar \c \qvar \Iff \rvar \And \svar)$ \C $(\pvar \And \qvar \c \rvar)$
+
+$(\pvar \And \qvar\And \rvar\c \svar)$;$\pvar$,$\qvar$,$\rvar$ \C $\svar$
+
+$(\pvar \c \qvar\And \rvar\Iff \svar)$;$\pvar$,$\qvar$,$\rvar$ \C $\svar$
+
+$(\pvar \c \qvar\And \rvar\Iff \svar)$;$\qvar$,$\pvar$,$\rvar$ \C $\svar$
+
+$(\pvar \c \qvar\And \rvar\Iff \svar)$;$\rvar$,$\qvar$,$\pvar$ \C $\svar$
+
+$(\qvar \c  \rvar \And \svar \Iff \pvar)$ ; $\qvar$ \C $(\pvar \c \rvar)$
+
+$(\pvar \c \svar\Iff \qvar\And \rvar)$;$\pvar$,$\qvar$,$\rvar$ \C $\svar$
+
+$(\pvar \c \svar\Iff \qvar\And \rvar)$;$\qvar$,$\pvar$,$\rvar$ \C $\svar$
+
+$(\pvar \c \svar\Iff \qvar\And \rvar)$;$\rvar$,$\qvar$,$\pvar$ \C $\svar$
+
+$(\pvar \And \qvar \c \rvar)$ \C $(\pvar \And \qvar \c \rvar \And \qvar)$
+
+$(\qvar\Iff \pvar)$ \C $(\pqvar \c \pvar \And \rvar \Iff\qvar\And \rvar)$
+
+$(\pvar\Iff \qvar)$ \C $(\pqvar \c \pvar \And \rvar \Iff\qvar\And \rvar)$
+
+$(\qvar \c \rvar)$ \C $(\pvar \And \qvar \c \pvar \And \qvar \And \rvar)$
+
+$(\qpvar \And \rvar\Iff \ppvar)$; $\qpvar$,$\rvar$ \C $(\true \c \ppvar)$
+
+$(\pvar \c \qvar)$ \C $(\rvar \And \svar \And \pvar \c \qvar \And \rvar)$
+
+$(\pqvar \And \pvar\Iff \qvar)$;$\pqvar$ \C $(\pvar \c \pvar \And \qvar)$
+
+$(\pvar \c  \qvar \Iff \rvar)$ \C $(\pvar \And \qvar \c \rvar \And \qvar)$
+
+$(\qvar \c  \pvar \Iff \rvar)$ \C $(\pvar \And \qvar \c \rvar \And \qvar)$
+
+$(\pvar \c \qvar \Iff \rvar)$; $(\pvar \And\qvar)$ \C $(\pvar \And \rvar)$
+
+$(\pvar \c \rvar \Iff \qvar)$; $(\pvar\And \qvar)$ \C $(\pvar \And \rvar)$
+
+$(\qvar \c \rvar)$ \C $(\pvar \And \qvar \Iff \pvar \And \qvar\And \rvar)$
+
+$(\pvar \c \qvar \Iff \rvar)$ \C $(\pvar \And \rvar\Iff \pvar \And \qvar)$
+
+$(\pvar \c \rvar \Iff \qvar)$ \C $(\pvar \And \rvar\Iff \pvar \And \qvar)$
+
+$(\pqvar \And \prvar \Iff \qvar)$;($(\pvar \c \qvar)$;$\pvar$) \C $\pqvar$
+
+$(\pqvar \And \prvar \Iff \qvar \And \rvar)$ ; $\pqvar$,$\prvar$ \C $\qvar$
+
+$(\pvar \And \qvar\And \rvar\Iff \svar)$;$\pvar$,$\qvar$,$\rvar$ \C $\svar$
+
+$(\pvar \And \qvar \c \rvar \Iff \svar)$;$\pvar$,$\qvar$,$\rvar$ \C $\svar$
+
+$(\pvar \And \qvar \c \svar \Iff \rvar)$;$\pvar$,$\qvar$,$\rvar$ \C $\svar$
+
+$(\svar \And \qvar \Iff \pvar)$ \C $(\pvar \And \rvar \c \qvar \And \rvar)$
+
+$(\pvar \Iff \svar \And \qvar)$ \C $(\pvar \And \rvar \c \qvar \And \rvar)$
+
+$(\pvar\Iff\qvar)$ \C $(\pvar \And \qvar \And \rvar \Iff \pvar \And \rvar)$
+
+$(\qvar\Iff\pvar)$ \C $(\pvar \And \qvar \And \rvar \Iff \pvar \And \rvar)$
+
+$(\pvar\Iff\qvar)$ \C $(\pvar \And \rvar \Iff \pvar \And \qvar \And \rvar)$
+
+$(\qvar\Iff\pvar)$ \C $(\pvar \And \rvar \Iff \pvar \And \qvar \And \rvar)$
+
+$(\qvar \c \rvar)$ \C $(\pvar \And \qvar \And \rvar \Iff \pvar \And \qvar)$
+
+$(\pvar \c \qvar)$ - $(\qvar \Iff \rvar \And \prvar)$ \C $(\pvar \c \rvar)$
+
+$(\pvar \Iff \qvar \And \pqvar)$ - $(\qvar \c \rvar)$ \C $(\pvar \c \rvar)$
+
+$(\qvar \Iff \pqvar \And \prvar )$;($(\pvar \c \qvar)$;$\pvar$) \C $\pqvar$
+
+$(\pvar \And \rvar \c \qvar)$ ;  $(\rvar \And \svar)$ \C $(\pvar \c \qvar)$
+
+$(\rvar \Iff \pvar \And \qvar )$;$\rvar$ \C $(\pqvar \c \pqvar \And \qvar)$
+
+$( \qvar \And \rvar\Iff \pqvar \And \prvar )$ ; $\pqvar$,$\prvar$ \C $\qvar$
+
+$(\qvar \Iff \rvar)$ H $\pvar$ \C $(\pvar \And \qvar \Iff \pvar \And \rvar)$
+
+$( \rvar \Iff \pvar \And \qvar) $ \C $(\pvar \And \qvar \c \pvar \And \rvar)$
+
+$\pvar$,$\qvar$,$\rvar$,$\svar$ \C $(\pvar \And \qvar \And \rvar \And \svar)$
+
+$(\pvar \And \qvar \Iff \rvar)$ \C $(\pvar \And \qvar \Iff \rvar \And \pvar)$
+
+$(\qvar \And \pvar \Iff \rvar \And \pvar)$ \C $(\pvar \c (\qvar \Iff \rvar))$
+
+$\qvar$, $(\pqvar \And \rvar)$   \C $(\pvar  \c \pvar \And \qvar \And \rvar)$
+
+ $(\pqvar \And \rvar)$ ,$\qvar$  \C $(\pvar  \c \pvar \And \qvar \And \rvar)$
+
+$(\pvar \And \rvar \c \svar \Iff \qvar)$;$\rvar$,$\svar$ \C $(\pvar \c \qvar)$
+
+$(\pvar \And \rvar \c \svar \Iff \qvar)$;$\svar$,$\rvar$ \C $(\pvar \c \qvar)$
+
+$(\pvar \And \rvar \c \qvar \Iff \svar)$;$\rvar$,$\svar$ \C $(\pvar \c \qvar)$
+
+$(\pvar \And \rvar \c \qvar \Iff \svar)$;$\svar$,$\rvar$ \C $(\pvar \c \qvar)$
+
+$\qvar$,$\rvar$,$\svar$ \C $(\ppvar \c \ppvar \And \qvar\And\rvar \And \svar)$
+
+$(\svar\c\pvar\Iff\qvar)$; $\svar$ \C $(\pvar \And \rvar \c \qvar \And \rvar)$
+
+$(\pvar \And\rvar \And \svar\Iff \qvar)$;$\rvar$,$\svar$ \C $(\pvar \c \qvar )$
+
+$(\pqvar \And \prvar \c \pvar \Iff \qvar)$;$\pvar$,$\pqvar$,$\prvar$ \C $\qvar$
+
+$(\pqvar \And \prvar \c \pvar \Iff \qvar)$;$\pqvar$,$\pvar$,$\prvar$ \C $\qvar$
+
+$(\pqvar \And \prvar \c \qvar \Iff \pvar)$;$\pvar$,$\pqvar$,$\prvar$ \C $\qvar$
+
+$(\pqvar \And \prvar \c \qvar \Iff \pvar)$;$\pqvar$,$\pvar$,$\prvar$ \C $\qvar$
+
+$(\pvar \And \qvar \c \rvar)$; $\pvar$,$\qvar$ \C $(\svar \c \rvar \And \svar)$
+
+$(\pqvar \And \prvar \c \pvar \Iff \qvar)$;$\prvar$,$\pqvar$,$\pvar$ \C $\qvar$
+
+$(\qvar \c \rvar \Iff \pvar \And \svar)$ ; $\svar$,$\qvar$ \C $(\pvar \c \rvar)$
+
+$(\qvar \c \rvar \Iff \pvar \And \svar)$ ; $\qvar$,$\svar$ \C $(\pvar \c \rvar)$
+
+$(\qvar \And \rvar \And \svar\Iff\pvar)$;$\rvar$,$\svar$ \C $(\pvar \Iff \qvar)$
+
+$(\qvar \And \rvar \And \svar\Iff\pvar)$;$\rvar$,$\svar$ \C $(\qvar \Iff \pvar)$
+
+$(\qvar \Iff \pvar \And\rvar \And \svar)$;$\rvar$,$\svar$ \C $(\pvar \c \qvar )$
+
+$(\pvar \And \qvar \c \rvar \Iff \svar)$;$\qvar$ \C $(\pvar \And \rvar\c \svar)$
+
+$(\pvar \And \qvar \c \svar \Iff \rvar)$;$\qvar$ \C $(\pvar \And \rvar\c \svar)$
+
+$(\svar \c \qvar\Iff \pvar)$;$\svar$ \C $(\pvar \And \rvar \c \qvar \And \rvar)$
+
+$(\ppvar \And \pqvar\c \qvar\Iff \rvar)$;$\ppvar$,$\pqvar$ \C $(\qvar \c \rvar)$
+
+$(\pvar \And \qvar \And \rvar \c \svar)$; $\qvar$, $\rvar$ \C $(\pvar \c \svar)$
+
+$(\pvar\c \qvar)$ \C $(\pqvar \c \pvar\And \rvar \Iff\qvar\And \pvar\And \rvar)$
+
+$(\pvar \And \qvar \c \rvar)$; $\qvar$ \C $(\pvar \And \svar\c \rvar\And \svar)$
+
+$(\svar\c\pvar\Iff\qvar)$; $\svar$ \C $(\pvar \And \rvar \Iff \qvar \And \rvar)$
+
+$(\qvar \c  \pvar \And \svar \Iff \rvar)$ ; $\svar$,$\qvar$ \C $(\pvar \c \rvar)$
+
+$(\qvar \c  \pvar \And \svar \Iff \rvar)$ ; $\qvar$,$\svar$ \C $(\pvar \c \rvar)$
+
+$(\ppvar \And \pqvar \c \rvar\Iff \qvar)$;$\ppvar$,$\pqvar$ \C $(\qvar \c \rvar)$
+
+ \C $((\pvar \c (\qvar \Iff \rvar)) \c (\pvar \And \qvar \Iff \pvar \And \rvar))$
+
+$(\pvar \And \qvar \c \rvar)$,$(\rvar \c \qvar)$ \C $(\pvar \c \qvar \Iff \rvar)$
+
+$(\rvar \c \qvar)$,$(\pvar \And \qvar \c \rvar)$ \C $(\pvar \c \qvar \Iff \rvar)$
+
+$(\pvar \And \qvar \c \rvar)$,$(\rvar \c \qvar)$ \C $(\pvar \c \rvar \Iff \qvar)$
+
+$(\rvar \c \qvar)$,$(\pvar \And \qvar \c \rvar)$ \C $(\pvar \c \rvar \Iff \qvar)$
+
+$(\pvar\c \qvar)$ \C $(\pqvar \c \pvar \And \qvar \And \rvar\Iff\pvar\And \rvar)$
+
+$(\pvar \And \pqvar \c \qvar)$;($(\prvar \c \pqvar)$;$\prvar$),$\pvar$ \C $\qvar$
+
+$(\pvar \And \pqvar \c \qvar)$;$\pvar$,($(\prvar \c \pqvar)$;$\prvar$) \C $\qvar$
+
+$(\pvar \And \tvar\Iff \qvar)$;($(\svar \c \tvar)$;$\svar$) \C $(\pvar \c \qvar)$
+
+$(\pvar \And \qvar \c \rvar)$;$\pvar$,($(\pqvar \Iff \qvar)$;$\pqvar$) \C $\rvar$
+
+$(\pvar \And \qvar \c \rvar)$;$\pvar$,($(\qvar \Iff \pqvar)$;$\pqvar$) \C $\rvar$
+
+$(\pvar \And \qvar \c \rvar)$;($(\pqvar \Iff \qvar)$;$\pqvar$),$\pvar$ \C $\rvar$
+
+$(\pvar \And \qvar \c \rvar)$;($(\qvar \Iff \pqvar)$;$\pqvar$),$\pvar$ \C $\rvar$
+
+$(\pvar \Iff \qvar \And \rvar \And \svar)$;$\rvar$,$\svar$ \C $(\pvar \Iff \qvar)$
+
+$(\pvar \Iff \qvar \And \rvar \And \svar)$;$\rvar$,$\svar$ \C $(\qvar \Iff \pvar)$
+
+$(\qvar \Iff \pqvar\And\prvar)$;$\pqvar$,$\prvar$ \C $(\pvar \c \pvar \And \qvar)$
+
+$(\rvar \c \qvar\Iff\pvar)$ ! $(\pvar \c \rvar)$ \C $(\qvar \And \rvar\Iff \pvar)$
+
+$(\pvar \And \rvar \c \qvar)$;($(\svar \Iff \rvar)$;$\svar$) \C $(\pvar \c \qvar)$
+
+$(\qvar \Iff \pvar \And \tvar)$;($(\svar \c \tvar)$;$\svar$) \C $(\pvar \c \qvar)$
+
+$(\pvar \And \rvar \c \qvar)$;($(\rvar \Iff \svar)$;$\svar$) \C $(\pvar \c \qvar)$
+
+$(\qvar \c \rvar)$; ($(\pqvar \And \prvar \c \qvar)$;$\prvar$,$\pqvar$) \C $\rvar$
+
+ \C $((\pvar \c (\qvar \Iff \rvar)) \Iff (\pvar \And \qvar \Iff \pvar \And \rvar))$
+
+ \C $((\pvar \And \qvar \Iff \pvar \And \rvar) \Iff (\pvar \c (\qvar \Iff \rvar)))$
+
+$(\qvar \And \svar\Iff \pvar)$;$\svar$ \C $(\pvar \And \rvar\Iff \qvar \And \rvar)$
+
+$(\qvar \And \svar\Iff \pvar)$;$\svar$ \C $(\qvar \And \rvar\Iff \pvar \And \rvar)$
+
+$(\pvar \c \qvar)$ + $(\pvar \c \rvar)$ \C $(\pvar \c \qvar \And \rvar \And \pvar)$
+
+$(\rvar \c \qvar\Iff\pvar)$ ! $(\pvar \c \rvar)$ \C $(\pvar \Iff \qvar \And \rvar)$
+
+$(\rvar \c \pvar\Iff\qvar)$ ! $(\pvar \c \rvar)$ \C $(\pvar \Iff \qvar \And \rvar)$
+
+$(\rvar\c\qvar)$ H $\ppvar$, $\pqvar$ \C $(\ppvar \And \pqvar \And \rvar \c \qvar)$
+
+$\qpvar$,$\qqvar$,$\qrvar$ H $\pvar$ \C $(\pvar \c \qpvar \And \qqvar \And \qrvar)$
+
+$(\pvar \And \pqvar \c (\qvar \c \rvar))$;$\pqvar$ \C $(\pvar \And \qvar \c \rvar)$
+
+$(\qvar \c \rvar)$;($(\pvar \And \prvar \c \qvar)$; $\prvar$) \C $(\pvar \c\rvar )$
+
+$(\pqvar\c \prvar \Iff \qvar )$;$\pqvar$,$\prvar$ \C $(\pvar  \c \pvar \And \qvar )$
+
+$(\pqvar\c \prvar \Iff \qvar )$;$\prvar$,$\pqvar$ \C $(\pvar  \c \pvar \And \qvar )$
+
+$(\pqvar\c \qvar \Iff \prvar )$;$\pqvar$,$\prvar$ \C $(\pvar  \c \pvar \And \qvar )$
+
+$(\pqvar\c \qvar \Iff \prvar )$;$\prvar$,$\pqvar$ \C $(\pvar  \c \pvar \And \qvar )$
+
+$(\pvar \Iff \qvar \And \svar)$;$\svar$ \C $(\pvar \And \rvar\Iff \qvar \And \rvar)$
+
+$(\pvar \Iff \qvar \And \svar)$;$\svar$ \C $(\qvar \And \rvar\Iff \pvar \And \rvar)$
+
+$(\pvar \c \pqvar)$-$(\pqvar\Iff \qvar)$ \C $(\rvar \And \pvar \c \rvar \And \qvar)$
+
+$(\pvar \c \pqvar)$-$(\qvar\Iff \pqvar)$ \C $(\rvar \And \pvar \c \rvar \And \qvar)$
+
+$(\pvar \Iff \qvar \And \rvar)$;$\qvar$,($(\pqvar \Iff \rvar)$; $\pqvar$) \C $\pvar$
+
+$(\pvar \Iff \qvar \And \rvar)$;($(\pqvar \Iff \rvar)$; $\pqvar$),$\qvar$ \C $\pvar$
+
+$(\pvar \Iff \qvar \And \rvar)$;$\qvar$,($(\rvar \Iff \pqvar)$; $\pqvar$) \C $\pvar$
+
+$(\pvar \Iff \qvar \And \rvar)$;($(\rvar \Iff \pqvar)$; $\pqvar$),$\qvar$ \C $\pvar$
+
+$(\pvar \And \pqvar \c \qvar)$;($(\prvar \c \pqvar)$;$\prvar$) \C $(\pvar \c \qvar)$
+
+$(\pqvar \Iff \qvar)$;($(\rvar \c \pqvar)$;$\rvar$) \C $(\pvar \c \pvar \And \qvar)$
+
+$(\qvar \Iff \pqvar)$;($(\rvar \c \pqvar)$;$\rvar$) \C $(\pvar \c \pvar \And \qvar)$
+
+$(\pvar \Iff \qvar \And \rvar )$; ($(\pqvar \c \rvar)$; $\pqvar$),$\qvar$ \C $\pvar$
+
+$(\pvar \Iff \qvar \And \rvar )$; $\qvar$, ($(\pqvar \c \rvar)$; $\pqvar$)\C $\pvar$
+
+$(\pvar \And \qvar\And \rvar\c \svar \And \pqvar)$;$\pvar$,$\qvar$,$\rvar$ \C $\svar$
+
+$(\rvar \Iff \ppvar \And \pqvar \And \prvar )$; $\ppvar$,$\pqvar$,$\prvar$ \C $\rvar$
+
+$(\pvar \And \svar \Iff \qvar)$ ; $\svar$ \C $(\pvar \And \rvar \c \qvar \And \rvar)$
+
+$(\qvar \Iff \pvar \And \svar)$ ; $\svar$ \C $(\pvar \And \rvar \c \qvar \And \rvar)$
+
+$(\pvar \c \qvar \And \pqvar)$ \C $(\pvar \And \rvar \c \pvar \And \qvar \And \rvar)$
+
+$(\pvar \c \qvar \Iff \rvar)$ \C $(\pvar \And \qvar \And \svar \c \rvar \And \svar )$
+
+$(\pqvar \c \qvar)$ + $(\prvar \c \rvar)$ \C $(\pqvar \And \prvar\c \qvar \And \rvar)$
+
+$(\pvar \Iff \qvar \And \rvar)$;($(\pqvar \Iff \rvar)$;$\pqvar$) \C $(\qvar \c \pvar)$
+
+$(\pvar \Iff \qvar \And \rvar)$;($(\rvar \Iff \pqvar)$;$\pqvar$) \C $(\qvar \c \pvar)$
+
+$(\pvar \And \qvar\And \rvar\c \svar)$;$\pvar$,$\qvar$ \C $(\rvar \c \rvar \And \svar)$
+
+ \C $((\pvar \And (\qvar \Iff \rvar)) \Iff (\pvar \And (\qvar \And \pvar \Iff \rvar)))$
+
+ \C $((\pvar \And (\pvar \And \qvar \Iff \rvar)) \Iff (\pvar \And (\qvar \Iff \rvar)))$
+
+$\qvar$ H $\ppvar$ , $\pqvar$ , $\prvar$ \C $(\ppvar \And \pqvar \And \prvar \c \qvar)$
+
+$(\pvar \And \qvar\And \rvar\c \svar)$;$\pvar$,$\qvar$,$(\pqvar \And \rvar)$ \C $\svar$
+
+$(\pvar \And \qvar\And \rvar\c \svar)$;$\qvar$,$(\pqvar \And \rvar)$,$\pvar$ \C $\svar$
+
+$(\pvar \And \qvar\And \rvar\c \svar)$;$(\pqvar \And \rvar)$,$\pvar$,$\qvar$ \C $\svar$
+
+$(\pvar \c (\pqvar \c \prvar))$ H $\qvar$  \C $(\pvar \And \qvar \And \pqvar\c \prvar)$
+
+$(\pvar \And \qvar \And \rvar \c \svar)$;$\qvar$ \C $(\pvar \And \rvar\c \pvar \And \svar)$
+
+$(\pvar \c \rvar \And \svar)$; $(\rvar \c \qvar)$, $(\svar \c \qvar)$ \C $(\pvar \c \qvar)$
+
+$(\pvar\And \svar\c \qvar)$; $\svar$ \C $(\pvar \And \rvar \c \pvar \And \qvar \And \rvar)$
+
+$(\pvar \And \qvar \And \svar \c \rvar)$,$(\pvar \c \svar)$ \C $(\pvar \And \qvar \c \rvar)$
+
+$(\pvar \c \svar)$,$(\pvar \And \qvar \And \svar \c \rvar)$ \C $(\pvar \And \qvar \c \rvar)$
+
+$(\pvar \And \svar \c \qvar \Iff \rvar)$;$\svar$ \C $(\pvar \And \qvar \c \pvar \And \rvar)$
+
+$(\pvar \And \svar \c \rvar \Iff \qvar)$;$\svar$ \C $(\pvar \And \qvar \c \pvar \And \rvar)$
+
+$(\pvar \Iff \qvar)$ \C $((\rvar \Iff \svar \And \pvar) \Iff (\rvar \Iff \svar \And \qvar))$
+
+$(\pvar \c \qvar)$ - $(\pvar \c \rvar)$ ;$(\qvar \And \rvar \c \svar)$ \C $(\pvar \c \svar)$
+
+$(\pvar \And \qvar \c \rvar)$,$(\pvar \And \rvar \c \qvar)$ \C $(\pvar \c \qvar \Iff \rvar)$
+
+$(\pvar \And \rvar \c \qvar)$;($(\rvar \And \tvar\Iff \svar)$;$\svar$) \C $(\pvar \c \qvar)$
+
+$(\qvar \And \rvar \c \pvar)$;$\rvar$,($(\rvar \c \prvar)$-$(\qvar \Iff \prvar)$) \C $\pvar$
+
+$(\qvar \And \rvar \c \pvar)$;$\rvar$,($(\rvar \c \prvar)$-$(\prvar \Iff \qvar)$) \C $\pvar$
+
+$(\qvar \And \rvar \c \pvar)$;($(\rvar \c \prvar)$-$(\qvar \Iff \prvar)$),$\rvar$ \C $\pvar$
+
+$(\qvar \And \rvar \c \pvar)$;($(\rvar \c \prvar)$-$(\prvar \Iff \qvar)$),$\rvar$ \C $\pvar$
+
+$(\pvar\And \svar\c \qvar)$; $\svar$ \C $(\pvar \And \rvar \Iff \pvar \And \qvar \And \rvar)$
+
+$(\pvar \And \qvar \c \rvar)$ ;($(\svar \c \qvar)$; $\svar$) \C $(\pvar \c \pvar \And \rvar)$
+
+$(\pvar \And \qvar \c \rvar)$ ; $(\qvar \And \svar)$,$\pvar$ \C $(\tvar \c \tvar \And \rvar)$
+
+$(\pvar \And \qvar\And \rvar \And \pqvar\c \svar)$;$\pvar$,$\qvar$,$\rvar$,$\pqvar$ \C $\svar$
+
+$(\qvar \And \svar \Iff \pqvar \And \prvar \And \psvar)$;$\pqvar$,$\prvar$,$\psvar$ \C $\qvar$
+
+$(\ppvar \And \pqvar \And \prvar \c \rvar)$ ; $\ppvar$,$\pqvar$,$\prvar$ \C $(\svar \c \rvar)$
+
+$(\pvar \And \rvar \c \qvar)$;($(\svar \Iff  \rvar \And \tvar)$;$\svar$) \C $(\pvar \c \qvar)$
+
+$(\pvar \And \qvar \c \rvar)$ ; $\pvar$, $(\qvar \And \svar)$ \C $(\tvar \c \tvar \And \rvar)$
+
+$(\pvar \c \rvar\Iff\svar)$ \C $(\pvar \And \qvar \And \rvar \Iff \pvar \And \qvar \And \svar)$
+
+$(\pvar \c \svar\Iff\rvar)$ \C $(\pvar \And \qvar \And \rvar \Iff \pvar \And \qvar \And \svar)$
+
+$(\pvar \And \qvar \c \rvar)$ \C $(\pvar \And \qvar \And \svar \c \pvar \And \rvar \And \svar)$
+
+$(\pvar \Iff \pqvar \And \prvar)$-$(\pqvar\c\qvar)$ \C $(\rvar \And \pvar \c \rvar \And \qvar)$
+
+$(\pqvar \And \pvar \And \psvar \Iff \qvar)$;$\pqvar$,$\psvar$ \C $(\pvar \c \pvar \And \qvar)$
+
+$(\pvar \And \qvar \And \pqvar \c \rvar \Iff \svar)$;$\pvar$,$\qvar$,$\pqvar$,$\rvar$ \C $\svar$
+
+$(\pvar \And \qvar \And \pqvar \c \svar \Iff \rvar)$;$\pvar$,$\qvar$,$\pqvar$,$\rvar$ \C $\svar$
+
+$(\qvar \And \rvar\Iff\pvar)$ \C $(\qvar \And \rvar \And \svar  \c \pvar \And \qvar \And \svar)$
+
+$(\pvar \And \ppvar \c \qvar)$ ; $\ppvar$ \C $(\rvar \And \svar \And \pvar \c \qvar \And \rvar)$
+
+$(\pvar \c \qvar \Iff \rvar)$ ; $\pvar$ \C $(\pqvar \And \qvar \And \svar \c \rvar \And \svar )$
+
+$(\pvar \c \pqvar)$-$(\pqvar\Iff \qrvar \And \qvar)$ \C $(\rvar \And \pvar \c \rvar \And \qvar)$
+
+$(\pqvar \Iff \prvar)$, $(\qqvar \Iff \qrvar)$ \C $(\pqvar \And \qqvar \Iff \prvar \And \qrvar)$
+
+$(\pvar \c \pvar \And \qvar \Iff \pvar \And \rvar)$ \C $(\pvar \And \qvar \Iff \pvar \And \rvar)$
+
+$\pvar$,$\qvar$,$\rvar$,$\svar$,$\ppvar$ \C $(\pvar \And \qvar \And \rvar \And \svar\And \ppvar)$
+
+$(\pvar \Iff \qvar \And \rvar)$ \C $(\qvar \And \rvar \And \svar  \c \pvar \And \qvar \And \svar)$
+
+$(\pvar \c \qvar)$,$(\pvar \c \rvar)$,$(\pvar \c \svar)$ \C $(\pvar \c \qvar \And \rvar \And \svar)$
+
+$(\pvar \And \qvar \c \rvar)$;$\pvar$,($(\pqvar \And \prvar \c \qvar)$;$\pqvar$,$\prvar$) \C $\rvar$
+
+$(\pvar \And \qvar \c \rvar)$;($(\pqvar \And \prvar \c \qvar)$;$\pqvar$,$\prvar$),$\pvar$ \C $\rvar$
+
+$(\qvar \And \rvar \And \svar\Iff\pvar)$;$\rvar$,($(\tvar \c \svar)$; $\tvar$) \C $(\qvar \c \pvar)$
+
+$(\qvar \And \rvar \And \svar\Iff\pvar)$;($(\tvar \c \svar)$; $\tvar$),$\rvar$ \C $(\qvar \c \pvar)$
+
+ \C $((\pvar \c \pvar \And \qvar \Iff \pvar \And \rvar) \c (\pvar \And \qvar \Iff \pvar \And \rvar))$
+
+ \C $((\pvar \c (\pvar \And \qvar \c \pvar \And \svar)) \Iff (\pvar \And \qvar \c \pvar \And \svar))$
+
+$(\pvar \And \pqvar \And \psvar\c \qvar)$;($(\prvar \c \pqvar)$;$\prvar$),$\pvar$,$\psvar$ \C $\qvar$
+
+$(\pvar \And \pqvar \And \psvar\c \qvar)$;$\psvar$,($(\prvar \c \pqvar)$;$\prvar$),$\pvar$ \C $\qvar$
+
+$(\pvar \And \pqvar \And \psvar\c \qvar)$;$\pvar$,$\psvar$,($(\prvar \c \pqvar)$;$\prvar$) \C $\qvar$
+
+$(\pvar \And \qvar\Iff\rvar)$; ($(\pqvar \And \prvar \c \qvar)$;$\pqvar$,$\prvar$),$\pvar$ \C $\rvar$
+
+$(\ppvar \And \pqvar \c \qvar \Iff \pvar)$;$\ppvar$,($(\svar\c\pqvar)$;$\svar$) \C $(\pvar \c \qvar)$
+
+$(\ppvar \And \pqvar \c \qvar \Iff \pvar)$;($(\svar\c\pqvar)$;$\svar$),$\ppvar$ \C $(\pvar \c \qvar)$
+
+$(\ppvar \And \pqvar \c \pvar \Iff \qvar)$;$\ppvar$,($(\svar\c\pqvar)$;$\svar$) \C $(\pvar \c \qvar)$
+
+$(\ppvar \And \pqvar \c \pvar \Iff \qvar)$;($(\svar\c\pqvar)$;$\svar$),$\ppvar$ \C $(\pvar \c \qvar)$
+
+$(\pvar \And \qvar \And \rvar \c \svar)$;($(\pqvar \c \qvar)$;$\pqvar$),$\rvar$ \C $(\pvar \c \svar)$
+
+$(\pvar \And \qvar \And \rvar \c \svar)$;$\rvar$,($(\pqvar \c \qvar)$;$\pqvar$) \C $(\pvar \c \svar)$
+
+$(\pvar \And \qvar \c \rvar)$;($(\pqvar \c \pvar)$;$\pqvar$),($(\prvar\c\qvar)$;$\prvar$) \C $\rvar $
+
+$(\ppvar \And \pqvar \And \prvar\c\qvar)$;$\ppvar$,$\pqvar$,$\prvar$ \C $(\pvar  \c \pvar \And \qvar)$
+
+$(\pvar \And \qvar\Iff \rvar)$; $\pvar$,($(\pqvar \And \prvar \c \qvar)$;$\pqvar$,$\prvar$) \C $\rvar$
+
+$(\pvar \Iff \qvar \And \rvar \And \svar)$;$\rvar$,($(\tvar \c \svar)$; $\tvar$) \C $(\qvar \c \pvar)$
+
+$(\pvar \Iff \qvar \And \rvar \And \svar)$;($(\tvar \c \svar)$; $\tvar$),$\rvar$ \C $(\qvar \c \pvar)$
+
+$(\pqvar \And \prvar \And \psvar \c \pvar \Iff \qvar)$;$\pqvar$,$\prvar$,$\psvar$ \C $(\pvar \c \qvar)$
+
+$(\pqvar \And \prvar \And \psvar \c \qvar \Iff \pvar)$;$\pqvar$,$\prvar$,$\psvar$ \C $(\pvar \c \qvar)$
+
+$(\pvar \And \qvar \And \pqvar \And \prvar \c \rvar)$; $\qvar$, $\pqvar$,$\prvar$ \C $(\pvar \c \rvar)$
+
+$\qpvar$,$\qqvar$,$\qrvar$ $\qsvar$ H $\pvar$ \C $(\pvar \c \qpvar \And \qqvar \And \qrvar\And \qsvar)$
+
+$(\pvar \And \pqvar \And \psvar\c \qvar)$;($(\prvar \Iff \pqvar)$;$\prvar$),$\pvar$,$\psvar$ \C $\qvar$
+
+$(\pvar \And \pqvar \And \psvar\c \qvar)$;$\psvar$,($(\prvar \Iff \pqvar)$;$\prvar$),$\pvar$ \C $\qvar$
+
+$(\pvar \And \pqvar \And \psvar\c \qvar)$;$\pvar$,$\psvar$,($(\prvar \Iff \pqvar)$;$\prvar$) \C $\qvar$
+
+$(\rvar \Iff \pvar \And \qvar)$; $\pvar$,($(\pqvar \And \prvar \c \qvar)$;$\pqvar$,$\prvar$) \C $\rvar$
+
+$(\rvar \Iff \pvar \And \qvar)$; ($(\pqvar \And \prvar \c \qvar)$;$\pqvar$,$\prvar$),$\pvar$ \C $\rvar$
+
+$(\rvar \c \qvar)$;($(\pqvar \And \prvar \c \rvar)$;$\pqvar$,$\prvar$) \C $(\pvar \c \pvar \And \qvar)$
+
+$(\pvar \And \rvar \c \qvar)$;($(\svar \c \rvar)$;($(\pqvar \c \svar)$;$\pqvar$)) \C $(\pvar \c \qvar)$
+
+$(\pvar \And \pqvar \And \prvar \c \qvar)$;$\pqvar$,$\prvar$ \C $(\rvar \And \pvar \c \rvar \And \qvar)$
+
+$(\qvar \Iff \pqvar\And\prvar \And\psvar  )$;$\pqvar$,$\prvar$,$\psvar$ \C $(\pvar \c \pvar \And \qvar)$
+
+$(\rvar\Iff \pvar \And \qvar)$;($(\pvar \Iff \pqvar \And \prvar)$;$\pqvar$,$\prvar$),$\qvar$ \C $\rvar $
+
+$(\rvar\Iff \pvar \And \qvar)$;$\qvar$,($(\pvar \Iff \pqvar \And \prvar)$;$\pqvar$,$\prvar$) \C $\rvar $
+
+$(\pvar \And \svar \c \qvar)$; ($(\tvar \c \svar)$; $\tvar$) \C $(\pvar \And \rvar \c \qvar \And \rvar)$
+
+$(\pvar\And \qvar\Iff \rvar)$;($(\pqvar \And \prvar\Iff \qvar)$;$\pqvar$,$\prvar$) \C $(\pvar \c \rvar)$
+
+$(\pvar \And \pqvar \c \qvar)$;($(\prvar \And \psvar \c \pqvar)$;$\prvar$,$\psvar$) \C $(\pvar \c \qvar)$
+
+$(\pvar\And \qvar\Iff \rvar)$;($(\qvar \Iff \pqvar \And \prvar)$;$\pqvar$,$\prvar$) \C $(\pvar \c \rvar)$
+
+$(\rvar \Iff \pvar\And \qvar)$;($(\pqvar \And \prvar\Iff \qvar)$;$\pqvar$,$\prvar$) \C $(\pvar \c \rvar)$
+
+$(\pvar \And \rvar \c \qvar)$;($(\svar \c \rvar)$;($(\svar \Iff \pqvar)$;$\pqvar$)) \C $(\pvar \c \qvar)$
+
+$(\pvar \And \rvar \c \qvar)$;($(\svar \c \rvar)$;($(\pqvar \Iff \svar)$;$\pqvar$)) \C $(\pvar \c \qvar)$
+
+$(\pvar \And \rvar \c \qvar)$;($(\rvar \Iff \svar)$;($(\pqvar \c \svar)$;$\pqvar$)) \C $(\pvar \c \qvar)$
+
+$(\pvar \And \rvar \c \qvar)$;($(\svar \Iff \rvar)$;($(\pqvar \c \svar)$;$\pqvar$)) \C $(\pvar \c \qvar)$
+
+$(\rvar \Iff \ppvar \And \pqvar \And \prvar \And \psvar )$; $\ppvar$,$\pqvar$,$\prvar$,$\psvar$ \C $\rvar$
+
+$(\qvar \Iff \pvar \And \svar \And \psvar)$ ; $\svar$,$\psvar$ \C $(\pvar \And \rvar \c \qvar \And \rvar)$
+
+$(\pvar \And \svar \And \psvar \Iff \qvar)$ ; $\svar$,$\psvar$ \C $(\pvar \And \rvar \c \qvar \And \rvar)$
+
+$(\pqvar \c \qvar)$ H $\ppvar$,$\prvar$,$\psvar$ \C $(\ppvar \And \prvar \And \psvar\And \pqvar \c \qvar)$
+
+$(\rvar \Iff \pvar\And \qvar)$;($(\qvar \Iff \pqvar \And \prvar)$;$\pqvar$,$\prvar$) \C $(\pvar \c \rvar)$
+
+$(\pqvar \And \prvar \And\psvar \c \qvar)$;$\pqvar$,$\prvar$,$(\psvar \And \svar)$ \C $(\qvar \And \svar)$
+
+$(\pqvar \And \prvar \And\psvar \c \qvar)$;$\prvar$,$(\psvar \And \svar)$,$\pqvar$ \C $(\qvar \And \svar)$
+
+$(\pqvar \And \prvar \And\psvar \c \qvar)$;$(\psvar \And \svar)$,$\pqvar$,$\prvar$ \C $(\qvar \And \svar)$
+
+$(\pvar \c (\rvar \c \qvar))$ H $\pqvar$,$\prvar$  \C $(\pvar \And \pqvar \And \prvar \And \rvar \c \qvar)$
+
+$\qvar$ H $\ppvar$ , $\pqvar$ , $\prvar$ ,$\psvar$ \C $(\ppvar \And \pqvar \And \prvar \And \psvar\c \qvar)$
+
+$(\prvar \c \qvar )$;($(\pqvar \And \pvar \c \prvar)$;($(\ptvar \c \pqvar)$;$\ptvar$)) \C $(\pvar \c\qvar )$
+
+$(\pvar \Iff \qvar \And \rvar)$;($(\rvar \Iff \pqvar)$;($(\prvar \c \pqvar)$;$\prvar$)) \C $(\qvar \c \pvar)$
+
+$(\pvar \Iff \qvar \And \rvar)$;($(\pqvar \Iff \rvar)$;($(\prvar \c \pqvar)$;$\prvar$)) \C $(\qvar \c \pvar)$
+
+$(\qvar \And \rvar \Iff \pvar)$;($(\rvar \Iff \pqvar)$;($(\prvar \c \pqvar)$;$\prvar$)) \C $(\qvar \c \pvar)$
+
+$(\qvar \And \rvar \Iff \pvar)$;($(\pqvar \Iff \rvar)$;($(\prvar \c \pqvar)$;$\prvar$)) \C $(\qvar \c \pvar)$
+
+$(\pvar \And \qvar\And \rvar\c \svar)$;$\pvar$,$\qvar$,$(\pqvar \And \rvar)$ \C $(\tvar \c \tvar \And \svar)$
+
+$(\pvar \And \qvar\And \rvar\c \svar)$;$\qvar$,$(\pqvar \And \rvar)$,$\pvar$ \C $(\tvar \c \tvar \And \svar)$
+
+$(\pvar \And \qvar\And \rvar\c \svar)$;$(\pqvar \And \rvar)$,$\pvar$,$\qvar$ \C $(\tvar \c \tvar \And \svar)$
+
+$(\pvar \Iff \pqvar \And \prvar)$-$(\pqvar\Iff \qrvar \And \qvar)$ \C $(\rvar \And \pvar \c \rvar \And \qvar)$
+
+ \C $(\pvar \And \qvar \And (\rvar \And \pvar \c \svar \And \qvar) \Iff \pvar \And \qvar \And (\rvar \c \svar))$
+
+ \C $(\pvar \And \qvar \And (\rvar \And \pvar \Iff \svar \And \qvar) \c \pvar \And \qvar \And (\rvar \Iff \svar))$
+
+$(\pvar \And \qvar\And \rvar \And \pqvar\And \prvar\c \svar)$;$\pvar$,$\qvar$,$\rvar$,$\pqvar$,$\prvar$ \C $\svar$
+
+$(\pvar \And \qvar \And \pqvar \And\prvar\c \svar \Iff \rvar)$;$\pvar$,$\qvar$,$\pqvar$,$\prvar$,$\rvar$ \C $\svar$
+
+$(\ppvar \And \pqvar \And \prvar \And \psvar \c \rvar)$ ; $\ppvar$,$\pqvar$,$\prvar$,$\psvar$ \C $(\svar \c \rvar)$
+
+$(\pqvar \And \prvar \And \psvar \c \qvar)$;($(\pvar \Iff \pqvar \And \svar)$;$\pvar$),$\prvar$,$\psvar$ \C $\qvar$
+
+$(\pqvar \And \prvar \And \psvar \c \qvar)$;$\prvar$,($(\pvar \Iff \pqvar \And \svar)$;$\pvar$),$\psvar$ \C $\qvar$
+
+$(\pqvar \And \prvar \And \psvar \c \qvar)$;$\prvar$,$\psvar$,($(\pvar \Iff \pqvar \And \svar)$;$\pvar$) \C $\qvar$
+
+$(\pvar \And \qvar \c \rvar)$ ;$(\qvar \And \svar)$,($(\pqvar \c \pvar)$;$\pqvar$) \C $(\tvar \c \tvar \And \rvar)$
+
+$(\pvar \And \qvar \c \rvar)$ ;($(\pqvar \c \pvar)$;$\pqvar$),$(\qvar \And \svar)$ \C $(\tvar \c \tvar \And \rvar)$
+
+$(\pvar \And \qvar \And \pqvar\And \prvar \c \rvar \Iff \svar)$;$\pvar$,$\qvar$,$\pqvar$,$\prvar$,$\rvar$ \C $\svar$
+
+$(\pvar \And \pqvar \And \prvar\c \qvar)$;$\pqvar$ \C $(\pvar \And \prvar \And \rvar \c \pvar \And \qvar \And \rvar)$
+
+$\pvar$,$\qvar$,$\rvar$,$\svar$,$\ppvar$,$\pqvar$ \C $(\pvar \And \qvar \And \rvar \And \svar\And \ppvar\And \pqvar )$
+
+$(\pvar \And \ppvar \And \pqvar \c \qvar)$ ; $\ppvar$ , $\pqvar$ \C $(\rvar \And \svar \And \pvar \c \qvar \And \rvar)$
+
+$(\pvar \And \pqvar \And \psvar \And \rvar \c \qvar)$;$\rvar$,$\pvar$,$\psvar$,($(\prvar \c \pqvar)$;$\prvar$) \C $\qvar$
+
+$(\pvar \And \pqvar \And \psvar \And \rvar \c \qvar)$;$\rvar$,$\psvar$,($(\prvar \c \pqvar)$;$\prvar$),$\pvar$ \C $\qvar$
+
+$(\pvar \And \pqvar \And \psvar \And \rvar \c \qvar)$;$\rvar$,($(\prvar \c \pqvar)$;$\prvar$),$\pvar$,$\psvar$ \C $\qvar$
+
+$(\pvar \And \pqvar \And \psvar \And \rvar \c \qvar)$;($(\prvar \c \pqvar)$;$\prvar$),$\pvar$,$\psvar$,$\rvar$ \C $\qvar$
+
+$(\pvar \And \rvar \c \qvar)$;($(\pqvar \And\prvar \And \psvar\c \rvar)$;$\pqvar$,$\prvar$,$\psvar$) \C $(\pvar \c \qvar)$
+
+$(\pvar \And \qpvar \And \qqvar\And \qrvar\And \qsvar \c \rvar)$; $\qpvar$,$\qqvar$,$\qrvar$,$\qsvar$ \C $(\pvar \c \rvar)$
+
+$(\pvar \And \pqvar \And \prvar \And \psvar \c \qvar)$; $\pvar$,$\pqvar$,$\prvar$,$\psvar$ \C $(\rvar \c \qvar \And \rvar)$
+
+$(\pqvar \And \prvar \And \psvar \And \ppvar \c \pvar \Iff \qvar)$;$\pqvar$,$\prvar$,$\psvar$,$\ppvar$ \C $(\pvar \c \qvar)$
+
+$(\pqvar \And \prvar \And \psvar \And \ppvar \c \qvar \Iff \pvar)$;$\pqvar$,$\prvar$,$\psvar$,$\ppvar$ \C $(\pvar \c \qvar)$
+
+$(\prvar\c\rvar)$ + $(\psvar\c\svar)$ \C $(\prvar \And \qrvar\c\rvar \And \svar)$  $(\psvar \And \qsvar\c \rvar \And \svar)$
+
+$(\rvar \Iff \ppvar \And \pqvar \And \prvar \And \psvar \And \qpvar)$; $\ppvar$,$\pqvar$,$\prvar$,$\psvar$,$\qpvar$ \C $\rvar$
+
+$(\pvar \And \pqvar \And \prvar \And \psvar \c \qvar)$; $\pqvar$,$\prvar$,$\psvar$ \C $(\pvar \And \rvar \c \qvar \And \rvar)$
+
+$(\ppvar \And \pqvar \And \prvar \c \qvar \Iff \psvar)$ ; $\ppvar$,$\pqvar$,$\prvar$,$\psvar$ \C $(\pvar \c \qvar \And \pvar)$
+
+$(\ppvar \And \pqvar \And \prvar \c \qvar \Iff \psvar)$ ; $\ppvar$,$\pqvar$,$\psvar$,$\prvar$ \C $(\pvar \c \qvar \And \pvar)$
+
+$(\ppvar \And \pqvar \And \prvar \c \qvar \Iff \psvar)$ ; $\ppvar$,$\psvar$,$\prvar$,$\pqvar$ \C $(\pvar \c \qvar \And \pvar)$
+
+$(\ppvar \And \pqvar \And \prvar \c \qvar \Iff \psvar)$ ; $\psvar$,$\pqvar$,$\prvar$,$\ppvar$ \C $(\pvar \c \qvar \And \pvar)$
+
+$(\ppvar \And \pqvar \And \prvar \c \psvar \Iff \qvar)$ ; $\ppvar$,$\pqvar$,$\prvar$,$\psvar$ \C $(\pvar \c \qvar \And \pvar)$
+
+$(\ppvar \And \pqvar \And \prvar \c \psvar \Iff \qvar)$ ; $\ppvar$,$\pqvar$,$\psvar$,$\prvar$ \C $(\pvar \c \qvar \And \pvar)$
+
+$(\ppvar \And \pqvar \And \prvar \c \psvar \Iff \qvar)$ ; $\ppvar$,$\psvar$,$\prvar$,$\pqvar$ \C $(\pvar \c \qvar \And \pvar)$
+
+$(\ppvar \And \pqvar \And \prvar \c \psvar \Iff \qvar)$ ; $\psvar$,$\pqvar$,$\prvar$,$\ppvar$ \C $(\pvar \c \qvar \And \pvar)$
+
+$\qvar$ H $\ppvar$,$\pqvar$ , $\prvar$ ,$\psvar$,$\qpvar$ \C $(\ppvar \And \pqvar \And \prvar \And \psvar\And \qpvar\c \qvar)$
+
+$(\pqvar \c \qvar)$ H $\ppvar$,$\prvar$,$\psvar$,$\qpvar$ \C $(\ppvar \And \prvar \And\psvar\And \qpvar \And \pqvar \c \qvar)$
+
+$(\pvar \And \qpvar \And \qqvar\And \qrvar \c \rvar)$; $\qpvar$,$\qqvar$,($(\pqvar \c \qrvar)$;$\pqvar$) \C $(\pvar \c \rvar)$
+
+$(\pvar \And \qpvar \And \qqvar\And \qrvar \c \rvar)$; ($(\pqvar \c \qrvar)$;$\pqvar$),$\qpvar$,$\qqvar$ \C $(\pvar \c \rvar)$
+
+$(\pvar \And \qpvar \And \qqvar\And \qrvar \c \rvar)$; $\qpvar$,($(\pqvar \c \qrvar)$;$\pqvar$),$\qqvar$ \C $(\pvar \c \rvar)$
+
+$(\rvar\Iff \pvar \And \qvar)$;($(\pvar \Iff \pqvar \And \prvar)$;$\pqvar$,($(\qpvar \c \prvar)$;$\qpvar$)),$\qvar$ \C $\rvar $
+
+$(\rvar\Iff \pvar \And \qvar)$;$\qvar$,($(\pvar \Iff \pqvar \And \prvar)$;$\pqvar$,($(\qpvar \c \prvar)$;$\qpvar$)) \C $\rvar $
+
+$(\prvar\Iff\rvar)$ + $(\psvar\Iff\svar)$ \C $(\prvar \And \qrvar\c\rvar \And \svar)$  $(\psvar \And \qsvar\c \rvar \And \svar)$
+
+$(\rvar\Iff\prvar)$ + $(\svar\Iff\psvar)$ \C $(\prvar \And \qrvar\c\rvar \And \svar)$  $(\psvar \And \qsvar\c \rvar \And \svar)$
+
+$(\pqvar \And \prvar \c \pvar \Iff \qvar)$;($(\qpvar \c \pqvar)$;$\qpvar$),($(\rpvar \c \prvar)$;$\rpvar$) \C $(\pvar \c \qvar)$
+
+$(\pqvar \And \prvar \c \qvar \Iff \pvar)$;($(\qpvar \c \pqvar)$;$\qpvar$),($(\rpvar \c \prvar)$;$\rpvar$) \C $(\pvar \c \qvar)$
+
+$(\rvar\Iff\prvar)$ + $(\psvar\Iff\svar)$ \C $(\prvar \And \qrvar\c\rvar \And \svar)$  $(\psvar \And \qsvar\c \rvar \And \svar)$
+
+$(\prvar\Iff\rvar)$ + $(\svar\Iff\psvar)$ \C $(\prvar \And \qrvar\c\rvar \And \svar)$  $(\psvar \And \qsvar\c \rvar \And \svar)$
+
+$(\rvar\Iff \pvar \And \qvar)$;($(\pvar \Iff \pqvar \And \prvar)$;$\pqvar$,($(\qpvar \c \prvar)$;$\qpvar$)) \C $(\qvar \c \rvar)$
+
+$(\qvar \Iff \pqvar \And \prvar)$;($(\qpvar \And \qqvar \And \qrvar \c \pqvar)$;$\qpvar$ ,$\qqvar$ ,$\qrvar$ ),$\prvar$ \C $\qvar$
+
+$(\qvar \Iff \pqvar \And \prvar)$;$\prvar$,($(\qpvar \And \qqvar \And \qrvar \c \pqvar)$;$\qpvar$ ,$\qqvar$ ,$\qrvar$ ) \C $\qvar$
+
+$(\pqvar \And \prvar \And \psvar \c \qvar)$ ; $\prvar$,($(\qpvar \And \qrvar \c \psvar)$; $\qpvar$,$\qrvar$) \C $(\pqvar \c \qvar)$
+
+$(\pqvar \And \prvar \And \psvar \c \qvar)$ ; ($(\qpvar \And \qrvar \c \psvar)$; $\qpvar$,$\qrvar$),$\prvar$ \C $(\pqvar \c \qvar)$
+
+$(\pvar \And \qvar\And \rvar \And \pqvar\And \prvar \And \psvar\c \svar)$;$\pvar$,$\qvar$,$\rvar$,$\pqvar$,$\prvar$,$\psvar$ \C $\svar$
+
+$\pvar$,$\qvar$,$\rvar$,$\svar$,$\ppvar$,$\pqvar$,$\prvar$ \C $(\pvar \And \qvar \And \rvar \And \svar\And \ppvar\And \pqvar \And \prvar)$
+
+$(\pvar \And \ppvar \And \pqvar \And \prvar \c \qvar)$ ; $\ppvar$ , $\pqvar$ , $\prvar$ \C $(\rvar \And \svar \And \pvar \c \qvar \And \rvar)$
+
+$(\pvar \And \qpvar \And \qqvar\And \qrvar\And \qsvar \And \spvar \c \rvar)$; $\qpvar$,$\qqvar$,$\qrvar$,$\qsvar$,$\spvar$ \C $(\pvar \c \rvar)$
+
+$\qvar$ H $\ppvar$,$\pqvar$ , $\prvar$ ,$\psvar$,$\qpvar$,$\qqvar$ \C $(\ppvar \And \pqvar \And \prvar \And \psvar\And \qpvar \And \qqvar \c \qvar)$
+
+$(\pqvar \c \qvar)$ H $\ppvar$,$\prvar$,$\psvar$,$\qpvar$,$\qqvar$ \C $(\ppvar \And \prvar \And \psvar\And \pqvar \And \qpvar \And \qqvar \c \qvar)$
+
+$(\ppvar \And \pqvar \And \prvar \And \psvar \And \qvar \c \rvar)$;($(\qpvar \c \qvar)$; $\qpvar$), $\pqvar$, $\prvar$,$\psvar$  \C $(\ppvar \c \rvar)$
+
+$(\ppvar \And \pqvar \And \prvar \And \psvar \And \qvar \c \rvar)$; $\pqvar$, $\prvar$,$\psvar$ , ($(\qpvar \c \qvar)$; $\qpvar$) \C $(\ppvar \c \rvar)$
+
+$(\ppvar \And \pqvar \And \prvar \And \psvar \And \qvar \c \rvar)$; $\pqvar$ ,($(\qpvar \c \qvar)$; $\qpvar$) , $\prvar$,$\psvar$  \C $(\ppvar \c \rvar)$
+
+$(\ppvar \And \pqvar \And \prvar \And \psvar \And \qvar \c \rvar)$; $\pqvar$, $\prvar$, ($(\qpvar \c \qvar)$; $\qpvar$), $\psvar$  \C $(\ppvar \c \rvar)$
+
+$\pvar$,$\qvar$,$\rvar$,$\svar$,$\ppvar$,$\pqvar$,$\prvar$,$\psvar$ \C $(\pvar \And \qvar \And \rvar \And \svar\And \ppvar\And \pqvar \And \prvar \And \psvar)$
+
+$(\pvar \And \qpvar \And \qqvar\And \qrvar\And \qsvar \And \spvar \And \sqvar\c \rvar)$; $\qpvar$,$\qqvar$,$\qrvar$,$\qsvar$,$\spvar$,$\sqvar$ \C $(\pvar \c \rvar)$
+
+$(\pvar \And \ppvar \And \pqvar \And \prvar \And \psvar \c \qvar)$ ; $\ppvar$ , $\pqvar$ , $\prvar$ ,$\psvar$ \C $(\rvar \And \svar \And \pvar \c \qvar \And \rvar)$
+
+$\qvar$ H $\ppvar$,$\pqvar$ , $\prvar$ ,$\psvar$,$\qpvar$,$\qqvar$,$\qrvar$ \C $(\ppvar \And \pqvar \And \prvar \And \psvar\And \qpvar \And \qqvar \And \qrvar \c \qvar)$
+
+$(\pqvar \c \qvar)$ H $\ppvar$,$\prvar$,$\psvar$,$\qpvar$,$\qqvar$,$\qrvar$ \C $(\ppvar \And \prvar \And \psvar\And \pqvar \And \qpvar \And \qqvar \And \qrvar \c \qvar)$
+
+$(\ppvar \And \pqvar \And \prvar \And \psvar \And \ptvar \And \qpvar \And \qqvar \c \svar)$;$\ppvar $,$\pqvar $,$\prvar $,$\psvar $,$\ptvar $,$\qpvar $,$\qqvar$ \C $\svar$
+
+$\qvar$ H $\ppvar$,$\pqvar$ , $\prvar$ ,$\psvar$,$\qpvar$,$\qqvar$,$\qrvar$,$\qsvar$ \C $(\ppvar \And \pqvar \And \prvar \And \psvar\And \qpvar \And \qqvar \And \qrvar \And \qsvar\c \qvar)$
+
+$(\pqvar \c \qvar)$ H $\ppvar$,$\prvar$,$\psvar$,$\qpvar$,$\qqvar$,$\qrvar$,$\qsvar$ \C $(\ppvar \And \prvar \And \psvar\And \pqvar \And \qpvar \And \qqvar \And \qrvar \And \qsvar \c \qvar)$
+
+$(\ppvar \And \pqvar \And \prvar \And \psvar \And \ptvar \And \qpvar \And \qqvar\And \qrvar \c \svar)$;$\ppvar $,$\pqvar $,$\prvar $,$\psvar $,$\ptvar $,$\qpvar $,$\qqvar$,$\qrvar$ \C $\svar$
+
+$\qvar$ H $\ppvar$,$\pqvar$ , $\prvar$ ,$\psvar$,$\qpvar$,$\qqvar$,$\qrvar$,$\qsvar$,$\rpvar$ \C $(\ppvar \And \pqvar \And \prvar \And \psvar\And \qpvar \And \qqvar \And \qrvar \And \qsvar \And \rpvar\c \qvar)$
+
+$(\pqvar \c \qvar)$ H $\ppvar$,$\prvar$,$\psvar$,$\qpvar$,$\qqvar$,$\qrvar$,$\qsvar$,$\rpvar$ \C $(\ppvar \And \prvar \And \psvar\And \pqvar \And \qpvar \And \qqvar \And \qrvar \And \qsvar \And \rpvar \c \qvar)$
+
+$(\pqvar \c \qvar)$ H $\ppvar$,$\prvar$,$\psvar$,$\qpvar$,$\qqvar$,$\qrvar$,$\qsvar$,$\rpvar$ \C $(\ppvar \And \prvar \And \psvar\And \pqvar \And \qpvar \And \qqvar \And \qrvar \And \qsvar \And \rpvar \c \qvar)$
+
+$(\ppvar \And \pqvar \And \prvar \And \psvar \And \ptvar \And \qpvar \And \qqvar \And \qrvar \And \qsvar \c \svar)$;$\ppvar $,$\pqvar $,$\prvar $,$\psvar $,$\ptvar $,$\qpvar $,$\qqvar$,$\qrvar$,$\qsvar$ \C $\svar$
+
+$\qvar$ H $\ppvar$,$\pqvar$ , $\prvar$ ,$\psvar$,$\qpvar$,$\qqvar$,$\qrvar$,$\qsvar$,$\rpvar$,$\rqvar$ \C $(\ppvar \And \pqvar \And \prvar \And \psvar\And \qpvar \And \qqvar \And \qrvar \And \qsvar \And \rpvar\And\rqvar\c \qvar)$
+
+$(\pqvar \c \qvar)$ H $\ppvar$,$\prvar$,$\psvar$,$\qpvar$,$\qqvar$,$\qrvar$,$\qsvar$,$\rpvar$,$\rqvar$ \C $(\ppvar \And \prvar \And \psvar\And \pqvar \And \qpvar \And \qqvar \And \qrvar \And \qsvar \And \rpvar \And \rqvar\c \qvar)$
+
+$(\pqvar \c \qvar)$ H $\ppvar$,$\prvar$,$\psvar$,$\qpvar$,$\qqvar$,$\qrvar$,$\qsvar$,$\rpvar$,$\rqvar$,$\rrvar$ \C $(\ppvar \And \prvar \And \psvar\And \pqvar \And \qpvar \And \qqvar \And \qrvar \And \qsvar \And \rpvar \And\rqvar\And\rrvar\c \qvar)$
+
+$\qvar$ H $\ppvar$,$\pqvar$ , $\prvar$ ,$\psvar$,$\qpvar$,$\qqvar$,$\qrvar$,$\qsvar$,$\rpvar$,$\rqvar$,$\rrvar$ \C $(\ppvar \And \pqvar \And \prvar \And \psvar\And \qpvar \And \qqvar \And \qrvar \And \qsvar \And \rpvar\And \rqvar\And \rrvar\c \qvar)$
+
+$(\ppvar \And \pqvar \And \prvar \And \psvar \And \qpvar \And \qqvar \And \qrvar \And \qsvar \And \rpvar \And \rqvar \c \rvar)$ ;  $\ppvar $,$  \pqvar $,$  \prvar $,$  \psvar $,$  \qpvar $,$  \qqvar $,$  \qrvar $,$  \qsvar $,$  \rpvar $ ,$ \rqvar$ \C $\rvar$
+
+$(\pqvar \c \qvar)$ H $\ppvar$,$\prvar$,$\psvar$,$\qpvar$,$\qqvar$,$\qrvar$,$\qsvar$,$\rpvar$,$\rqvar$,$\rrvar$,$\rsvar$ \C $(\ppvar \And \prvar \And \psvar\And \pqvar \And \qpvar \And \qqvar \And \qrvar \And \qsvar \And \rpvar \And \rqvar\And\rrvar\And\rsvar\c \qvar)$
+
+
+Rules with Or, 
+
+$\pvar$ \C $(\pvar \Or \qvar)$
+
+$\qvar$ \C $(\pvar \Or \qvar)$
+
+ \C $(\pvar \Or \pvar \c \pvar)$
+
+ \C $(\pvar \c \pvar \Or \qvar)$
+
+ \C $(\qvar \c \pvar \Or \qvar)$
+
+ \C $(\true \Iff \true \Or \pvar)$
+
+ \C $(\true \Iff \pvar \Or \true)$
+
+ \C $(\true \Or \pvar \Iff \true)$
+
+ \C $(\pvar \Or \true \Iff \true)$
+
+ \C $(\pvar \Or \pvar \Iff \pvar)$
+
+ \C $(\pvar \Iff \pvar \Or \pvar)$
+
+ \C $(\pvar \Iff \pvar \Or \false)$
+
+ \C $(\pvar \Iff \false \Or \pvar)$
+
+ \C $(\pvar \Or \false \Iff \pvar)$
+
+ \C $(\false \Or \pvar \Iff \pvar)$
+
+ \C $(\pvar \Or \qvar \c \qvar \Or \pvar)$
+
+$(\qvar \Or \pvar)$ \C $(\pvar \Or \qvar)$
+
+$(\qvar \Iff \pvar \Or \rvar)$;$\pvar$ \C $\qvar$
+
+$(\qvar \Iff \rvar \Or \pvar)$;$\pvar$ \C $\qvar$
+
+$(\qvar \c \pvar)$ \C $(\pvar \Or \qvar \c \pvar)$
+
+$(\pvar \c \qvar)$ \C $(\pvar \Or \qvar \c \qvar)$
+
+$(\pvar \Or \qvar \c \rvar)$ \C $(\pvar \c \rvar)$
+
+$(\qvar \Or \pvar \c \rvar)$ \C $(\pvar \c \rvar)$
+
+$(\pvar \Or \rvar\Iff \qvar)$ \C $(\pvar \c \qvar)$
+
+$(\qvar \Iff \pvar \Or \rvar)$ \C $(\pvar \c \qvar)$
+
+$(\qvar \Iff \rvar \Or \pvar)$ \C $(\pvar \c \qvar)$
+
+ \C $(\pvar \Or (\pvar \Or \qvar)\c \pvar \Or \qvar)$
+
+ \C $((\pvar \Or \qvar) \Or \qvar \c \pvar \Or \qvar)$
+
+$(\pvar\c \qvar)$ \C $( \rvar \Or \pvar \c \rvar \Or \qvar)$
+
+$(\pvar\c \qvar)$ \C $(\pvar \Or \rvar \c \qvar \Or \rvar )$
+
+$(\pvar \Iff \qvar)$ \C $(\rvar \Or \pvar \c \rvar \Or \qvar)$
+
+$(\pvar \Iff \qvar)$ \C $(\pvar \Or \rvar \c \qvar \Or \rvar)$
+
+$(\qvar \Iff \pvar)$ \C $(\pvar \Or \rvar \c \qvar \Or \rvar)$
+
+$(\qvar \Iff \pvar)$ \C $(\rvar \Or \pvar \c \rvar \Or \qvar)$
+
+$(\rvar \Or \pvar)$ - $(\pvar \c \qvar)$ \C $(\rvar \Or \qvar)$
+
+$(\pvar \c \qvar)$ - $(\pvar \Or \rvar)$ \C $(\qvar \Or \rvar)$
+
+\C $((\pvar \Or \qvar) \Or \rvar \c \pvar \Or \qvar \Or \rvar)$
+
+$(\pvar\c\rvar)$,$(\qvar \c \rvar)$;$(\pvar\Or\qvar)$ \C $\rvar$
+
+$(\pvar\c\rvar)$,$(\qvar \c \rvar)$;$(\qvar\Or\pvar)$ \C $\rvar$
+
+$(\pvar\c\rvar)$,$(\qvar\c\rvar)$ \C $(\pvar \Or \qvar \c\rvar)$
+
+$(\pvar \Iff \qvar)$ \C $(\pvar \Or \rvar \Iff \qvar \Or \rvar)$
+
+$(\qvar \Iff \pvar)$ \C $(\pvar \Or \rvar \Iff \qvar \Or \rvar)$
+
+$(\pvar \Iff \qvar)$ \C $(\rvar \Or \pvar \Iff \rvar \Or \qvar)$
+
+$(\qvar \Iff \pvar)$ \C $(\rvar \Or \pvar \Iff \rvar \Or \qvar)$
+
+ \C $(\pvar \Or (\qvar \Or \rvar) \c \pvar \Or \qvar \Or \rvar)$
+
+ \C $(\pvar \Or (\qvar \Or \rvar)\c (\pvar \Or \rvar) \Or \qvar)$
+
+ \C $(\pvar \Or (\qvar \Or \rvar)\c (\pvar \Or \qvar) \Or \rvar)$
+
+ \C $((\pvar \Or \qvar )\Or \rvar\c \pvar \Or (\qvar \Or \rvar))$
+
+$(\rvar \c \qvar)$ \C $(\pvar \Or (\rvar \Or \qvar) \c \pvar \Or \qvar)$
+
+$(\rvar \c \qvar)$ \C $((\rvar \Or \qvar) \Or \pvar \c \qvar \Or \pvar)$
+
+$(\rvar \c \qvar)$ \C $(\pvar \Or (\qvar \Or \rvar) \c \pvar \Or \qvar)$
+
+$(\rvar \c \qvar)$ \C $((\qvar \Or \rvar) \Or \pvar \c \qvar \Or \pvar)$
+
+$(\pvar  \c \rvar \Iff \pqvar \Or \prvar )$;$\pvar$ \C $(\pqvar \c \rvar )$
+
+$(\pvar  \c \rvar \Iff \pqvar \Or \prvar )$;$\pvar$ \C $(\prvar \c \rvar )$
+
+$(\qvar \c \pvar)$,$(\svar \c \rvar)$;$(\qvar \Or \svar)$ \C $(\pvar \Or \rvar)$
+
+$(\svar \c \pvar \Iff \qvar)$ ; $\svar$ \C $(\pvar \Or \rvar \Iff \qvar \Or \rvar)$
+
+$(\svar \c \qvar \Iff \pvar)$ ; $\svar$ \C $(\pvar \Or \rvar \Iff \qvar \Or \rvar)$
+
+$(\svar \c \pvar \Iff \qvar)$ ; $\svar$ \C $(\rvar \Or \pvar \Iff \rvar \Or \qvar)$
+
+$(\svar \c \qvar \Iff \pvar)$ ; $\svar$ \C $(\rvar \Or \pvar \Iff \rvar \Or \qvar)$
+
+$(\pqvar \c \qvar \Iff \pvar )$;$\pqvar$ \C $(\pvar  \Or \rvar \c \qvar \Or \rvar )$
+
+$(\pqvar \c \pvar \Iff \qvar )$;$\pqvar$ \C $(\pvar  \Or \rvar \c \qvar \Or \rvar )$
+
+$(\pqvar \c \qvar \Iff \pvar )$;$\pqvar$ \C $(\rvar  \Or \pvar \c \rvar \Or \qvar )$
+
+$(\pqvar \c \pvar \Iff \qvar )$;$\pqvar$ \C $(\rvar  \Or \pvar \c \rvar \Or \qvar )$
+
+$(\pvar \c \pqvar \Or\prvar)$-$(\pqvar \c \rvar)$,$(\prvar \c \rvar)$ \C $(\pvar \c \rvar)$
+
+$(\pqvar\c\rvar)$,$(\prvar\c\rvar)$,$(\psvar\c\rvar)$;$(\pqvar\Or\prvar\Or\psvar)$ \C $\rvar$
+
+$(\pvar \c \pqvar \Or \prvar \Or \psvar )$ - $(\pqvar \c \qvar)$,$(\prvar \c \qvar)$,$(\psvar \c \qvar)$ \C $(\pvar \c \qvar)$
+
+
+Rules with Not, 
+
+$\Not \Not \pvar$ \C $\pvar$
+
+$\pvar$ \C $\Not \Not \pvar$
+
+ \C $(\Not \Not \pvar \c \pvar)$
+
+$\pvar $,$\Not\pvar$ \C $\false$
+
+$\Not\pvar $,$\pvar$ \C $\false$
+
+$\pvar$ H $\Not\pvar$ \C $\pvar$
+
+$(\Not\pvar \c \pvar)$ \C $\pvar$
+
+$\false$ H $\Not \pvar$ \C $\pvar$
+
+$\false$ H $\pvar$ \C $\Not \pvar$
+
+$\Not \pvar$ \C $(\pvar \c \false)$
+
+$\pvar$ \C $(\Not \pvar \c \false)$
+
+$(\pvar \c \false)$ \C $\Not \pvar $
+
+$(\Not \pvar \c \false)$ \C $\pvar $
+
+$\Not\pvar$ \C $(\pvar \Iff \false)$
+
+$\Not\pvar$ \C $(\false \Iff \pvar)$
+
+$(\pvar \c \Not\pvar)$ \C $\Not\pvar$
+
+$\Not\pvar$ H $\pvar$ \C $\Not \pvar$
+
+$\Not\pvar$,$\qvar$ \C $(\pvar \Onr \qvar)$
+
+$\pvar $,$\Not\qvar$ \C $(\pvar \Onr \qvar)$
+
+$(\pvar \Iff \qvar)$;$\Not\qvar$ \C $\Not\pvar $
+
+$(\qvar \Iff \pvar)$;$\Not\qvar$ \C $\Not\pvar $
+
+$(\pvar \c \qvar)$ ; $\Not \qvar$ \C $\Not \pvar$
+
+$\Not \pvar$,$\Not \qvar$ \C $(\pvar \Iff \qvar)$
+
+$\Not \qvar$,$\Not \pvar$ \C $(\pvar \Iff \qvar)$
+
+$(\Not \qvar \c \Not \pvar)$ \C $(\pvar \c \qvar)$
+
+$(\qvar \c \pvar)$ \C $(\Not \pvar \c \Not \qvar)$
+
+$(\pvar \Iff \qvar)$ \C $(\Not \pvar \c \Not \qvar)$
+
+$(\pvar \Iff \qvar)$ \C $(\Not \qvar \c \Not \pvar)$
+
+$(\pvar \Iff \Not \qvar)$ \C $(\qvar \c \Not \pvar)$
+
+$(\Not\pvar \c \rvar)$, $(\pvar \c \rvar)$ \C $\rvar$
+
+$(\pvar \c \rvar)$, $(\Not \pvar \c \rvar)$ \C $\rvar$
+
+$(\pvar \Iff \qvar)$ \C $(\Not \qvar \Iff \Not \pvar)$
+
+$(\qvar \c \Not \pvar)$;$\qvar$ \C $(\pvar \c \false)$
+
+$(\qvar \c \pvar)$;$\qvar$ \C $(\Not \pvar \c \false)$
+
+$(\pvar \Iff \qvar)$ \C $(\Not \pvar \Iff \Not \qvar)$
+
+$(\pvar \c \qvar)$,$(\Not\pvar \c \Not\qvar)$ \C $(\pvar \Iff \qvar)$
+
+$(\Not\pvar \c \Not\qvar)$,$(\pvar \c \qvar)$ \C $(\pvar \Iff \qvar)$
+
+$(\pvar \c \qvar)$,$(\Not\pvar \c \Not\qvar)$ \C $(\qvar \Iff \pvar)$
+
+$(\Not\pvar \c \Not\qvar)$,$(\pvar \c \qvar)$ \C $(\qvar \Iff \pvar)$
+
+
+Rules with And, Or, 
+
+ \C $(\pvar \Or (\qvar \And \rvar) \c \pvar \Or \qvar)$
+
+ \C $((\pvar \And \rvar) \Or \qvar \c \pvar \Or \qvar)$
+
+ \C $(\pvar \And \qvar \c \pvar \And (\qvar \Or \rvar))$
+
+ \C $(\pvar \And \rvar \c \pvar \And (\qvar \Or \rvar))$
+
+$(\qvar \And \rvar \c \pvar )$;$\rvar$ \C $(\pvar \Or \qvar \c\pvar )$
+
+$(\qvar \And \rvar \c \pvar )$;$\rvar$ \C $(\qvar \Or \pvar \c\pvar )$
+
+$(\pvar \And (\qvar \Or \rvar) \Iff \pqvar)$; $\pvar$,$\qvar$ \C $\pqvar$
+
+$(\pvar \And (\qvar \Or \rvar) \Iff \pqvar)$; $\pvar$,$\rvar$ \C $\pqvar$
+
+$(\pqvar \Iff \pvar \And (\qvar \Or \rvar))$; $\pvar$,$\qvar$ \C $\pqvar$
+
+$(\pqvar \Iff \pvar \And (\qvar \Or \rvar))$; $\pvar$,$\rvar$ \C $\pqvar$
+
+$(\pvar \And (\pqvar \Or \prvar) \c \qvar)$; $\pqvar$ \C $(\pvar \c \qvar)$
+
+$(\pvar \And (\pqvar \Or \prvar) \c \qvar)$; $\prvar$ \C $(\pvar \c \qvar)$
+
+$(\pvar \And (\pqvar \Or \prvar) \c \qvar)$; $\pvar$ \C $(\pqvar \c \qvar)$
+
+$(\pvar \And (\pqvar \Or \prvar) \c \qvar)$; $\pvar$ \C $(\prvar \c \qvar)$
+
+$(\pvar \And (\qvar \Or \rvar)\Iff \pqvar)$\C $(\pvar \And \qvar \c \pqvar)$
+
+$(\pvar \And (\qvar \Or \rvar)\Iff \pqvar)$\C $(\pvar \And \rvar \c \pqvar)$
+
+  $(\qvar \Iff \rvar \And \pqvar)$ \C $(\pvar \Or \qvar \c \pvar \Or \rvar)$
+
+$(\pqvar \Iff \pvar \And (\qvar \Or \rvar))$\C $(\pvar \And \qvar \c \pqvar)$
+
+$(\pqvar \Iff \pvar \And (\qvar \Or \rvar))$\C $(\pvar \And \rvar \c \pqvar)$
+
+$(\pvar \Iff \qvar \And (\pqvar \Or \prvar))$ ; $\qvar$ \C $(\prvar \c \pvar)$
+
+$(\pvar \Iff \qvar \And (\pqvar \Or \prvar))$ ; $\qvar$ \C $(\pqvar \c \pvar)$
+
+$(\qvar \And \svar\Iff \pvar)$;$\svar$ \C $(\pvar \Or \rvar \c \qvar \Or \rvar)$
+
+$(\pvar \And \svar\Iff \qvar)$;$\svar$ \C $(\pvar \Or \rvar \c \qvar \Or \rvar)$
+
+$(\pvar \And \pqvar \c \qvar)$;$\pqvar$ \C $(\pvar \Or \rvar \c \qvar \Or \rvar)$
+
+$(\pvar \And \pqvar \c \qvar)$;$\pqvar$ \C $(\rvar \Or \pvar \c \rvar \Or \qvar)$
+
+$(\pvar \Iff \qvar \And \svar)$;$\svar$ \C $(\pvar \Or \rvar \c \qvar \Or \rvar)$
+
+$(\qvar \Iff \pvar \And \svar)$;$\svar$ \C $(\pvar \Or \rvar \c \qvar \Or \rvar)$
+
+$(\qvar \And \svar\Iff \pvar)$;$\svar$ \C $(\rvar \Or \pvar   \c \rvar \Or \qvar  )$
+
+$(\pvar \And \svar\Iff \qvar)$;$\svar$ \C $(\rvar \Or \pvar   \c \rvar \Or \qvar  )$
+
+$(\pvar \Iff \qvar \And \svar)$;$\svar$ \C $(\rvar \Or \pvar   \c \rvar \Or \qvar  )$
+
+$(\qvar \Iff \pvar \And \svar)$;$\svar$ \C $(\rvar \Or \pvar   \c \rvar \Or \qvar  )$
+
+$(\pqvar \c \rvar)$ ; $\pqvar$ \C $(\pvar \Or \qvar \c \pvar \Or (\qvar \And \rvar))$
+
+ \C $((\ppvar \Or \pqvar )\And \pvar \Iff (\ppvar \And \pvar)\Or (\pqvar \And \pvar))$
+
+ \C $((\ppvar \And \pvar)\Or (\pqvar \And \pvar)\Iff (\ppvar \Or \pqvar )\And \pvar )$
+
+$(\pvar \Iff \qvar \And \rvar)$;$\rvar$ \C $(\pvar \Or \pqvar  \Iff \qvar \Or \pqvar)$
+
+$(\pvar \Iff \qvar \And \rvar)$;$\rvar$ \C $(\qvar \Or \pqvar  \Iff \pvar \Or \pqvar)$
+
+$(\pvar \Iff \qvar \And \rvar)$;$\rvar$ \C $(\pqvar \Or \pvar  \Iff \pqvar \Or \qvar)$
+
+$(\pvar \Iff \qvar \And \rvar)$;$\rvar$ \C $(\pqvar \Or \qvar  \Iff \pqvar \Or \pvar)$
+
+$(\pqvar \And \prvar \c \rvar \Iff \pvar \Or \qvar)$;$\pqvar$,$\prvar$ \C $(\pvar \c \rvar)$
+
+$(\pqvar \And \prvar \c \rvar \Iff \pvar \Or \qvar)$;$\pqvar$,$\prvar$ \C $(\qvar \c \rvar)$
+
+$(\pqvar\And\prvar\c\qvar \Iff\pvar)$;$\pqvar$,$\prvar$ \C $(\pvar \Or \rvar \c \qvar \Or \rvar)$
+
+$(\pqvar\And\prvar\c\pvar \Iff\qvar)$;$\pqvar$,$\prvar$ \C $(\rvar \Or \pvar \c \rvar \Or \qvar)$
+
+$(\pqvar\And\prvar\c\qvar \Iff\pvar)$;$\pqvar$,$\prvar$ \C $(\rvar \Or \pvar \c \rvar \Or \qvar)$
+
+$(\pqvar \And \prvar \c\pvar \Iff \qvar)$;$\pqvar$,$\prvar$ \C $(\pvar \Or \rvar \c \qvar \Or \rvar)$
+
+$(\pvar \And \pqvar \And \prvar \c \qvar)$;$\pqvar$,$\prvar$ \C $(\pvar \Or \rvar \c \qvar \Or \rvar)$
+
+$(\pvar \And \pqvar \And \prvar \c \qvar)$;$\pqvar$,$\prvar$ \C $(\rvar \Or \pvar \c \rvar \Or \qvar)$
+
+$(\pvar \And \qvar \c \rvar)$;($(\prvar\c\qvar)$;$\prvar$) \C $(\pqvar \Or \pvar \c \pqvar \Or \rvar)$
+
+$(\pvar \And \pqvar \And \prvar \Iff \qvar)$;$\pqvar$,$\prvar$ \C $(\pvar \Or \rvar \c \qvar \Or \rvar)$
+
+$(\pvar \And \pqvar \And \prvar \Iff \qvar)$;$\pqvar$,$\prvar$ \C $(\rvar \Or \pvar \c \rvar \Or \qvar)$
+
+$(\pvar \And \pqvar \c \qvar)$;($(\prvar \Iff \pqvar)$;$\prvar$) \C $(\pvar \Or \rvar\c \qvar\Or \rvar)$
+
+$(\pvar \And \pqvar \c \qvar)$;($(\pqvar \Iff \prvar)$;$\prvar$) \C $(\pvar \Or \rvar\c \qvar\Or \rvar)$
+
+$(\qvar \Iff \pvar \And \pqvar \And \prvar )$;$\pqvar$,$\prvar$ \C $(\pvar \Or \rvar \c \qvar \Or \rvar)$
+
+$(\qvar \Iff \pvar \And \pqvar \And \prvar )$;$\pqvar$,$\prvar$ \C $(\rvar \Or \pvar \c \rvar \Or \qvar)$
+
+$(\qvar\Iff \pvar \And \pqvar)$;$\pqvar$ \C $((\pvar \And \rvar) \Or  \svar\c (\qvar \And \rvar)\Or\svar)$
+
+$(\pvar \And \pqvar \c \qvar)$;($(\prvar \Iff \pqvar)$;$\prvar$) \C $(\rvar \Or \pvar \c\rvar \Or  \qvar)$
+
+$(\pvar \And \pqvar \c \qvar)$;($(\pqvar \Iff \prvar)$;$\prvar$) \C $(\rvar \Or \pvar \c\rvar \Or  \qvar)$
+
+$(\pvar \And \pqvar\Iff \qvar )$;$\pqvar$ \C $((\pvar \And \rvar) \Or  \svar\c (\qvar \And \rvar)\Or\svar)$
+
+$(\qvar\Iff \pvar \And \pqvar)$;$\pqvar$ \C $(\svar \Or  (\pvar \And \rvar) \c \svar\Or(\qvar \And \rvar) )$
+
+$( \pvar \And \pqvar\Iff \qvar )$;$\pqvar$ \C $(\svar \Or  (\pvar \And \rvar) \c \svar\Or(\qvar \And \rvar) )$
+
+ \C $((\ppvar \Or \pqvar \Or \prvar)\And \pvar \Iff (\ppvar \And \pvar)\Or (\pqvar \And \pvar)\Or (\prvar \And \pvar))$
+
+ \C $((\ppvar \And \pvar)\Or (\pqvar \And \pvar)\Or (\prvar \And \pvar)\Iff (\ppvar \Or \pqvar\Or \prvar )\And \pvar )$
+
+$(\pqvar\And\prvar\c\qvar \Iff\pvar)$;$\pqvar$,($(\psvar \c \prvar)$;$\psvar$) \C $(\rvar \Or \pvar \c \rvar \Or \qvar)$
+
+$(\pqvar\And\prvar\c\qvar \Iff\pvar)$;($(\psvar \c \prvar)$;$\psvar$),$\pqvar$ \C $(\rvar \Or \pvar \c \rvar \Or \qvar)$
+
+$(\pvar \And \svar \c \qvar)$;($(\ppvar \And \pqvar \c \svar)$;$\ppvar$,$\pqvar$) \C $(\pvar \Or \rvar\c \qvar \Or \rvar)$
+
+$(\pvar \And \svar \c \qvar)$;($(\ppvar \And \pqvar \c \svar)$;$\ppvar$,$\pqvar$) \C $(\rvar \Or \pvar\c \rvar \Or \qvar)$
+
+$(\pvar \And \pqvar \And \prvar \c \qvar)$;$\pqvar$,($(\qpvar \c \prvar)$;$\qpvar$) \C $(\pvar \Or \rvar \c \qvar \Or \rvar)$
+
+$(\pvar \And \pqvar \And \prvar \c \qvar)$;($(\qpvar \c \prvar)$;$\qpvar$),$\pqvar$ \C $(\pvar \Or \rvar \c \qvar \Or \rvar)$
+
+$(\pvar \And \pqvar \And \prvar \c \qvar)$;$\pqvar$,($(\qpvar \c \prvar)$;$\qpvar$) \C $(\rvar \Or \pvar \c \rvar \Or \qvar)$
+
+$(\pvar \And \pqvar \And \prvar \c \qvar)$;($(\qpvar \c \prvar)$;$\qpvar$),$\pqvar$ \C $(\rvar \Or \pvar  \c \rvar \Or \qvar)$
+
+$(\pqvar\And\prvar\c\qvar \Iff\pvar)$;($(\qpvar \c \pqvar)$;$\qpvar$),($(\psvar \c \prvar)$;$\psvar$) \C $(\rvar \Or \pvar \c \rvar \Or \qvar)$
+
+
+Rules with And, Not, 
+
+ \C $(\pvar \And \Not \pvar \c \false)$
+
+$\Not \pvar$ \C $\Not(\pvar \And \qvar)$
+
+$\Not(\pvar \And \pvar)$ \C $\Not \pvar $
+
+ \C $(\Not(\pvar \And \pvar) \c \Not \pvar) $
+
+$\Not \pvar$ \C $(\pvar \And \qvar \c \false)$
+
+ \C $(\pvar \And \Not\qvar \c \pvar \Onr \qvar)$
+
+ \C $(\Not\pvar \And \qvar \c \pvar \Onr \qvar)$
+
+$(\pvar \And \Not\qvar)$ \C $(\pvar \Onr \qvar)$
+
+$(\Not\pvar \And \qvar)$ \C $(\pvar \Onr \qvar)$
+
+$(\qvar \And \Not \pvar)$ \C $(\pvar \c \false)$
+
+$(\Not \Not \pvar \And \qvar)$ \C $(\pvar \And \qvar)$
+
+$(\pvar \And \qvar)$ \C $(\Not \Not \pvar \And \qvar)$
+
+ \C $(\pvar \And \qvar \c \Not \Not \pvar \And \qvar)$
+
+ \C $(\Not \Not \pvar \And \qvar \c \pvar \And \qvar)$
+
+$\false$ H $\pvar$, $\qvar$ \C $\Not(\pvar \And \qvar)$
+
+$ (\Not \pvar \And  \Not \qvar)$ \C $(\pvar \Iff \qvar)$
+
+$(\pvar \And \qvar \c \false)$; $\qvar$ \C $\Not \pvar $
+
+$( \qvar \c \false)$ \C $(\pvar \c \pvar \And \Not \qvar )$
+
+ \C $(\Not(\pvar \And \false) \And \qvar \Iff \true \And \qvar)$
+
+$(\pvar\And\qvar\c\rvar)$;$\pvar$ \C $(\Not \rvar \c \Not \qvar)$
+
+   $(\pvar \Iff \qvar \And \Not \rvar)$ \C $(\rvar \c \Not \pvar)$
+
+$(\pvar \And \qvar \Iff \rvar)$;$\pvar$,$\Not\rvar$ \C $\Not \qvar$
+
+$(\rvar \Iff \pvar \And \qvar)$;$\pvar$,$\Not\rvar$ \C $\Not \qvar$
+
+$(\pvar \And \qvar \Iff \rvar)$;$\Not\rvar$,$\pvar$ \C $\Not \qvar$
+
+$(\rvar \Iff \pvar \And \qvar)$;$\Not\rvar$,$\pvar$ \C $\Not \qvar$
+
+$(\pvar \Iff \Not\qvar \And \rvar)$;$\rvar$ \C $(\Not\pvar \c\qvar )$
+
+$(\pvar \Iff \pqvar \And \Not\prvar)$ ; $\pvar$,$\prvar$  \C $\false$
+
+$(\pvar \Iff \pqvar \And \Not\prvar)$ ; $\prvar$,$\pvar$  \C $\false$
+
+$(\pqvar \And \Not\prvar \Iff \pvar)$ ; $\pvar$,$\prvar$  \C $\false$
+
+$(\pqvar \And \Not\prvar \Iff \pvar)$ ; $\prvar$,$\pvar$  \C $\false$
+
+$(\rvar \c \Not \qvar)$ \C $(\pvar \And \qvar \c \pvar \And \Not\rvar)$
+
+$(\pvar \c \qvar)$ \C $(\Not \qvar \And \rvar \c \Not \pvar \And \rvar)$
+
+$(\rvar \And \Not \qvar \c \Not \pvar)$ \C $(\rvar \And \pvar \c \qvar)$
+
+$(\pvar \Iff \qvar \And \rvar)$; $\rvar$ \C $(\Not \pvar \c \Not \qvar)$
+
+$(\pvar \Iff \qvar \And \rvar)$; $\rvar$ \C $(\Not \qvar \c \Not \pvar)$
+
+$(\pvar \Iff \qvar)$ \C $(\Not \pvar \And \rvar \c \Not \qvar \And \rvar)$
+
+$(\qvar \Iff \pvar)$ \C $(\Not \pvar \And \rvar \c \Not \qvar \And \rvar)$
+
+$(\pvar \Iff \qvar)$ \C $(\Not \pvar \And \rvar \Iff \Not \qvar \And \rvar)$
+
+$(\qvar \Iff \pvar)$ \C $(\Not \pvar \And \rvar \Iff \Not \qvar \And \rvar)$
+
+$(\pvar \And \qvar \c \false)$; ($(\svar \c \qvar)$; $\svar$) \C $\Not \pvar $
+
+$(\qvar \And \Not\pvar \c \rvar)$, $(\qvar \And \pvar \c \rvar)$ \C $(\qvar \c \rvar)$
+
+$(\qvar \And \pvar \c \rvar)$, $(\qvar \And \Not\pvar \c \rvar)$ \C $(\qvar \c \rvar)$
+
+$(\pqvar \c \pvar \Iff\qvar)$;$\pqvar$ \C $(\Not \pvar \And \rvar \c \Not \qvar\And \rvar )$
+
+$(\pqvar \c \qvar \Iff\pvar)$;$\pqvar$ \C $(\Not \pvar \And \rvar \c \Not \qvar\And \rvar )$
+
+$(\pvar \Iff \Not\qvar \And \rvar)$;($(\pqvar \c \rvar)$;$\pqvar$) \C $(\Not\pvar \c\qvar )$
+
+$(\pvar \Iff \pqvar \And \prvar \And \qvar)$;$\pqvar$,$\prvar$ \C $(\Not \pvar \c \Not \qvar)$
+
+$(\pvar \Iff \pqvar \And \prvar \And \qvar)$;$\pqvar$,$\prvar$ \C $(\Not \qvar \c \Not \pvar)$
+
+$(\qvar \Iff \svar)$ \C $(\Not(\pvar \And \qvar) \And \rvar \Iff \Not(\pvar \And \svar) \And \rvar)$
+
+$(\svar \Iff \qvar)$ \C $(\Not(\pvar \And \qvar) \And \rvar \Iff \Not(\pvar \And \svar) \And \rvar)$
+
+$(\pqvar \And \prvar \And \psvar \c \pvar \Iff \qvar)$;$\pqvar$,$\prvar$,$\psvar$ \C $(\Not\pvar \c \Not\qvar)$
+
+$(\pqvar \And \prvar \And \psvar \c \pvar \Iff \qvar)$;$\pqvar$,$\prvar$,$\psvar$ \C $(\Not\qvar \c \Not\pvar)$
+
+
+Rules with Or, Not, 
+
+ \C $(\pvar \Or \Not \pvar)$
+
+ \C $(\Not \pvar \Or \pvar)$
+
+$\Not(\pvar \Or \qvar)$ \C $\Not \pvar$
+
+$\Not(\pvar \Or \qvar)$ \C $\Not \qvar$
+
+$\Not\rvar$ \C $(\qvar \Or \rvar\Iff \qvar)$
+
+$\Not\rvar$ \C $(\rvar \Or \qvar\Iff \qvar)$
+
+$\pvar$ \C $(\Not \pvar \Or \qvar \c \qvar)$
+
+$\Not \pvar$ \C $(\pvar \Or \qvar \c \qvar)$
+
+$\pvar$ \C $(\qvar \Or \Not \pvar \c \qvar)$
+
+$\Not \pvar$ \C $(\qvar \Or \pvar \c \qvar)$
+
+$\qvar$ H $\Not\pvar$ \C $(\pvar \Or \qvar)$
+
+$\qvar$ H $\Not\pvar$ \C $(\qvar \Or \pvar)$
+
+$( \pvar \Or \qvar)$; $\Not \pvar$ \C $\qvar$
+
+$( \qvar \Or \pvar)$; $\Not \pvar$ \C $\qvar$
+
+$\Not\rvar$ \C $(\qvar \Iff \qvar \Or \rvar)$
+
+$\Not\rvar$ \C $(\qvar \Iff \rvar \Or \qvar)$
+
+$(\pvar \Or \qvar)$ \C $(\Not \pvar \c \qvar)$
+
+$(\qvar \Or \pvar)$ \C $(\Not \pvar \c \qvar)$
+
+$(\Not \pvar \c \qvar)$ \C $(\pvar \Or \qvar)$
+
+$\Not(\qvar \Or \pvar)$ \C $(\pvar \Iff \qvar)$
+
+$\Not(\pvar \Or \qvar)$ \C $(\pvar \Iff \qvar)$
+
+$(\Not \pvar \c \qvar)$  \C $(\pvar \Or \qvar)$
+
+$(\Not \pvar \c \qvar)$  \C $(\qvar \Or \pvar)$
+
+$\Not \pvar$,$\Not \qvar$ \C $\Not(\pvar \Or \qvar)$
+
+$\Not \qvar$,$\Not \pvar$ \C $\Not(\pvar \Or \qvar)$
+
+$(\pvar\Or\qvar\Or\rvar)$ \C $(\Not \pvar \c \qvar \Or \rvar)$
+
+$(\qvar\Or\pvar\Or\rvar)$ \C $(\Not \pvar \c \qvar \Or \rvar)$
+
+$(\rvar\Or\qvar\Or\pvar)$ \C $(\Not \pvar \c \qvar \Or \rvar)$
+
+$(\pvar \Or \qvar \Or\rvar)$;$\Not \pvar$ \C $(\qvar \Or \rvar)$
+
+$(\qvar \Or \pvar \Or\rvar)$;$\Not \pvar$ \C $(\qvar \Or \rvar)$
+
+$(\qvar \Or \rvar \Or\pvar)$;$\Not \pvar$ \C $(\qvar \Or \rvar)$
+
+$(\pvar \c \qvar)$,$(\Not\pvar \c \rvar)$ \C $(\qvar \Or \rvar)$
+
+$(\Not\pvar \c \qvar)$,$(\pvar \c \rvar)$ \C $(\qvar \Or \rvar)$
+
+$(\svar \c \qvar)$ H $\Not\pvar$ \C $(\svar \c \pvar \Or \qvar)$
+
+$(\svar \c \qvar)$ H $\Not\pvar$ \C $(\svar \c \qvar \Or \pvar)$
+
+$(\rvar \c \Not\qvar)$; $\rvar$ \C $( \pvar \Or \qvar \c \pvar)$
+
+$(\rvar \c \Not\qvar)$; $\rvar$ \C $( \qvar \Or \pvar \c \pvar)$
+
+$(\pvar \Or \qvar \Or\rvar)$;$\Not \pvar$,$\Not \qvar$ \C $\rvar$
+
+$(\pvar \Or \qvar \Or\rvar)$;$\Not \qvar$,$\Not \pvar$ \C $\rvar$
+
+$(\pvar \Or \rvar \Or\qvar)$;$\Not \pvar$,$\Not \qvar$ \C $\rvar$
+
+$(\pvar \Or \rvar \Or\qvar)$;$\Not \qvar$,$\Not \pvar$ \C $\rvar$
+
+$(\rvar \Or \pvar \Or\qvar)$;$\Not \pvar$,$\Not \qvar$ \C $\rvar$
+
+$(\rvar \Or \pvar \Or\qvar)$;$\Not \qvar$,$\Not \pvar$ \C $\rvar$
+
+$\Not \pvar$ \C $( \pvar \Or \qvar \Or \rvar \c \qvar \Or \rvar)$
+
+$\Not \qvar$ \C $( \pvar \Or \qvar \Or \rvar \c \pvar \Or \rvar)$
+
+$\Not \rvar$ \C $( \pvar \Or \qvar \Or \rvar \c \pvar \Or \qvar)$
+
+ \C $(\pvar \Or \Not(\qvar \Or \rvar) \Iff \pvar \Or \Not(\rvar \Or \qvar))$
+
+
+Rules with And, Or, Not, 
+
+ \C $(\Not \pvar \And (\pvar \Or \qvar) \c \qvar)$
+
+ \C $(\Not \pvar \And (\qvar \Or \pvar) \c \qvar)$
+
+$(\Not \pvar \And \Not \qvar)$ \C $\Not(\pvar \Or \qvar)$
+
+ \C $(\Not (\pvar \And \qvar) \c \Not \pvar \Or \Not \qvar)$
+
+ \C $((\Not \pvar \And \Not \qvar) \c \Not(\pvar \Or \qvar))$
+
+ \C $(\Not \pvar \And \qvar \Iff \Not(\pvar \Or \Not \qvar))$
+
+ \C $(\Not(\pvar \Or \Not \qvar) \Iff \Not \pvar \And \qvar)$
+
+$(\pvar \c \qvar \Or \rvar)$ \C $(\pvar \And \Not\qvar \c \rvar)$
+
+$(\pvar \c \qvar \Or \rvar)$ \C $(\pvar \And \Not\rvar \c \qvar)$
+
+$\Not \rvar$ \C $((\pvar \Or \rvar)\And \qvar \c \pvar \And \qvar)$
+
+$\Not \rvar$ \C $((\rvar \Or \pvar)\And \qvar \c \pvar \And \qvar)$
+
+ \C $((\pvar \Or \qvar \Or \rvar) \And \Not \pvar \c \qvar \Or \rvar)$
+
+ \C $((\pvar \Or \qvar \Or \rvar) \And \Not \qvar \c \pvar \Or \rvar)$
+
+ \C $((\pvar \Or \qvar \Or \rvar) \And \Not \rvar \c \pvar \Or \qvar)$
+
+$(\rvar \And ( \pvar \Or \qvar))$; $\Not \pvar$ \C $(\rvar \And \qvar)$
+
+$(\rvar \And ( \qvar \Or \pvar))$; $\Not \pvar$ \C $(\rvar \And \qvar)$
+
+$(\rvar \And ( \pvar \Or \qvar) \And \Not\pvar )$ \C $(\rvar \And \qvar)$
+
+ \C $(\rvar \And ( \pvar \Or \qvar) \And \Not\pvar  \c \rvar \And \qvar)$
+
+ \C $(\rvar \And ( \qvar \Or \pvar) \And \Not\pvar  \c \rvar \And \qvar)$
+
+$(\pvar \Onr \qvar)$ \C $((\pvar \And \Not\qvar) \Or (\Not\pvar \And \qvar))$
+
+$(\pvar \Onr \qvar)$ \C $((\Not\pvar \And \qvar) \Or (\pvar \And \Not\qvar))$
+
+ \C $((\pvar \Onr \qvar)\c (\pvar \And \Not\qvar) \Or (\Not\pvar \And \qvar))$
+
+ \C $((\pvar \Onr \qvar)\c (\Not\pvar \And \qvar) \Or (\pvar \And \Not\qvar))$
+
+$(\svar \c \Not \rvar)$;$\svar$ \C $((\pvar \Or \rvar)\And \qvar \c \pvar \And \qvar)$
+
+$(\svar \c \Not \rvar)$;$\svar$ \C $((\rvar \Or \pvar)\And \qvar \c \pvar \And \qvar)$
+
+$(\rvar \c  \svar)$;$\Not\svar$ \C $((\pvar \Or \rvar)\And \qvar \c \pvar \And \qvar)$
+
+$(\rvar \c  \svar)$;$\Not\svar$ \C $((\rvar \Or \pvar)\And \qvar \c \pvar \And \qvar)$
+
+ \C $(\Not (\pvar \And \qvar \And \rvar) \c \Not \pvar \Or \Not \qvar \Or \Not \rvar)$
+
+\C $(((\pvar \And \qvar) \Or \Not(\qvar \Or \rvar)) \And \qvar \Iff \pvar \And \qvar)$
+
+\C $(\pvar \And \qvar \Iff ((\pvar \And \qvar) \Or \Not(\qvar \Or \rvar)) \And \qvar)$
+
+\C $(((\pvar \And \rvar) \Or \Not(\qvar \Or \rvar)) \And \rvar \Iff \pvar \And \rvar)$
+
+\C $(\pvar \And \rvar \Iff ((\pvar \And \rvar) \Or \Not(\qvar \Or \rvar)) \And \rvar)$
+
+$(\pvar \c \qvar)$ \C $((\Not \qvar \And \rvar) \Or  \svar\c (\Not \pvar \And \rvar)\Or\svar)$
+
+$(\pvar \c \qvar)$ \C $(\svar \Or (\Not \qvar \And \rvar) \c \svar \Or (\Not \pvar \And \rvar))$
+
+
+Rules with 
+
+\C $\Not\ex \Nul$
+
+ \C $(x \ident x)$
+
+S \C $(a \ident x)$
+
+\C $\Not(\Nul = x)$
+
+\C $\Not(x = \Nul)$
+
+$(x = y)$ \C $\ex x$
+
+$(x = y)$ \C $\ex y$
+
+$\ex x$ \C $(x = x)$
+
+ \C $(x = y \c y = x)$
+
+$(y = x)$ \C $(x = y)$
+
+ \C $(\ex x \c x = x)$
+
+ \C $(x = y \c \ex x)$
+
+ \C $(x = y \c \ex y)$
+
+ \C $(x = y \c y = x)$
+
+$(y = x)$ \C $(x = y)$
+
+$(x \ne y)$ \C $\ex x$
+
+$(x \ne y)$ \C $\ex y$
+
+ \C $(x = y \c  x = y)$
+
+\C $(x \in y \c x = x)$
+
+\C $(x \in y \c y = y)$
+
+$(x \in y)$ \C $(x = x)$
+
+$(x \in y)$ \C $(y = y)$
+
+$(\Nul = x)$ \C $\false$
+
+$(x = \Nul)$ \C $\false$
+
+ \C $(x = y \Iff  y = x)$
+
+$(y = x)$ \C $(x \ident y)$
+
+$(x = y)$ \C $(x \ident y)$
+
+ \C $(x = y \c  x \ident y)$
+
+$(x \ne y)$ \C $\Not(x = y)$
+
+$(x \ne y)$ \C $\Not (x = y)$
+
+$(y = x)$ \C $(y= z \c x =z)$
+
+ \C $(x \ne y \c \Not(x = y))$
+
+$\Not(y = x)$ \C $\Not(x = y)$
+
+$(y = x)$ \C $(\pvar \c x = y)$
+
+$(y = x)$ \C $(\pvar \c x = y)$
+
+ \C $(z \ident y \c y \ident x)$
+
+$(y \ident x)$ \C $(x \ident y)$
+
+ \C $(y = x\And y = z \c z = x)$
+
+ \C $(x = y\And z = y \c x = z)$
+
+$(t = u)$, $\pbar u$ \C $\pbar t$
+
+$(u = t)$, $\pbar u$ \C $\pbar t$
+
+$\pbar u$, $(t = u)$ \C $\pbar t$
+
+$\pbar u$, $(u = t)$ \C $\pbar t$
+
+$\pbar u$ \C $(t = u \c \pbar t)$
+
+$\pbar u$ \C $(u = t \c \pbar t)$
+
+$(x = z)$, $(y = z)$ \C $(x = y)$
+
+$(y = z)$, $(x = z)$ \C $(x = y)$
+
+ \C $(x = y \c \ex x \And \ex y)$
+
+ \C $(x = y \And y = z \c z = x)$
+
+$(y = z)$ \C $(x = y \Iff x = z)$
+
+$(z = y)$ \C $(x = y \Iff x = z)$
+
+$(y = z)$ \C $(y = x \Iff z = x)$
+
+$(z = y)$ \C $(y = x \Iff z = x)$
+
+$\pbar u$, $(u = t)$ \C $\pbar t$
+
+$(t = u)$, $\pbar u$ \C $\pbar t$
+
+$(u = t)$, $\pbar u$ \C $\pbar t$
+
+$\pbar u$ \C $(t = u \c \pbar t)$
+
+$\pbar u$ \C $(u = t \c \pbar t)$
+
+ \C $(x = z \And y = z \c x = y)$
+
+ \C $(y = z \And x = z \c x = y)$
+
+$(\pvar \And x = y)$ \C $(y = x)$
+
+$\pbar y$ - $(y = z)$ \C $\pbar z$
+
+$(y = x)$ \C $(y\ident z \c x =z)$
+
+$(y = \an x \pbar x)$ \C $\pbar y$
+
+$(x = y)$, $(x \ne y)$ \C $\false$
+
+$(x \ne y)$, $(x = y)$ \C $\false$
+
+$(x \ne y)$ \C $(x = y \c \false)$
+
+$(x = y)$ \C $(x \ne y \c \false)$
+
+$(x = y)$ - $(y = z)$ \C $(x = z)$
+
+$(x = y)$ - $\pbar y$ \C $\pbar x$
+
+$\pbar y$ - $(y = z)$ \C $\pbar z$
+
+$\pbar u$,  $(t = u)$ \C $\pbar t$
+
+$(y = \an x \pbar x)$ \C $\pbar y$
+
+$(x \ne y)$, $(y = x)$ \C $\false$
+
+$(x = y)$ -  $\pbar y$ \C $\pbar x$
+
+$(\pbar u \And t = u)$ \C $\pbar t$
+
+$(\pbar u \And u = t)$ \C $\pbar t$
+
+$(t = u)$ \C $(\pbar u \c \pbar t)$
+
+$(u = t)$ \C $(\pbar u \c \pbar t)$
+
+$(x \ident y)$,$\ex x$ \C $(x = y)$
+
+$(x \ident y)$,$\ex y$ \C $(x = y)$
+
+$(t = u)$ \C $(\pbar u \c \pbar t)$
+
+$(u = t)$ \C $(\pbar u \c \pbar t)$
+
+$(u = v)$, $(w = u)$  \C $( v = w)$
+
+$(w = u)$, $(u = v)$  \C $( v = w)$
+
+$(u = v)$, $(w = u)$  \C $( w = v)$
+
+$(w = u)$, $(u = v)$  \C $( w = v)$
+
+$(x = y)$ , $(x \ne y)$ \C $\false$
+
+$(y = x)$ , $(x \ne y)$ \C $\false$
+
+$\ex x$, $(x \ident y)$ \C $(x = y)$
+
+$\ex y$, $(x \ident y)$ \C $(x = y)$
+
+$(x \ident y)$ \C $(\ex x \c x = y)$
+
+$(x \ident y)$ \C $(\ex y \c x = y)$
+
+ \C $(x \ne y \c \ex x \And \ex y )$
+
+$(x \ne y)$ \C $(\ex x \And \ex y )$
+
+ \C $(y = x \And \pbar x \c \pbar y)$
+
+ \C $(x = y \And \pbar x \c \pbar y)$
+
+ \C $(x = y \c \pbar x \Iff \pbar y)$
+
+ \C $(y = x \c \pbar x \Iff \pbar y)$
+
+$(t = u)$ \C $(\pbar t \Iff \pbar u)$
+
+$(u = t)$ \C $(\pbar t \Iff \pbar u)$
+
+ \C $(t = u \c \pbar t \Iff \pbar u)$
+
+ \C $(u = t \c \pbar t \Iff \pbar u)$
+
+$(t = u)$ \C $(\pbar t \Iff \pbar u)$
+
+$(u = t)$ \C $(\pbar t \Iff \pbar u)$
+
+ \C $(x \ne y \c \ex x \And x \ne y)$
+
+ \C $(x \ne y \c \ex y \And x \ne y)$
+
+$(y \ident z)$ \C $(x = y \Iff x = z)$
+
+$(z \ident y)$ \C $(x = y \Iff x = z)$
+
+$(y \ident z)$ \C $(y = x \Iff z = x)$
+
+$(z \ident y)$ \C $(y = x \Iff z = x)$
+
+$\pbar u$, $(u \ident t)$ \C $\pbar t$
+
+$(t \ident u)$, $\pbar u$ \C $\pbar t$
+
+$(u \ident t)$, $\pbar u$ \C $\pbar t$
+
+$\pbar u$ \C $(t \ident u \c \pbar t)$
+
+$\pbar u$ \C $(u \ident t \c \pbar t)$
+
+$(x \ident y \And \ex x)$ \C $(x = y)$
+
+$(x \ident y \And \ex y)$ \C $(x = y)$
+
+ \C $(x \ident y \And \ex x \c x = y)$
+
+ \C $(x \ident y \And \ex y \c x = y)$
+
+ \C $(y \ident z \And x = z \c x = y)$
+
+$(x = y)$, $(x \ident z)$ \C $(y = z)$
+
+$(x = y)$, $(x \ident z)$ \C $(z = y)$
+
+$(x \ident z)$, $(x = y)$ \C $(y = z)$
+
+$(x \ident z)$, $(x = y)$ \C $(z = y)$
+
+$(x \in z)$ \C $(x \ident y \c x = y)$
+
+$(y \in z)$ \C $(x \ident y \c x = y)$
+
+$(x \ident y)$ - $(y = z)$ \C $(x = z)$
+
+$(x = y)$ - $(y \ident z)$ \C $(x = z)$
+
+$(x \ident y)$ - $\pbar y$ \C $\pbar x$
+
+$\pbar y$ - $(y \ident z)$ \C $\pbar z$
+
+ \C $(y = x \c \ubar x \ident \ubar y)$
+
+ \C $(x = y \c \ubar x \ident \ubar y)$
+
+$(x = y)$ \C $(\vbar x \ident \vbar y)$
+
+$(y = x)$ \C $(\vbar x \ident \vbar y)$
+
+$\pbar u$,  $(t \ident u)$ \C $\pbar t$
+
+$\pvar$ \C $((\pvar \cond x) \ident x)$
+
+$(t \ident u)$ \C $(\pbar u \c \pbar t)$
+
+$(u \ident t)$ \C $(\pbar u \c \pbar t)$
+
+ \C $(x \ident y \And \ex x \Iff x = y)$
+
+ \C $(x = y \Iff x \ident y \And \ex x)$
+
+ \C $(x \ident y \And \ex y \Iff x = y)$
+
+ \C $(x = y \Iff x \ident y \And \ex y)$
+
+$(\pvar \c y = x)$; $\pvar$ \C $(x = y)$
+
+$(\pvar \c x = y)$; $\pvar$ \C $(y = x)$
+
+ \C $(x \ne y \c \ex x \And \Not(x = y))$
+
+ \C $(x \ne y \c \ex y \And \Not(x = y))$
+
+$(x \ne y)$ \C $(\ex x \And \Not(x = y))$
+
+$(x \ne y)$ \C $(\ex y \And \Not(x = y))$
+
+$(y \ident x)$ \C $(\pvar \c x \ident y)$
+
+ \C $(t \ident u \c \pbar t \Iff \pbar u)$
+
+ \C $(u \ident t \c \pbar t \Iff \pbar u)$
+
+$(t \ident u)$ \C $(\pbar t \Iff \pbar u)$
+
+$(u \ident t)$ \C $(\pbar t \Iff \pbar u)$
+
+$(\pbar a \c \ex a)$ U \C $\Not \pbar\Nul$
+
+$(\pvar \Iff y = x)$; $\pvar$ \C $(x = y)$
+
+$(x = y \Or \pvar)$; $(x \ne y)$ \C $\pvar$
+
+$(\pvar \Or x = y)$; $(x \ne y)$ \C $\pvar$
+
+$(x \ne y \Or \pvar)$; $(x = y)$ \C $\pvar$
+
+$(\pvar \Or x \ne y)$; $(x = y)$ \C $\pvar$
+
+$(x \ne y)$ \C $(x = y \Or \pvar \c \pvar)$
+
+$(x \ne y)$ \C $(\pvar \Or x = y \c \pvar)$
+
+$(x = y)$ \C $(x \ne y \Or \pvar \c \pvar)$
+
+$(x = y)$ \C $(\pvar \Or x \ne y \c \pvar)$
+
+ \C $(x = y\Or \pvar \Iff y = x \Or \pvar)$
+
+ \C $(x \ident y \c \ubar x \ident \ubar y)$
+
+ \C $(y \ident x \c \ubar x \ident \ubar y)$
+
+$(t \ident u)$ \C $(\ubar u \ident \ubar t)$
+
+$(u \ident t)$ \C $(\ubar u \ident \ubar t)$
+
+ \C $(\pvar \Or x = y \Iff \pvar \Or y = x)$
+
+ \C $(\pvar \And x = y \c \pvar \And y = x)$
+
+$\Not(x = y)$,$\ex x$, $\ex y$ \C $(x \ne y)$
+
+$(\pvar \c y = x)$; $\pvar$ \C $(x \ident y)$
+
+\C $(\pvar \And x \in y \c \pvar \And x = x)$
+
+\C $(\pvar \And x \in y \c \pvar \And y = y)$
+
+$(x = y \Or \pvar)$; $\Not(y = x)$ \C $\pvar$
+
+$(\pvar \Or x = y)$; $\Not(y = x)$ \C $\pvar$
+
+$(x \ident y \c \pvar)$ \C $(x = y \c \pvar)$
+
+ \C $(\pvar \And x = y \Iff \pvar \And y = x)$
+
+ \C $((\pvar \c x = y) \Iff (\pvar \c y = x))$
+
+$\ex x$, $\Not(x = y)$, $\ex y$ \C $(x \ne y)$
+
+$(\pvar \c x = y)$; $\pvar$ \C $(x \ident y) $
+
+$(\pvar \And x \in y)$ \C $(\pvar \And x = x)$
+
+$(\pvar \And x \in y)$ \C $(\pvar \And y = y)$
+
+$\ex x$, $\ex y$, $\Not (x = y)$ \C $(x \ne y)$
+
+$(\pvar \Iff y = x)$; $\pvar$ \C $(x \ident y)$
+
+ \C $(y = x \And \pbar x \c y = x \And \pbar y)$
+
+ \C $(x = y \And \pbar x \c x = y \And \pbar y)$
+
+$(t = u)$ \C $(\pvar \c \ubar u \ident \ubar t)$
+
+ \C $(x \ident z \And y \ident z \c x \ident y)$
+
+$(\pvar \Iff x = y)$; $\pvar$ \C $(x \ident y) $
+
+$(y  \ident \an x \pbar x)$,$\ex y$ \C $\pbar y$
+
+$\ex y$ \C $(y \ident \an x \pbar x \c \pbar y)$
+
+$(x = y \And \pvar)$ \C $(\pbar x \Iff \pbar y)$
+
+$(y = x \And \pvar)$ \C $(\pbar x \Iff \pbar y)$
+
+\C $(y = (\pvar \cond x) \Iff \pvar \And y = x)$
+
+\C $(y = (\pvar \cond x) \Iff \pvar \And x = y)$
+
+\C $(\pvar \And y = x \Iff y = (\pvar \cond x))$
+
+\C $(\pvar \And x = y \Iff y = (\pvar \cond x))$
+
+ \C $(x \ne y \c \ex x \And \ex y \And x \ne y)$
+
+$(x \ident y)$ - $(y \ident z)$ \C $(x \ident z)$
+
+$(u =  t)$ \C $(\pvar \c \ubar u \ident \ubar t)$
+
+ \C $(\pbar x \And x = y \Iff \pbar y \And x = y)$
+
+ \C $(\pbar x \And y = x \Iff \pbar y \And y = x)$
+
+$(\pvar \c u = t)$; $\pvar$,$\pbar u$ \C $\pbar t$
+
+$(\pvar \c t = u)$; $\pbar u$,$\pvar$ \C $\pbar t$
+
+$(\pvar \c u = t)$; $\pbar u$,$\pvar$ \C $\pbar t$
+
+$(y \ident \an x \pbar x)$ \C $(\ex y \c \pbar y)$
+
+ \C $(\pbar x \And x = y \Iff \pbar y \And x = y)$
+
+ \C $(\pbar x \And y = x \Iff \pbar y \And y = x)$
+
+$(\qvar \c x = y)$ ; $\qvar$ \C $(\rvar \c y = x)$
+
+ \C $(\ex x \And x \ident y \Iff \ex x \And x = y)$
+
+ \C $(\ex x \And x = y \Iff \ex x \And x \ident y)$
+
+$(\pvar \c t = u)$ - $\pvar$,$\pbar u$ \C $\pbar t$
+
+$(\pvar \c x \ne y)$;$\pvar$ \C $(x = y \c \false)$
+
+$(\pvar \c x = y)$;$\pvar$ \C $(x \ne y \c \false)$
+
+$(\pvar \c x = y)$;$\pvar$ \C $(\pbar x \c \pbar y)$
+
+$(\pvar \c y = x)$;$\pvar$ \C $(\pbar x \c \pbar y)$
+
+ \C $(x \ne y \c \ex x \And \ex y \And \Not(x = y))$
+
+$(x \ne y)$ \C $(\ex x \And \ex y \And \Not(x = y))$
+
+$(\pvar \And x \ne y)$ \C $(\pvar \And \Not(x = y))$
+
+$(t \ident u)$ \C $(\pvar \c \ubar u \ident \ubar t)$
+
+$(u \ident t)$ \C $(\pvar \c \ubar u \ident \ubar t)$
+
+$\pbar y$ \C $(y = x \Or \qvar \c \pbar x \Or \qvar)$
+
+$\pbar y$ \C $(x = y \Or \qvar \c \pbar x \Or \qvar)$
+
+$(x \ident y \And \pvar)$ \C $(\pbar x \Iff \pbar y)$
+
+$(y \ident x \And \pvar)$ \C $(\pbar x \Iff \pbar y)$
+
+$(\pvar\c t = u)$ ;$\pvar$ \C $(\pbar u \Iff \pbar t)$
+
+$(\pvar \c \pbar y)$; $\pvar$ \C $(x = y \c \pbar x )$
+
+$(\pvar \c \pbar y)$; $\pvar$ \C $(y = x \c \pbar x )$
+
+$\pbar y$ \C $(\qvar \Or y = x \c\qvar \Or  \pbar x )$
+
+$\pbar y$ \C $(\qvar \Or x = y \c\qvar \Or  \pbar x )$
+
+$(\pvar \c t = u)$ ; $\pvar$ \C $(\pbar u \c \pbar t)$
+
+$(\pvar \c u = t)$ ; $\pvar$ \C $(\pbar u \c \pbar t)$
+
+$(\pvar\c t = u)$ ;$\pvar$ \C $(\pbar u \Iff \pbar t)$
+
+$\Not(x = y)$, $(x \in u)$, $(y \in v)$ \C $(x \ne y)$
+
+$\Not(x = y)$, $(y \in u)$, $(x \in v)$ \C $(x \ne y)$
+
+$(x \in u)$, $\Not(x = y)$, $(y \in v)$ \C $(x \ne y)$
+
+$(y \in v)$, $\Not(x = y)$, $(x \in u)$ \C $(x \ne y)$
+
+$(x \in u)$, $(y \in v)$, $\Not(x = y)$ \C $(x \ne y)$
+
+$(y \in v)$, $(x \in u)$, $\Not(x = y)$ \C $(x \ne y)$
+
+$(t = u)$, $\pbar u$ \C $(\pvar \c \pvar \And \pbar t)$
+
+$\pbar u$, $(t = u)$ \C $(\pvar \c \pvar \And \pbar t)$
+
+$(\pvar \c u = t)$ ;$\pvar$ \C $(\pbar u \Iff \pbar t)$
+
+$\pbar x$ \C $(x = y \And \pvar \c \pbar y \And \pvar)$
+
+$\pbar x$ \C $(y = x \And \pvar \c \pbar y \And \pvar)$
+
+$(\pvar \c x = y)$ \C $(\pvar \And \qbar x \c \qbar y)$
+
+$(\pvar \c y = x)$ \C $(\pvar \And \qbar x \c \qbar y)$
+
+$(\pvar \c u = t)$ ;$\pvar$ \C $(\pbar u \Iff \pbar t)$
+
+$(\ex x \c x = y)$,$(\ex y \c \ex x )$ \C $(x \ident y)$
+
+$(\ex y \c \ex x )$,$(\ex x \c x = y)$ \C $(x \ident y)$
+
+$(\pvar \Iff t = u)$ ; $\pvar$ \C $(\pbar u \c \pbar t)$
+
+$(\pvar \Iff u = t)$ ; $\pvar$ \C $(\pbar u \c \pbar t)$
+
+$(\pvar \Iff t = u)$ ; $\pvar$ \C $(\pbar u \c \pbar t)$
+
+$(\pvar \Iff u = t)$ ; $\pvar$ \C $(\pbar u \c \pbar t)$
+
+$(x \ident (\pvar \cond y))$ ; $\pvar$ \C $(x \ident y)$
+
+$(x \ident (\pvar \cond y))$ ; $\pvar$ \C $(y \ident x)$
+
+$(\ex y \c x  = y)$,$(\ex x \c \ex y )$ \C $(x \ident y)$
+
+$(\ex x \c \ex y )$,$(\ex y \c x  = y)$ \C $(x \ident y)$
+
+$(\pvar \c t = u)$ ;$\pvar$ \C $(\ubar u \ident \ubar t)$
+
+$(\pvar \c u = t)$ ;$\pvar$ \C $(\ubar u \ident \ubar t)$
+
+$(x = y\Iff \pvar)$;$\pvar$ \C $(\ubar x \ident \ubar y)$
+
+$(y = x\Iff \pvar)$;$\pvar$ \C $(\ubar x \ident \ubar y)$
+
+\C $(\pvar \Or (x = y \And \pbar x)\c \pvar \Or \pbar y)$
+
+$(\pvar \Iff x = y)$;$\pvar$ \C $(\ubar x \ident \ubar y)$
+
+$(\pvar \Iff y = x)$;$\pvar$ \C $(\ubar x \ident \ubar y)$
+
+$(\pvar \And x \ne y)$ \C $(\pvar \And \ex x \And \ex y )$
+
+$(\pvar \c t \ident u)$ ; $\pvar$ \C $(\pbar u \c \pbar t)$
+
+$(\pvar \c u \ident t)$ ; $\pvar$ \C $(\pbar u \c \pbar t)$
+
+$(\pvar\c t \ident u)$ ;$\pvar$ \C $(\pbar u \Iff \pbar t)$
+
+ \C $(\pbar x \And x \ident y \Iff \pbar y \And x \ident y)$
+
+ \C $(\pbar x \And y \ident x \Iff \pbar y \And y \ident x)$
+
+$(\pvar \c u \ident t)$ ;$\pvar$ \C $(\pbar u \Iff \pbar t)$
+
+$(\pvar \And \qvar \c x = y)$; $\pvar$, $\qvar$ \C $(y = x)$
+
+$(x \ident y)$ \C $(\pvar \And z = x \Iff \pvar \And z = y)$
+
+$(y \ident x)$ \C $(\pvar \And z = x \Iff \pvar \And z = y)$
+
+$(\pvar \Iff t \ident u)$ ; $\pvar$ \C $(\pbar u \c \pbar t)$
+
+$(\pvar \Iff u \ident t)$ ; $\pvar$ \C $(\pbar u \c \pbar t)$
+
+$(\pvar \c y \ident x)$; $\pvar$ \C $(\vbar x \ident \vbar y)$
+
+$(\pvar \And x \ne y)$ \C $(\pvar \And \ex x \And \Not(x = y))$
+
+$(\pvar \And x \ne y)$ \C $(\pvar \And \ex y \And \Not(x = y))$
+
+$(\pvar \c x \ident y)$; $\pvar$ \C $(\vbar x \ident \vbar y) $
+
+$(\pvar \And x = y)$ \C $(\qvar \c \pvar \And y = x \And \qvar)$
+
+$(\pvar \c \pbar y)$ - $(\pvar \c y = z)$ \C $(\pvar \c \pbar z)$
+
+$(\ex x \c x \ident y)$,$(\ex y \c x \ident y)$ \C $(x \ident y)$
+
+$(\ex y \c x \ident y)$,$(\ex x \c x \ident y)$ \C $(x \ident y)$
+
+$(\pvar \c x = y)$ - $(\pvar \c \pbar y)$ \C $(\pvar \c \pbar x)$
+
+$(\pvar \c \pbar y)$ - $(\pvar \c y = z)$ \C $(\pvar \c \pbar z)$
+
+$(\pvar \c x = y)$ -  $(\pvar \c \pbar y)$ \C $(\pvar \c \pbar x)$
+
+$(\qvar \c x = y)$ \C $(\qvar \And \pbar x \c \qvar \And \pbar y)$
+
+$(\qvar \c y = x)$ \C $(\qvar \And \pbar x \c \qvar \And \pbar y)$
+
+ \C $(\pvar\And\pbar x\And\Not \pbar y \c \pvar \And \Not (x = y))$
+
+ \C $(\pvar\And\pbar x\And\Not \pbar y \c \pvar \And \Not (y = x))$
+
+$(\pvar \c x = y)$; $\pvar$ \C $(\qvar \c \ubar x \ident \ubar y) $
+
+$(\pvar \c y = x)$; $\pvar$ \C $(\qvar \c \ubar x \ident \ubar y) $
+
+$(\pvar \Iff x = y)$; $\pvar$ \C $(\qvar \c \ubar x \ident \ubar y)$
+
+$(\pvar \Iff y = x)$; $\pvar$ \C $(\qvar \c \ubar x \ident \ubar y)$
+
+$( y = x\Iff \pvar)$; $\pvar$ \C $(\qvar \c \ubar x \ident \ubar y)$
+
+$( x = y\Iff \pvar)$; $\pvar$ \C $(\qvar \c \ubar x \ident \ubar y)$
+
+$(\pvar \c x \ident y)$ - $(\pvar \c \pbar y)$ \C $(\pvar \c \pbar x)$
+
+$(\pvar \c \pbar y)$ - $(\pvar \c y \ident z)$ \C $(\pvar \c \pbar z)$
+
+ \C $((x = y \And \pvar) \Or \qvar \Iff (y = x \And \pvar) \Or \qvar)$
+
+$(\pvar \And \qvar \c x = y)$ ; $\pvar$, $\qvar$ \C $(\rvar \c y = x)$
+
+$(\pvar\And\qvar \c t = u)$ ; $\pvar$,$\qvar$ \C $(\pbar u \c \pbar t)$
+
+$(\pvar\And\qvar \c u = t)$ ; $\pvar$,$\qvar$ \C $(\pbar u \c \pbar t)$
+
+$(\pvar \And \qvar \c x = y)$; $\pvar$,$\qvar$ \C $(\pbar y \c \pbar x)$
+
+$(\pvar \And \qvar \c x = y)$; $\pvar$,$\qvar$ \C $(\pbar x \c \pbar y)$
+
+$(\pvar \And \qvar \c \pbar x)$; $\pvar$,$\qvar$ \C $(x = y \c \pbar y)$
+
+$(\pvar \And \qvar \c \pbar x)$; $\pvar$,$\qvar$ \C $(y = x \c \pbar y)$
+
+$(\pvar\And\qvar \c t = u)$ ;$\pvar$,$\qvar$ \C $(\pbar u \Iff \pbar t)$
+
+$(\pvar \c x = y \Iff \qvar)$;$\pvar$, $\qvar$ \C $(\pbar x \c \pbar y)$
+
+$(\pvar \c y = x \Iff \qvar)$;$\pvar$, $\qvar$ \C $(\pbar x \c \pbar y)$
+
+$(\pvar \c x = y \Iff \qvar)$;$\qvar$, $\pvar$ \C $(\pbar x \c \pbar y)$
+
+$(\pvar \c y = x \Iff \qvar)$;$\qvar$, $\pvar$ \C $(\pbar x \c \pbar y)$
+
+$(\pvar\And\qvar \c t = u)$ ;$\pvar$,$\qvar$ \C $(\pbar u \Iff \pbar t)$
+
+$(\pvar \And \qvar\c u = t)$ ;$\pvar$,$\qvar$ \C $(\pbar u \Iff \pbar t)$
+
+$(\pvar \And \qvar\c u = t)$ ;$\pvar$,$\qvar$ \C $(\pbar u \Iff \pbar t)$
+
+$(\pvar\And\qvar \c t = u)$ ;$\pvar$,$\qvar$ \C $(\ubar u \ident \ubar t)$
+
+$(\pvar \And x \ne y)$ \C $(\pvar \And \ex x \And \ex y \And \Not(x = y))$
+
+ \C $((x = y \And \pbar x) \Or \qvar \Iff (x = y \And \pbar y) \Or \qvar)$
+
+ \C $((x = y \And \pbar y) \Or \qvar \Iff (x = y \And \pbar x) \Or \qvar)$
+
+$(\pvar \And \qvar\c u = t)$ ;$\pvar$,$\qvar$ \C $(\ubar u \ident \ubar t)$
+
+$(\pvar\And\qvar \c t \ident u)$ ; $\pvar$,$\qvar$ \C $(\pbar u \c \pbar t)$
+
+$(\pvar\And\qvar \c u \ident t)$ ; $\pvar$,$\qvar$ \C $(\pbar u \c \pbar t)$
+
+$(\pvar\And\qvar \c t \ident u)$ ;$\pvar$,$\qvar$ \C $(\pbar u \Iff \pbar t)$
+
+ \C $(\pvar \And x = y \And y = z \c \pvar \And x = y \And y = z \And x = z)$
+
+$(\pvar \c x  = y)$ ! $(\ex x \c \pvar)$, $(\ex y \c \pvar)$ \C $(x \ident y)$
+
+$(\pvar \And \qvar\c u \ident t)$ ;$\pvar$,$\qvar$ \C $(\pbar u \Iff \pbar t)$
+
+$(\pvar \And \qvar \And \rvar \c x = y)$ ; $\pvar$,$\qvar$,$\rvar$ \C $(y = x)$
+
+ \C $((x \ident y \And \pvar) \Or \qvar \Iff (y \ident x \And \pvar) \Or \qvar)$
+
+$(x \ident y \c \pvar\Iff \qvar)$ \C $(x = y \And \pvar \Iff x = y \And \qvar )$
+
+$(x \ident y \c \pvar\Iff \qvar)$ \C $(y = x \And \pvar \Iff y = x \And \qvar )$
+
+$(\pvar \c x \ident y)$ ! $(\ex x \c \pvar)$, $(\ex y \c \pvar)$ \C $(x \ident y)$
+
+$(\pvar \And \qvar \c t \ident u)$ ;$\pvar$, $\qvar$ \C $(\ubar u \ident \ubar t)$
+
+$(\pvar \And \qvar \c u \ident t)$ ;$\pvar$, $\qvar$ \C $(\ubar u \ident \ubar t)$
+
+ \C $((x \ident y \And \pbar x) \Or \qvar \Iff (x \ident y \And \pbar y) \Or \qvar)$
+
+ \C $((x \ident y \And \pbar y) \Or \qvar \Iff (x \ident y \And \pbar x) \Or \qvar)$
+
+$(\pvar \And \qvar \c x = y)$;$\pvar$,$\qvar$ \C $(\rvar \c \ubar x \ident \ubar y)$
+
+ \C $(\Not(x = y \And \pbar x) \And \qvar \Iff \Not(x = y \And \pbar y) \And \qvar)$
+
+ \C $(\Not(x = y \And \pbar y) \And \qvar \Iff \Not(x = y \And \pbar x) \And \qvar)$
+
+$(\pvar\And\qvar \c t = u)$ ; $\qvar$ \C $(\pvar \And \pbar u \c \pvar \And \pbar t)$
+
+$(\pvar\And\qvar \c u = t)$ ; $\qvar$ \C $(\pvar \And \pbar u \c \pvar \And \pbar t)$
+
+$(\pvar \c x = y)$ ; ($(\pqvar \And \prvar \c \pvar)$ ; $\pqvar$, $\prvar$)  \C $(y = x)$
+
+$(\pvar\And\qvar \c t \ident u)$ ; $\qvar$ \C $(\pvar \And \pbar u \c \pvar \And \pbar t)$
+
+$(\pvar\And\qvar \c u \ident t)$ ; $\qvar$ \C $(\pvar \And \pbar u \c \pvar \And \pbar t)$
+
+$(\pvar\And\qvar \And \rvar \c t = u)$ ; $\pvar$,$\qvar$,$\rvar$ \C $(\pbar u \c \pbar t)$
+
+$(\pvar\And\qvar \And \rvar \c u = t)$ ; $\pvar$,$\qvar$,$\rvar$ \C $(\pbar u \c \pbar t)$
+
+$(\pvar\And\qvar\And\rvar \c t = u)$ ;$\pvar$,$\qvar$,$\rvar$ \C $(\ubar u \ident \ubar t)$
+
+$(\pvar \And \qvar\And\rvar\c u = t)$ ;$\pvar$,$\qvar$,$\rvar$ \C $(\ubar u \ident \ubar t)$
+
+$(\pvar \And\qvar\c x = y)$; $\pvar$,($(\pqvar \c\qvar)$;$\pqvar$) \C $(\pbar x \c \pbar y)$
+
+$(\pvar \And\qvar\c x = y)$; ($(\pqvar \c\qvar)$;$\pqvar$),$\pvar$ \C $(\pbar x \c \pbar y)$
+
+$(\pvar \And \qvar \And \rvar \c x = y)$ ; $\pvar$, $\qvar$,$\rvar$ \C $(\pbar x \c \pbar y)$
+
+$(\pvar \And \qvar \And \rvar \c x = y)$ ; $\pvar$, $\qvar$,$\rvar$ \C $(\pbar y \c \pbar x)$
+
+ \C $(\Not(x \ident y \And \pbar x) \And \qvar \Iff \Not(x \ident y \And \pbar y) \And \qvar)$
+
+ \C $(\Not(x \ident y \And \pbar y) \And \qvar \Iff \Not(x \ident y \And \pbar x) \And \qvar)$
+
+$(\pvar\And\qvar \And \rvar \c t \ident u)$ ; $\pvar$,$\qvar$,$\rvar$ \C $(\pbar u \c \pbar t)$
+
+$(\pvar\And\qvar \And \rvar \c u \ident t)$ ; $\pvar$,$\qvar$,$\rvar$ \C $(\pbar u \c \pbar t)$
+
+\C $(z = ((\pvar \cond x) \els (\qvar \cond y)) \Iff (\pvar \And z = x) \Or (\qvar \And z = y))$
+
+$(\pvar \And \qvar\And \rvar \c t \ident u)$ ;$\pvar$, $\qvar$,$\rvar$ \C $(\ubar u \ident \ubar t)$
+
+$(\pvar \And \qvar\And \rvar \c u \ident t)$ ;$\pvar$, $\qvar$,$\rvar$ \C $(\ubar u \ident \ubar t)$
+
+$(\pvar \c y = x)$;($(\prvar\Iff\pvar)$;($(\pqvar\c\prvar)$;$\pqvar$)) \C $(\ubar x \ident \ubar y)$
+
+$(\pvar \c y = x)$;($(\pvar\Iff\prvar)$;($(\pqvar\c\prvar)$;$\pqvar$)) \C $(\ubar x \ident \ubar y)$
+
+$(\pvar \c x = y)$;($(\prvar\Iff\pvar)$;($(\pqvar\c\prvar)$;$\pqvar$)) \C $(\ubar x \ident \ubar y)$
+
+$(\pvar \c x = y)$;($(\pvar\Iff\prvar)$;($(\pqvar\c\prvar)$;$\pqvar$)) \C $(\ubar x \ident \ubar y)$
+
+$(\pvar \And \qvar \And \rvar \And \svar \c x=y)$;$\pvar$,$\qvar$,$\rvar$,$\svar$ \C $(\ubar x \ident \ubar y)$
+
+$(\pvar \And \qvar \And \rvar \And \svar \c y=x)$;$\pvar$,$\qvar$,$\rvar$,$\svar$ \C $(\ubar x \ident \ubar y)$
+
+$(x \ident y \c \pvar \Iff \qvar)$ \C $((x \ident y \And \pvar)\Or \rvar \Iff (x \ident y \And \qvar)\Or \rvar)$
+
+$(y \ident x \c \pvar \Iff \qvar)$ \C $((x \ident y \And \pvar)\Or \rvar \Iff (x \ident y \And \qvar)\Or \rvar)$
+
+$(\pvar \And \qpvar \And \qqvar\And \qrvar\And \qsvar \And \spvar \And y = x\c \rvar)$; $\qpvar$,$\qqvar$,$\qrvar$,$\qsvar$,$\spvar$,$(x = y)$ \C $(\pvar \c \rvar)$
+
+$(\pvar \And \qpvar \And \qqvar\And \qrvar\And \qsvar \And y = x \And \sqvar\c \rvar)$; $\qpvar$,$\qqvar$,$\qrvar$,$\qsvar$,$(x = y)$,$\sqvar$ \C $(\pvar \c \rvar)$
+
+$(\pvar \And \qpvar \And \qqvar\And \qrvar\And y = x \And \spvar \And \sqvar\c \rvar)$; $\qpvar$,$\qqvar$,$\qrvar$,$(x = y)$,$\spvar$,$\sqvar$ \C $(\pvar \c \rvar)$
+
+$(\pvar \And \qpvar \And \qqvar\And y = x\And \qsvar \And \spvar \And \sqvar\c \rvar)$; $\qpvar$,$\qqvar$,$(x = y)$,$\qsvar$,$\spvar$,$\sqvar$ \C $(\pvar \c \rvar)$
+
+$(\pvar \And \qpvar \And y = x\And \qrvar\And \qsvar \And \spvar \And \sqvar\c \rvar)$; $\qpvar$,$(x = y)$,$\qrvar$,$\qsvar$,$\spvar$,$\sqvar$ \C $(\pvar \c \rvar)$
+
+$(\pvar \And y = x \And \qqvar\And \qrvar\And \qsvar \And \spvar \And \sqvar\c \rvar)$; $(x = y)$,$\qqvar$,$\qrvar$,$\qsvar$,$\spvar$,$\sqvar$ \C $(\pvar \c \rvar)$
+
+
+Rules with Each, 
+
+$\pbar a$ U \C $\Each x \pbar x$
+
+$\pbar a$ U \C $\Each x \pbar x$
+
+$\Each x \pbar x$,$\ex y$ \C $\pbar y$
+
+$\ex y$,$\Each x \pbar x$ \C $\pbar y$
+
+$\ex y$ \C $(\Each x \pbar x \c \pbar y)$
+
+$\Each x \pbar x$ \C $(\ex y \c \pbar y)$
+
+S \C $\Each x (\q~{1}~{0}x \Iff \pbar x)$
+
+$(\ex a \c \pbar a)$ U \C $\Each x \pbar x$
+
+S \C $\Each x (\w~{1}~{0}x \ident \ubar x)$
+
+ \C $(\Each x \pbar x \And \ex y \c \pbar y)$
+
+$\qbar a$ U \C $\Each x( \pbar x \c \qbar x)$
+
+$\pbarp ab $ U \C $\Each u \Each v \pbarp uv $
+
+S \C $\Each x,y (\q~{2}~{0}xy \Iff \pbarp xy)$
+
+$\Each x (x = y \Iff x = z)$ \C $(y \ident z)$
+
+$\Each x (x = y \Iff x = z)$ \C $(z \ident y)$
+
+$\Each x (y = x \Iff z = x)$ \C $(y \ident z)$
+
+$\Each x (y = x \Iff z = x)$ \C $(z \ident y)$
+
+ \C $\Each x (\pbar x \And \qbar x \c \qbar x)$
+
+$\Each x \i z \pbar x$; $(y \i z)$ \C $\pbar y$
+
+$\Each x \i z \pbar x$ \C $(y \i z \c \pbar y)$
+
+S \C $\Each x,y (\w~{2}~{0}xy \ident \wbarp xy)$
+
+$\Each x \in z \pbar x$; $(y \in z)$ \C $\pbar y$
+
+$\Each x \in z \pbar x$ \C $(y \in z \c \pbar y)$
+
+$\qvar$ \C $(\rvar \c \Each x (\pbar x \c \qvar))$
+
+$(y \in z)$ \C $(\Each x \in z \pbar x \c \pbar y)$
+
+$\Each x \pbar x $ \C $\Each x (\rbar x \c \pbar x)$
+
+$(\Each x \pbar x\c \qvar)$;($\pbar a$ U) \C $\qvar$
+
+$(\Each x \pbar x\c \qvar)$;($\pbar a$ U) \C $\qvar$
+
+$\qbarp ab$ U \C $\Each x,y (\pbarp xy \c \qbarp xy)$
+
+ \C $(y \in z \And \Each x \in z \pbar x \c \pbar y)$
+
+$(\Each x \pbar x\Iff \qvar)$;($\pbar a$ U) \C $\qvar$
+
+$(\qvar \Iff \Each x \pbar x)$;($\pbar a$ U) \C $\qvar$
+
+$\Each x,y \in A\pbarp xy$ \C $(u,v\in A \c \pbarp uv)$
+
+ \C $(\Each x \qbar x \c \Each x (\rbar x \c \qbar x)) $
+
+($\pbar a$ U), $\qvar$ \C $(\Each x \pbar x \And \qvar)$
+
+$\qvar$, ($\pbar a$ U) \C $(\Each x \pbar x \And \qvar)$
+
+$\Each x,y \in z\pbarp xy$; $(x,y \in z)$ \C $\pbarp xy$
+
+$(\Each x \pbar x \Iff \qvar)$;($\pbar a $ U) \C $\qvar$
+
+ \C $(\pvar \And \Each x (\pbar x \c \pbar x)\Iff \pvar)$
+
+$(\qvar \Iff \Each x \pbar x )$;($\pbar a $ U) \C $\qvar$
+
+ \C $(\pvar \Iff \pvar \And \Each x (\pbar x \c \pbar x))$
+
+($\qbar a$ H $\pbar a$) U \C $\Each x (\pbar x \c \qbar x)$
+
+$(\pbar a \Iff \qbar a)$ U \C $\Each x( \pbar x \c \qbar x)$
+
+$(\qbar a \Iff \pbar a)$ U \C $\Each x( \pbar x \c \qbar x)$
+
+$\Each x \in z \pbar x$; $(y \in z)$ \C $(\pvar \c \pbar y)$
+
+$(\qbar a \Iff \pbar a)$ U \C $\Each x(\pbar x \Iff \qbar x)$
+
+$(\pvar \And \Each x\pbar x)$ \C $\Each x(\pvar \And \pbar x)$
+
+$(\pbar a \c \qbar a)$ U $\Each x\pbar x$ \C $\Each x \qbar x$
+
+$\Each x \in A \pbar x$ \C $(x \in A \c x \in A \And \pbar x)$
+
+$(\pbar a \Iff\qbar a)$ U $\Each x\pbar x$ \C $\Each x \qbar x$
+
+$(\qbar a \Iff\pbar a)$ U $\Each x\pbar x$ \C $\Each x \qbar x$
+
+$(\Each x \pbar x\c \qvar)$;($\pbar a$ U) \C $(\pvar \c \qvar)$
+
+$\Each x(\pvar \And \pbar x)$ \C $(\pvar \And \Each x \pbar x)$
+
+$\pbar y$,$\ex y$ \C $(\Each x (\pbar x \c \qbar x) \c \qbar y)$
+
+$\ex y$,$\pbar y$ \C $(\Each x (\pbar x \c \qbar x) \c \qbar y)$
+
+ \C $(\Each x(\pvar \And \pbar x) \c \pvar \And \Each x\pbar x)$
+
+ \C $(\pvar \And \Each x \pbar x \c \Each x(\pvar \And \pbar x))$
+
+($(\pbar a \c \qbar a)$ U); $\Each x\pbar x$ \C $\Each x \qbar x$
+
+$(\Each x \Each y \pbarp xy \c \qvar)$;($\pbarp ab$ U) \C $\qvar$
+
+ \C $(\pvar\And\Each x \qbar x \Iff \Each x(\pvar \And \qbar x))$
+
+ \C $(\Each x(\pvar \And \qbar x)\Iff \pvar\And\Each x \qbar x )$
+
+$(\pbar a \c \qbar a)$ U \C $(\Each x \pbar x \c \Each x \qbar x)$
+
+$\Each x,y;((x,y) \in A) \pbarp xy$ \C $((u,v)\in A \c \pbarp uv)$
+
+$\Each x (\pbar x \c \qbar x)$ \C $(\ex y \And \pbar y \c \qbar y)$
+
+$\Each x,y \in z \pbarp xy$ \C $(x\in z \And y \in z \c \pbarp xy)$
+
+$\Each x,y \in z \pbarp xy$; $(y \in z)$ \C $(x\in z \c \pbarp xy)$
+
+$\Each x,y \in z \pbarp xy$; $(x \in z)$ \C $(y \in z\c \pbarp xy)$
+
+$(\Each x \Each y \pbarp xy \Iff \qvar)$;($\pbarp ab$ U) \C $\qvar$
+
+$(\qvar \Iff \Each x \Each y \pbarp xy)$;($\pbarp ab$ U) \C $\qvar$
+
+$(\pvar \c \Each x \in A \pbar x)$; $\pvar$,$(y \in A)$ \C $\pbar y$
+
+$(\pvar \c \Each x \in A \pbar x)$; $(y \in A)$,$\pvar$ \C $\pbar y$
+
+$\Each x \in A \qbar x$ \C $(y \in A \Or \rvar \c \qbar y \Or \rvar)$
+
+$\Each y\in A(\pbar y \c \qbar y)$;$(x \in A)$,$\pbar x$ \C $\qbar x$
+
+$\Each x,y \in z \pbarp xy$; $(x \in z)$ , $(y \in z)$ \C $\pbarp xy$
+
+$\Each x,y \in z \pbarp xy$; $(y \in z)$ , $(x \in z)$ \C $\pbarp xy$
+
+$(\qvar \Iff \Each x \in A \pbar x)$;$\qvar$,$(y \in A)$ \C $\pbar y$
+
+$(\qvar \Iff \Each x \in A \pbar x)$;$(y \in A)$,$\qvar$ \C $\pbar y$
+
+$\Each x \i A \pbar x$ \C $(x \i A \And \rvar \c \pbar x \And \rvar)$
+
+($\qbarp ab$ H $\pbarp ab$) U \C $\Each x,y (\pbarp xy \c \qbarp xy)$
+
+$\Each x \in A \qbar x$ \C $(\rvar \Or y \in A \c \rvar \Or \qbar y )$
+
+ \C $(\ex x \And \pbar x \And \Each y(\pbar y \c \qbar y) \c \qbar x)$
+
+$\Each y\in A(\pbar y \c \qbar y)$; $\pbar x$,$(x \in A)$ \C $\qbar x$
+
+$\Each x,y \in A\pbarp xy$ \C $(u,v\in A \c u,v \in A \And \pbarp uv)$
+
+$\Each x(\pbar x \c \qbar x)$ \C $(\Each x \pbar x \c \Each x \qbar x)$
+
+$\Each y \in A(\pbar y \c \qbar y)$;$(x \in A\And\pbar x)$ \C $\qbar x$
+
+$(\qbar a \c \rbar a)$ U \C $\Each x (\pbar x \And \qbar x \c \rbar x)$
+
+$\Each x \i z (\qbar x \c \pbar x)$; $(y \i z)$, $\qbar y$ \C $\pbar y$
+
+$\Each x \i z (\qbar x \c \pbar x)$; $\qbar y$, $(y \i z)$ \C $\pbar y$
+
+$\Each x \in A \pbar x$ \C $(x \in A \And \rvar \c \pbar x \And \rvar)$
+
+$(\qbar a \Iff \rbar a)$ U \C $(\Each x  \qbar x \Iff \Each x  \rbar x)$
+
+$\Each x,y \in A\pbarp xy$,$(u,v \in A)$ \C $(u,v \in A \And \pbarp uv)$
+
+$(u,v \in A)$,$\Each x,y \in A\pbarp xy$ \C $(u,v \in A \And \pbarp uv)$
+
+$(\pqvar \And \Each x \pbar x\c \qvar)$;($\pbar a$ U),$\pqvar$ \C $\qvar$
+
+$(\pqvar \And \Each x \pbar x\c \qvar)$;$\pqvar$,($\pbar a$ U) \C $\qvar$
+
+$\Each x (\pbar x \Iff \qbar x)$ \C $(\an x \pbar x \ident \an x \qbar x)$
+
+$\Each x(\pbar x \Iff \qbar x)$ \C $(\Each x \pbar x \Iff \Each x \qbar x)$
+
+$\Each x \in z (\pbar x \c \qbar x)$ \C $(y \in z \And \pbar y \c \qbar y)$
+
+$(x \in A)$,$\pbar x$ \C $(\Each y \in A (\pbar y \c \qbar y) \c  \qbar x)$
+
+$\pbar x$,$(x \in A)$ \C $(\Each y \in A (\pbar y \c \qbar y) \c  \qbar x)$
+
+$(\pqvar \And \Each x \pbar x\Iff \qvar)$;$\pqvar$,($\pbar a$ U) \C $\qvar$
+
+$(\pqvar \And \Each x \pbar x\Iff \qvar)$;($\pbar a$ U),$\pqvar$ \C $\qvar$
+
+$\Each x(\rbar x \c \pbar x \And \qbar x)$ \C $\Each x (\rbar x \c \pbar x)$
+
+$(\pqvar \And \Each x \pbar x\c \qvar)$;($\pbar a$ U) \C $(\pqvar \c \qvar)$
+
+$(\qvar \Iff \pqvar \And \Each x \pbar x)$;$\pqvar$,($\pbar a$ U) \C $\qvar$
+
+$(\qvar \Iff \pqvar \And \Each x \pbar x)$;($\pbar a$ U),$\pqvar$ \C $\qvar$
+
+$\Each x \Not\pbar x $ \C $(\Each x (\pbar x \Or \qbar x) \c \Each x \qbar x )$
+
+$\Each t \in A \Each u \in B \pbarp tu$;$(y \in B)$ \C $(x \in A \c \pbarp xy)$
+
+$\Each t \in A \Each u \in B \pbarp tu$;$(x \in A)$ \C $(y \in B \c \pbarp xy)$
+
+ \C $(\Each x (\rbar x \c \pbar x \And \qbar x)\c \Each x (\rbar x \c \pbar x))$
+
+$(\pvar \c \qvar \Iff \Each x,y \pbarp xy)$; $\pvar$,($\pbarp ab$ U) \C $\qvar $
+
+$(\pvar \c \qvar \Iff \Each x,y \pbarp xy)$; ($\pbarp ab$ U),$\pvar$ \C $\qvar $
+
+$\Each x (\pbar x \Iff \qbar x)$ \C $(A = \an x \pbar x \Iff A = \an x \qbar x)$
+
+$\Each x (\pbar x \Iff \qbar x)$ \C $(\an x \pbar x  = A \Iff\an x \qbar x = A)$
+
+$(\pvar \Iff \qvar \And \Each t \in A  \pbar t)$;$\pvar$,$(y \in A)$ \C $\pbar y$
+
+$(\pvar \Iff \qvar \And \Each t \in A  \pbar t)$;$(y \in A)$,$\pvar$ \C $\pbar y$
+
+$\pbarp xy$,$\ex x$,$\ex y$ \C $(\Each u,v (\pbarp uv \c \qbarp uv) \c \qbarp xy)$
+
+$\ex x$,$\pbarp xy$,$\ex y$ \C $(\Each u,v (\pbarp uv \c \qbarp uv) \c \qbarp xy)$
+
+$\ex x$,$\ex y$,$\pbarp xy$ \C $(\Each u,v (\pbarp uv \c \qbarp uv) \c \qbarp xy)$
+
+$\pbarp xy$,$\ex y$,$\ex x$ \C $(\Each u,v (\pbarp uv \c \qbarp uv) \c \qbarp xy)$
+
+$\ex y$,$\pbarp xy$,$\ex x$ \C $(\Each u,v (\pbarp uv \c \qbarp uv) \c \qbarp xy)$
+
+$\ex y$,$\ex x$,$\pbarp xy$ \C $(\Each u,v (\pbarp uv \c \qbarp uv) \c \qbarp xy)$
+
+$\Each x (\pbar x \c \qbar x)$; ($(\pbar a \c \ex a)$ U) \C $(\pbar x \c \qbar x)$
+
+$(\pvar \Iff \Each y \in z \qbar y)$;$(\rvar \And x \in z)$ \C $(\pvar \c\qbar x )$
+
+$\Each u,v (\pbarp uv \c \qbarp uv)$ \C $(\pbarp xy\And\ex x\And\ex y \c \qbarp xy)$
+
+$(\Each x(\pbar x \c \ex \ubar x)\c \qvar)$;($(\pbar a \c \ex\ubar a)$ U) \C $\qvar$
+
+$\Each x,y;((x,y)\in A) \pbarp xy$,$((u,v) \in A)$ \C $((u,v) \in A \And \pbarp uv)$
+
+$\Each u,v \in A(\pbarp uv \c \qbarp uv)$;$(x,y \in A \And \pbarp xy)$ \C $\qbarp xy$
+
+$\Each x ; \pbar x (\qbar x \Iff \rbar x)$ \C $\Each x ; \pbar x(\qbar x \c \rbar x)$
+
+$\Each x ; \pbar x (\rbar x \Iff \qbar x)$ \C $\Each x ; \pbar x(\qbar x \c \rbar x)$
+
+$(\pvar \Iff \prvar \And \Each x \in A \pbar x )$;$(y \in A)$ \C $(\pvar \c \pbar y)$
+
+$((u,v) \in A)$,$\Each x,y; ((x,y) \in A)\pbarp xy$ \C $((u,v) \in A \And \pbarp uv)$
+
+$(\pvar \Iff \Each y(\pbar y \c \qbar y))$; $\ex x$, $\pbar x$ \C $(\pvar \c\qbar x )$
+
+$(\Each x(\pbar x \c \ex \ubar x)\Iff \qvar)$;($(\pbar a \c \ex\ubar a)$ U) \C $\qvar$
+
+$(\qvar \Iff \Each x(\pbar x \c \ex \ubar x))$;($(\pbar a \c \ex\ubar a)$ U) \C $\qvar$
+
+$(\pbar a \And \qbar b \c \rbarp ab)$ U \C $\Each x ;\pbar x \Each y ;\qbar y \rbarp xy$
+
+$(\pbar a \Iff\qbar a)$ U $\Each x(\rbar x \c \pbar x)$ \C $\Each x(\rbar x \c  \qbar x)$
+
+$(\qbar a \Iff\pbar a)$ U $\Each x(\rbar x \c \pbar x)$ \C $\Each x(\rbar x \c  \qbar x)$
+
+$\Each t \in A \Each u \in B \pbarp tu$;$(\pvar \And y \in B)$ \C $(x \in A \c \pbarp xy)$
+
+$\Each t \in A \Each u \in B \pbarp tu$;$(\pvar \And x \in A)$ \C $(y \in B \c \pbarp xy)$
+
+$\Each y\in A(\pbar y \And \rbar y\c \qbar y)$;$(x \in A)$,$\pbar x$,$\rbar x$ \C $\qbar x$
+
+ \C $(\Each x(\pbar x \c \qbar x \Or \rbar x) \c \Each x (\pbar x \c \rbar x \Or \qbar x))$
+
+$\Each y\in A(\pbar y \And \rbar y\c \qbar y)$; $\pbar x$,$(x \in A)$,$\rbar x$ \C $\qbar x$
+
+$\Each y\in A(\pbar y \And \rbar y\c \qbar y)$; $\pbar x$,$\rbar x$,$(x \in A)$ \C $\qbar x$
+
+$(\qbar a \c \rbar a)$ U \C $(\Each x (\pbar x \c \qbar x) \c \Each x (\pbar x \c \rbar x))$
+
+$(\pvar \Iff \Each y\in z \qbar y)$ \C $(\pvar \And \rvar \And x \in z\c\qbar x \And \rvar)$
+
+$\Each x;\pbar x(\qbar x\c\rbar x)$ \C $(\Each x; \pbar x \qbar x \c\Each x;\pbar x \rbar x)$
+
+$(\pbar a \And \qbar a\c\rbar a)$ U \C $(\Each x; \pbar x \qbar x \c\Each x;\pbar x \rbar x)$
+
+$(\rbar a \Iff \qbar a)$ U \C $(\Each x (\pbar x \c \qbar x) \c \Each x (\pbar x \c \rbar x))$
+
+$(\qbar a \Iff \rbar a)$ U \C $(\Each x (\pbar x \c \qbar x) \c \Each x (\pbar x \c \rbar x))$
+
+$(\pqvar \And \Each x \pbar x\c \qvar)$;($\pbar a$ U),($(\prvar\c\pqvar)$;$\prvar$) \C $\qvar$
+
+$(\pqvar \And \Each x \pbar x\c \qvar)$;($(\prvar\c\pqvar)$;$\prvar$),($\pbar a$ U) \C $\qvar$
+
+$(\pqvar \And \prvar \And \Each x \pbar x\c \qvar)$;$\pqvar$,$\prvar$,($\pbar a$ U) \C $\qvar$
+
+$(\pqvar \And \prvar \And \Each x \pbar x\c \qvar)$;$\pqvar$,($\pbar a$ U),$\prvar$ \C $\qvar$
+
+$(\pqvar \And \prvar \And \Each x \pbar x\c \qvar)$;($\pbar a$ U),$\prvar$,$\pqvar$ \C $\qvar$
+
+$(\qvar \Iff\pqvar \And \prvar\And \Each x\pbar x)$;$\pqvar$,$\prvar$,($\pbar a$ U) \C $\qvar$
+
+$(\qvar \Iff\pqvar \And \prvar\And \Each x\pbar x)$;$\pqvar$,($\pbar a$ U),$\prvar$ \C $\qvar$
+
+$(\qvar \Iff\pqvar \And \prvar\And \Each x\pbar x)$;($\pbar a$ U),$\pqvar$,$\prvar$ \C $\qvar$
+
+$(\pqvar \And \prvar \And \Each x\pbar x\Iff\qvar)$;$\pqvar$,$\prvar$,($\pbar a$ U) \C $\qvar$
+
+$(\pqvar \And \prvar \And \Each x\pbar x\Iff\qvar)$;$\pqvar$,($\pbar a$ U),$\prvar$ \C $\qvar$
+
+$(\pqvar \And \prvar \And \Each x\pbar x\Iff\qvar)$;($\pbar a$ U),$\pqvar$,$\prvar$ \C $\qvar$
+
+$(\pqvar \And \prvar \c \Each x \pbar x\Iff \qvar)$;$\pqvar$,$\prvar$,($\pbar a$ U) \C $\qvar$
+
+$(\pqvar \And \prvar \c \Each x \pbar x\Iff \qvar)$;$\prvar$,($\pbar a$ U),$\prvar$ \C $\qvar$
+
+$(\pqvar \And \prvar \c \Each x \pbar x\Iff \qvar)$;($\pbar a$ U),$\prvar$,$\pqvar$ \C $\qvar$
+
+$(\pqvar \And \prvar \c \qvar \Iff\Each x \pbar x)$;$\pqvar$,$\prvar$,($\pbar a$ U) \C $\qvar$
+
+$(\pqvar \And \prvar \c \qvar \Iff\Each x \pbar x)$;$\prvar$,($\pbar a$ U),$\prvar$ \C $\qvar$
+
+$(\pqvar \And \prvar \c \qvar \Iff\Each x \pbar x)$;($\pbar a$ U),$\prvar$,$\pqvar$ \C $\qvar$
+
+$(\pvar \And \Each x \pbar x\Iff \qvar)$;($(\rvar \c \pvar)$;$\rvar$),($\pbar a$ U) \C $\qvar$
+
+$(\pvar \And \Each x \pbar x\Iff \qvar)$;($\pbar a$ U),($(\rvar \c \pvar)$;$\rvar$) \C $\qvar$
+
+$(\qvar \Iff \pvar \And \Each x \pbar x)$;($(\rvar \c \pvar)$;$\rvar$),($\pbar a$ U) \C $\qvar$
+
+$(\qvar \Iff \pvar \And \Each x \pbar x)$;($\pbar a$ U),($(\rvar \c \pvar)$;$\rvar$) \C $\qvar$
+
+$(\qbar a \Iff \rbar a)$ U \C $(\Each x (\pbar x \c \qbar x) \Iff \Each x (\pbar x \c \rbar x))$
+
+$(\qvar \Iff \pvar \And\Each x \qbar x \And \svar)$;($\qbar a$ U),$\svar$ \C $(\pvar \c \qvar )$
+
+$(\qvar \Iff \pvar \And\Each x \qbar x \And \svar)$;$\svar$,($\qbar a$ U) \C $(\pvar \c \qvar )$
+
+$(\pqvar \And \prvar \And \Each x \pbar x\c \qvar)$;$\prvar$,($\pbar a$ U) \C $(\pqvar \c\qvar)$
+
+$(\pvar \And \Each x \pbar x\Iff \qvar)$;($(\pvar \Iff \rvar)$;$\rvar$),($\pbar a$ U) \C $\qvar$
+
+$(\pvar \And \Each x \pbar x\Iff \qvar)$;($(\rvar \Iff \pvar)$;$\rvar$),($\pbar a$ U) \C $\qvar$
+
+$(\pvar \And \Each x \pbar x\Iff \qvar)$;($\pbar a$ U),($(\rvar \Iff \pvar)$;$\rvar$) \C $\qvar$
+
+$(\pvar \And \Each x \pbar x\Iff \qvar)$;($\pbar a$ U),($(\pvar \Iff \rvar)$;$\rvar$) \C $\qvar$
+
+$\Each x(\qbar x \c \rbar x)$ \C $(\Each x (\pbar x \c \qbar x) \c \Each x (\pbar x \c \rbar x))$
+
+$(\pqvar \And \prvar \And \Each x \pbar x\c \qvar)$;($\pbar a$ U),$\prvar$ \C $(\pqvar \c \qvar)$
+
+$(\qvar \Iff \pvar \And \Each x \pbar x)$;($(\pvar \Iff \rvar)$;$\rvar$),($\pbar a$ U) \C $\qvar$
+
+$(\qvar \Iff \pvar \And \Each x \pbar x)$;($(\rvar \Iff \pvar)$;$\rvar$),($\pbar a$ U) \C $\qvar$
+
+$(\qvar \Iff \pvar \And \Each x \pbar x)$;($\pbar a$ U),($(\rvar \Iff \pvar)$;$\rvar$) \C $\qvar$
+
+$(\qvar \Iff \pvar \And \Each x \pbar x)$;($\pbar a$ U),($(\pvar \Iff \rvar)$;$\rvar$) \C $\qvar$
+
+$(\pvar \Iff \Each y(\pbar y \c \qbar y))$;$(\rvar \And \ex x \And \pbar x)$ \C $(\pvar \c\qbar x )$
+
+$\Each x (\pbar x \c \rbar x\Iff \qbar x)$;($(\pbar a \c \ex a)$ U),$\pbar x$,$\rbar x$ \C $\qbar x$
+
+$\Each x (\pbar x \c \rbar x\Iff \qbar x)$;($(\pbar a \c \ex a)$ U),$\rbar x$,$\pbar x$ \C $\qbar x$
+
+$\Each x (\pbar x \c \rbar x\Iff \qbar x)$;$\rbar x$,$\pbar x$,($(\pbar a \c \ex a)$ U) \C $\qbar x$
+
+$\Each x (\pbar x \c \rbar x\Iff \qbar x)$;$\pbar x$,$\rbar x$,($(\pbar a \c \ex a)$ U) \C $\qbar x$
+
+$(\pvar \And \Each x (\pbar x \c \qbar x) \c \qvar)$;$\pvar$,($(\pbar a \Iff \qbar a)$ U) \C $\qvar$
+
+$(\pvar \And \Each x (\pbar x \c \qbar x) \c \qvar)$;$\pvar$,($(\qbar a \Iff \pbar a)$ U) \C $\qvar$
+
+$(\pqvar \And \prvar \And \Each x,y \pbarp xy\c \qvar)$;($\pbarp ab$ U),$\pqvar$,$\prvar$ \C $\qvar$
+
+$(\pqvar \And \prvar \And \Each x,y \pbarp xy\c \qvar)$;$\prvar$,($\pbarp ab$ U),$\pqvar$ \C $\qvar$
+
+$(\pqvar \And \prvar \And \Each x,y \pbarp xy\c \qvar)$;$\pqvar$,$\prvar$,($\pbarp ab$ U) \C $\qvar$
+
+$(\pbar a \c \qbar a)$,$(\qbar a \c \ex a)$ U \C $(\Each x (\pbar x \c \qbar x) \And \Not\pbar \Nul)$
+
+$\Each x (\pbar x \c \rbar x\Iff \qbar x)$;$\rbar x$, ($(\pbar a \c \ex a)$ U),$\pbar x$ \C $\qbar x$
+
+$\Each x (\pbar x \c \rbar x\Iff \qbar x)$;$\pbar x$, ($(\pbar a \c \ex a)$ U),$\rbar x$ \C $\qbar x$
+
+$(\pvar \And \Each x (\pbar x \c \qbar x) \c \qvar)$; ($(\pbar a \Iff \qbar a)$ U),$\pvar$ \C $\qvar$
+
+$(\pvar \And \Each x (\pbar x \c \qbar x) \c \qvar)$; ($(\qbar a \Iff \pbar a)$ U),$\pvar$ \C $\qvar$
+
+$(\qbar a \c \ex a)$, $(\pbar a \c \qbar a)$ U \C $(\Each x (\pbar x \c \qbar x) \And \Not\pbar \Nul)$
+
+$((\pbar a \c \qbar a)\And(\qbar a \c \ex a))$ U \C $(\Each x (\pbar x \c \qbar x) \And \Not\pbar \Nul)$
+
+$\Each x (\pbar x \And \rbar x\c \qbar x)$;$\rbar x$, ($(\pbar a \c \ex a)$ U) \C $(\pbar x \c \qbar x)$
+
+$\Each x (\pbar x \And \rbar x\c \qbar x)$; ($(\pbar a \c \ex a)$ U),$\rbar x$ \C $(\pbar x \c \qbar x)$
+
+$\Each x (\pbar x \c \qbar x\Iff \rbar x)$; ($(\pbar a \c \ex a)$ U),$\rbar x$ \C $(\pbar x \c \qbar x)$
+
+$\Each x (\pbar x \c \qbar x\Iff \rbar x)$;$\rbar x$, ($(\pbar a \c \ex a)$ U) \C $(\pbar x \c \qbar x)$
+
+$\Each x (\pbar x \c \rbar x\Iff \qbar x)$; ($(\pbar a \c \ex a)$ U),$\rbar x$ \C $(\pbar x \c \qbar x)$
+
+$\Each x (\pbar x \c \rbar x\Iff \qbar x)$;$\rbar x$, ($(\pbar a \c \ex a)$ U) \C $(\pbar x \c \qbar x)$
+
+$(\pbar a \c \qbar a \Iff \rbar a)$ U \C $(\Each x(\pbar x \c \qbar x) \Iff \Each x (\pbar x \c \rbar x))$
+
+$(\qbar a \c \ex a )$ U $\Each x (\pbar x \And \qbar x \c \rbar x)$ \C $(\pbar x \And \qbar x \c \rbar x)$
+
+$(\pvar \Iff \Each y(\pbar y \c \qbar y))$;$\ex x$, $\pbar x$ \C $(\pvar \And \rvar \c \qbar x \And \rvar)$
+
+$(\qbar a \Iff \rbar a \And \pbar a)$ U \C $(\Each x (\pbar x \c \qbar x) \c \Each x (\pbar x \c \rbar x))$
+
+$(\pvar \And \Each x \pbar x \And \Each x \qbar x \c \qvar)$;$\pvar$,($\pbar a$ U),($\qbar b$ U) \C $\qvar$
+
+$(\pvar \And \Each x \pbar x \And \Each x \qbar x \c \qvar)$;($\pbar a$ U),$\pvar$,($\qbar b$ U) \C $\qvar$
+
+$(\pvar \And \Each x \pbar x \And \Each x \qbar x \c \qvar)$;($\pbar a$ U),($\qbar b$ U),$\pvar$ \C $\qvar$
+
+$\Each u,v (\pbarp uv \And \rbarp uv\c \qbarp uv)$; $\ex x$,$\ex y$,$\rbarp xy$ \C $(\pbarp xy \c \qbarp xy)$
+
+$\Each u,v (\pbarp uv \And \rbarp uv\c \qbarp uv)$; $\ex x$,$\rbarp xy$,$\ex y$ \C $(\pbarp xy \c \qbarp xy)$
+
+$\Each u,v (\pbarp uv \And \rbarp uv\c \qbarp uv)$; $\rbarp xy$,$\ex x$,$\ex y$ \C $(\pbarp xy \c \qbarp xy)$
+
+$\Each u,v (\pbarp uv \And \rbarp uv\c \qbarp uv)$; $\ex y$,$\ex x$,$\rbarp xy$ \C $(\pbarp xy \c \qbarp xy)$
+
+$\Each u,v (\pbarp uv \And \rbarp uv\c \qbarp uv)$; $\ex y$,$\rbarp xy$,$\ex x$ \C $(\pbarp xy \c \qbarp xy)$
+
+$\Each u,v (\pbarp uv \And \rbarp uv\c \qbarp uv)$; $\rbarp xy$,$\ex y$,$\ex x$ \C $(\pbarp xy \c \qbarp xy)$
+
+$(\pvar \Iff \Each y(\pbar y \c \qbar y))$ \C $(\pvar \And \rvar \And \ex x \And \pbar x\c\qbar x \And \rvar)$
+
+$(\qvar\And\Each x(\pbar x \c\qbar x)\And \Not\pbar\Nul\c\rvar)$; $\qvar$,($ (\pbar a \c \qbar a)$ U) \C $\rvar$
+
+$(\qvar\And\Each x(\pbar x \c\qbar x)\And \Not\pbar\Nul\c\rvar)$;($ (\pbar a \c \qbar a)$ U) , $\qvar$ \C $\rvar$
+
+$(\pvar \And \qvar \And \Each x \pbar x \c \rvar)$;($\pbar a$ U),($(\pqvar \c \qvar)$;$\pqvar$),$\pvar$ \C $\rvar$
+
+$(\pvar \And \qvar \And \Each x \pbar x \c \rvar)$;($\pbar a$ U),$\pvar$,($(\pqvar \c \qvar)$;$\pqvar$) \C $\rvar$
+
+$(\pvar \And \qvar \And \Each x \pbar x \c \rvar)$;$\pvar$,($\pbar a$ U),($(\pqvar \c \qvar)$;$\pqvar$) \C $\rvar$
+
+$(\pvar \And \qvar \And \Each x \pbar x \c \rvar)$;($(\pqvar \c \qvar)$;$\pqvar$),($\pbar a$ U),$\pvar$ \C $\rvar$
+
+$(\pvar \And \qvar \And \Each x \pbar x \c \rvar)$;($(\pqvar \c \qvar)$;$\pqvar$),$\pvar$,($\pbar a$ U) \C $\rvar$
+
+$(\pvar \And \qvar \And \Each x \pbar x \c \rvar)$;$\pvar$,($(\pqvar \c \qvar)$;$\pqvar$),($\pbar a$ U) \C $\rvar$
+
+$(\qvar \Iff\pvar \And \prvar\And \Each x\pbar x)$;($\pbar a$ U),$\prvar$,($(\pqvar \c \pvar)$;$\pqvar$) \C $\qvar$
+
+$(\qvar \Iff\pvar \And \prvar\And \Each x\pbar x)$;($\pbar a$ U),($(\pqvar \c \pvar)$;$\pqvar$),$\prvar$ \C $\qvar$
+
+$(\qvar \Iff\pvar \And \prvar\And \Each x\pbar x)$;$\prvar$,($\pbar a$ U),($(\pqvar \c \pvar)$;$\pqvar$) \C $\qvar$
+
+$(\qvar \Iff\pvar \And \prvar\And \Each x\pbar x)$;$\prvar$,($(\pqvar \c \pvar)$;$\pqvar$),($\pbar a$ U) \C $\qvar$
+
+$(\qvar \Iff\pvar \And \prvar\And \Each x\pbar x)$;($(\pqvar \c \pvar)$;$\pqvar$),($\pbar a$ U),$\prvar$ \C $\qvar$
+
+$(\qvar \Iff\pvar \And \prvar\And \Each x\pbar x)$;($(\pqvar \c \pvar)$;$\pqvar$),$\prvar$,($\pbar a$ U) \C $\qvar$
+
+$\Each x (\rbar x \c \Not\pbar x )$ \C $(\Each x (\rbar x \c \pbar x \Or \qbar x) \c \Each x (\rbar x \c \qbar x)) $
+
+$(\pvar \And \qvar \And \Each x \pbar x \c \rvar)$;$\pvar$,($(\pqvar \Iff \qvar)$;$\pqvar$),($\pbar a$ U) \C $\rvar$
+
+$(\pvar \And \qvar \And \Each x \pbar x \c \rvar)$;($(\pqvar \Iff \qvar)$;$\pqvar$),$\pvar$,($\pbar a$ U) \C $\rvar$
+
+$(\pvar \And \qvar \And \Each x \pbar x \c \rvar)$;($(\pqvar \Iff \qvar)$;$\pqvar$),($\pbar a$ U),$\pvar$ \C $\rvar$
+
+$(\pvar \And \qvar \And \Each x \pbar x \c \rvar)$;($\pbar a$ U),$\pvar$,($(\pqvar \Iff \qvar)$;$\pqvar$) \C $\rvar$
+
+$(\pvar \And \qvar \And \Each x \pbar x \c \rvar)$;($\pbar a$ U),($(\pqvar \Iff \qvar)$;$\pqvar$),$\pvar$ \C $\rvar$
+
+$(\pvar \And \qvar \And \Each x \pbar x \c \rvar)$;$\pvar$,($\pbar a$ U),($(\pqvar \Iff \qvar)$;$\pqvar$) \C $\rvar$
+
+$(\qvar \Iff \rvar \And \Each x \pbar x)$;($\pbar a$ U),($(\pqvar \And \prvar \c\rvar)$;$\pqvar$,$\prvar$) \C $\qvar$
+
+$(\qvar \Iff \rvar \And \Each x \pbar x)$;($(\pqvar \And \prvar \c\rvar)$;$\pqvar$,$\prvar$),($\pbar a$ U) \C $\qvar$
+
+$(\qvar \Iff \pvar \And\Each x \qbar x \And \svar)$;($(\rvar \c \svar)$; $\rvar$ ),($\qbar a$ U) \C $(\pvar \c \qvar )$
+
+$(\qvar \Iff \pvar \And\Each x \qbar x \And \svar)$;($\qbar a$ U),($(\rvar \c \svar)$; $\rvar$ ) \C $(\pvar \c \qvar )$
+
+$(\pvar \And \Each x ;\pbar x \Each y ;\qbar y \rbarp xy\c \qvar)$;($(\pbar a \And \qbar b \c \rbarp ab)$ U),$\pvar$ \C $\qvar$
+
+$\Each u,v (\pbarp uv \And \rbarp uv\c \qbarp uv)$ \C $(\pbarp xy\And \rbarp xy \And\ex x\And\ex y \c \rbarp xy \And \qbarp xy)$
+
+$(\pvar \And \Each x ;\pbar x \Each y ;\qbar y \rbarp xy\c \qvar)$; $\pvar$,($(\pbar a \And \qbar b \c \rbarp ab)$ U) \C $\qvar$
+
+$(\q~{1}~{01}a \c \q~{1}~{02}a)$ U \C $(\Each x (\pbar x \c \rbar x \Or \q~{1}~{01}x )\c \Each x (\pbar x \c \rbar x \Or \q~{1}~{02}x))$
+
+$(\q~{1}~{01}a \c \q~{1}~{02}a)$ U \C $(\Each x (\pbar x \c  \q~{1}~{01}x \Or \rbar x)\c \Each x (\pbar x \c \q~{1}~{02}x \Or \rbar x))$
+
+$(\qvar\And\Each x(\pbar x \c\qbar x)\And \Not\pbar\Nul\c\rvar)$;($(\qbar b \c \ex b)$ U), $\qvar$,($ (\pbar a \c \qbar a)$ U) \C $\rvar$
+
+$(\qvar\And\Each x(\pbar x \c\qbar x)\And \Not\pbar\Nul\c\rvar)$; $\qvar$,($(\qbar b \c \ex b)$ U),($ (\pbar a \c \qbar a)$ U) \C $\rvar$
+
+$(\qvar\And\Each x(\pbar x \c\qbar x)\And \Not\pbar\Nul\c\rvar)$;($ (\pbar a \c \qbar a)$ U),($(\qbar b \c \ex b)$ U), $\qvar$ \C $\rvar$
+
+$(\qvar\And\Each x(\pbar x \c\qbar x)\And \Not\pbar\Nul\c\rvar)$;($ (\pbar a \c \qbar a)$ U), $\qvar$,($(\qbar b \c \ex b)$ U) \C $\rvar$
+
+$(\qvar\And\Each x(\pbar x \c\qbar x)\And \Not\pbar\Nul\c\rvar)$; $\qvar$,($ (\pbar a \c \qbar a)$ U),($(\qbar b \c \ex b)$ U) \C $\rvar$
+
+$(\qbarp ab \c \ex a \And \ex b)$ U $\Each x \Each y (\pbarp xy \And \qbarp xy \c \rbarp xy)$ \C $(\pbarp xy \And \qbarp xy \c \rbarp xy)$
+
+$(\qvar\And\Each x(\pbar x \c\qbar x)\And \Not\pbar\Nul\c\rvar)$;($(\qbar b \c \ex b)$ U),($ (\pbar a \c \qbar a)$ U) , $\qvar$ \C $\rvar$
+
+$(\pvar \And \qvar \And \Each x \pbar x \c \rvar)$;($(\pqvar \c \qvar)$;$\pqvar$),($(\prvar \c \pvar)$; $\prvar$),($\pbar a$ U) \C $\rvar$
+
+$(\pvar \And \qvar \And \Each x \pbar x \c \rvar)$;($\pbar a$ U),($(\pqvar \c \qvar)$;$\pqvar$),($(\prvar \c \pvar)$; $\prvar$) \C $\rvar$
+
+$(\pvar \And \qvar \And \Each x \pbar x \c \rvar)$;($(\pqvar \c \qvar)$;$\pqvar$),($\pbar a$ U),($(\prvar \c \pvar)$; $\prvar$) \C $\rvar$
+
+$(\pvar \And \Each x,y ;\pbarp xy \Each z;\qbarpp xyz \rbarpp xyz \c \svar)$;$\pvar$,($(\pbarp ab \And \qbarpp abc \c \rbarpp abc)$ U ) \C $\svar$
+
+ \C $(\Each x (\pbar x \c \q~{1}~{01}x \Or (\q~{1}~{02}x \Or \q~{1}~{03}x))\c \Each x (\pbar x \c \q~{1}~{01}x \Or \q~{1}~{02}x \Or \q~{1}~{03}x))$
+
+ \C $(\Each x (\pbar x \c (\q~{1}~{01}x \Or \q~{1}~{02}x) \Or \q~{1}~{03}x)\c \Each x (\pbar x \c \q~{1}~{01}x \Or \q~{1}~{02}x \Or \q~{1}~{03}x))$
+
+$(\pvar \And \Each x,y ;\pbarp xy \Each z;\qbarpp xyz \rbarpp xyz \c \svar)$; ($(\pbarp ab \And \qbarpp abc \c \rbarpp abc)$ U ),$\pvar$ \C $\svar$
+
+$(\pbar a \c (\q~{1}~{01}a \c \q~{1}~{02}a))$ U \C $(\Each x (\pbar x \c \q~{1}~{01}x \Or \rbar x)\c \Each x (\pbar x \c \q~{1}~{02}x \Or \rbar x))$
+
+$(\pbar a \And \q~{1}~{01}a \c \q~{1}~{02}a)$ U \C $(\Each x (\pbar x \c \q~{1}~{01}x \Or \rbar x)\c \Each x (\pbar x \c \q~{1}~{02}x \Or \rbar x))$
+
+ \C $(\Each x (\pbar x \c (\q~{1}~{01}x \Or \q~{1}~{02}x) \Or \q~{1}~{03}x)\c \Each x (\pbar x \c \q~{1}~{01}x \Or (\q~{1}~{02}x \Or \q~{1}~{03}x)))$
+
+$(\pbar a \And \q~{1}~{01}a \c \q~{1}~{02}a)$ U \C $(\Each x (\pbar x \c \rbar x\Or \q~{1}~{01}x )\c \Each x (\pbar x \c \rbar x \Or \q~{1}~{02}x ))$
+
+$(\pvar \And \qvar\And \Each x;\pbar x \Each y;\qbarp xy \rbarp xy \c \svar)$; $\pvar$,$\qvar$,($(\pbar a \And \qbarp ab \c \rbarp ab)$ U ) \C $\svar$
+
+$(\pvar \And \qvar\And \Each x;\pbar x \Each y;\qbarp xy \rbarp xy \c \svar)$; $\pvar$,($(\pbar a \And \qbarp ab \c \rbarp ab)$ U ),$\qvar$ \C $\svar$
+
+$(\pvar \And \qvar\And \Each x;\pbar x \Each y;\qbarp xy \rbarp xy \c \svar)$; ($(\pbar a \And \qbarp ab \c \rbarp ab)$ U ),$\qvar$,$\pvar$ \C $\svar$
+
+$(\pvar \And \qvar\And \Each x,y ;\pbarp xy \Each z;\qbarpp xyz \rbarpp xyz \c \svar)$;$\pvar$,($(\pbarp ab \And \qbarpp abc \c \rbarpp abc)$ U ),$\qvar$ \C $\svar$
+
+$(\pvar \And \qvar\And \Each x,y ;\pbarp xy \Each z;\qbarpp xyz \rbarpp xyz \c \svar)$;$\pvar$,$\qvar$,($(\pbarp ab \And \qbarpp abc \c \rbarpp abc)$ U ) \C $\svar$
+
+$(\pvar \And \qvar\And \Each x,y ;\pbarp xy \Each z;\qbarpp xyz \rbarpp xyz \c \svar)$; ($(\pbarp ab \And \qbarpp abc \c \rbarpp abc)$ U ),$\qvar$,$\pvar$ \C $\svar$
+
+$(\pvar \And \qvar \And \rvar \And \svar \And \pbar a \c \qbar a)$ U $\qvar$,$\rvar$,$\svar$ \C $(\pvar \And \Each x \in A\pbar x \c \pvar \And \Each x \in A \qbar x)$
+
+$(\q~{1}~{02} a\c \q~{1}~{03} a)$ U \C $(\Each x (\pbar x \c \q~{1}~{01} x \Or \q~{1}~{02} x \Or \q~{1}~{03} x) \c\Each x (\pbar x \c \q~{1}~{01} x  \Or \q~{1}~{03} x ))$
+
+
+Rules with Some, 
+
+ \C $(\Some s \pvar \c \pvar)$
+
+ \C $(\Some s,t \pvar \c \pvar)$
+
+\C $(\Some x(x = y) \Iff \ex y)$
+
+\C $(\Some x(y = x) \Iff \ex y)$
+
+\C $(\ex x \Iff \Some y (y = x))$
+
+\C $(\ex x \Iff \Some y (x = y))$
+
+$\ex y$,$\pbar y$ \C $\Some x \pbar x$
+
+$\pbar y$,$\ex y$ \C $\Some x \pbar x$
+
+$\Some x \pbar x$ \C $\ex \an x \pbar x$
+
+$\ex y$ \C $(\pbar y \c \Some x \pbar x)$
+
+ \C $(\pbar y \And \ex y \c \Some x \pbar x)$
+
+ \C $(\Some x (\qbar x \And \pvar) \c \pvar)$
+
+ \C $(\Some x (x = y \And \pbar x) \c \pbar y)$
+
+ \C $(\Some x (y = x \And \pbar x) \c \pbar y)$
+
+$(y \in z)$,$\pbar y$ \C $\Some x \in z \pbar x$
+
+$\pbar y$, $(y \in z)$ \C $\Some x \in z \pbar x$
+
+$\pbar y$ \C $(y \in z \c \Some x \in z \pbar x)$
+
+ \C $(\Some x \Some y ; \pbarp xy \qvar \c \qvar)$
+
+ \C $(\pvar \Or \Some x \qvar \c \pvar \Or \qvar)$
+
+ \C $(\Some x \pvar \Or \qvar \c \pvar \Or \qvar)$
+
+$(y \in z\And \pbar y)$ \C $\Some x \in z \pbar x$
+
+$\Some x \pbar x$,$(A = \an x \pbar x)$ \C $\ex A$
+
+$(y \in z)$ \C $(\pbar y \c \Some x \in z \pbar x)$
+
+ \C $(\pvar \And \Some x  \qvar\c \pvar \And \qvar)$
+
+ \C $(y \in z \And \pbar y \c \Some x \in z \pbar x)$
+
+$(\pbar a \c \ex a) $ U $\pbar x$ \C $\Some x \pbar x$
+
+\C $(\pvar \And \Some x (y = x)\Iff \pvar \And \ex y)$
+
+\C $(\pvar \And \Some x (x = y)\Iff \pvar \And \ex y)$
+
+$\Some x \pbar x$,$(A \ident \an x \pbar x)$ \C $\ex A$
+
+\C $(\pvar \And \ex y \Iff \pvar \And \Some x (y = x))$
+
+\C $(\pvar \And \ex y \Iff \pvar \And \Some x (x = y))$
+
+$\pbarp uv$, $(u,v \in z)$ \C $\Some x,y \in z\pbarp xy$
+
+$(u,v \in z)$,$\pbarp uv$ \C $\Some x,y \in z \pbarp xy$
+
+$\Some s \pbar s$,$(x \ident \an s \pbar s)$ \C $\pbar x$
+
+$(\pbar a \c \ex a) $ U \C $(\pbar x \c \Some x \pbar x)$
+
+$\Not\pvar $ \C $(\Some x (\pvar \And \pbar x)\c \false)$
+
+$(x \ident \an s \pbar s)$, $\Some s \pbar s$ \C $\pbar x$
+
+$(y \ident \an x \pbar x)$ \C $(\Some x \pbar x \c \ex y)$
+
+ \C $(\Some x (\pbar x \And \qbar x) \c \Some x \pbar x )$
+
+$\pvar$ \C $(\Some x\pbar x \c\Some x(\pbar x \And\pvar))$
+
+$ \pbarp uv$,$\ex u$,$\ex v$ \C $\Some x \Some y \pbarp xy$
+
+$ \pbarp uv$,$\ex v$,$\ex u$ \C $\Some x \Some y \pbarp xy$
+
+$ \Some y \Some x \pbarp xy$ \C $\Some x \Some y \pbarp xy$
+
+$(u,v \in z \And \pbarp uv)$ \C $\Some x,y \in z \pbarp xy$
+
+$(x \ident \an s \pbar s)$ \C $(\Some s \pbar s \c \pbar x)$
+
+ \C $(\pbarp xy \And \ex x \And \ex y\c \Some x,y \pbarp xy)$
+
+ \C $(\Some x \Some y \pbarp xy \c \Some y \Some x \pbarp xy)$
+
+$\qbar y$,$\ex y$ \C $(\pbar y\c\Some x (\pbar x \And \qbar x))$
+
+ \C $(\Some x \Some y \pbarp xy \Iff \Some y \Some x \pbarp xy)$
+
+$\ex y$, $\qbar y$ \C $(\pbar y\c\Some x (\pbar x \And \qbar x))$
+
+ \C $(\Some x \qbar x \And \pvar\c \Some x (\qbar x \And \pvar))$
+
+ \C $(\Some x(\qbar x \And \pvar)\c \Some x \qbar x \And \pvar )$
+
+ \C $(\Some x (x = y \And \pbar x)\Or \pvar \c \pbar y \Or \pvar)$
+
+ \C $(\Some x (y = x \And \pbar x)\Or \pvar \c \pbar y \Or \pvar)$
+
+ \C $(\Some x (\pbar x \And \Some y (x = y))\Iff \Some x \pbar x)$
+
+ \C $(\Some x \pbar x \Iff \Some x (\pbar x\And \Some y (x = y)))$
+
+ \C $(\Some x (\pbar x \And \Some y (y = x))\Iff \Some x \pbar x)$
+
+ \C $(\Some x \pbar x \Iff \Some x (\pbar x\And \Some y (y = x)))$
+
+ \C $(\Some x (\pbar x \And \Not \pbar x \And \qbar x) \c \false)$
+
+$(\pbar a \c \qbar a)$ U \C $(\Some x \pbar x \c \Some x \qbar x)$
+
+$(\pbar a \Iff\qbar a)$ U \C $(\Some x \pbar x \c \Some x\qbar x)$
+
+$(\qbar a \Iff\pbar a)$ U \C $(\Some x \pbar x \c \Some x\qbar x)$
+
+ \C $(\pvar \Or \Some x (x = y \And \pbar x) \c \pvar \Or \pbar y)$
+
+ \C $(\pvar \Or \Some x (y = x \And \pbar x) \c \pvar \Or \pbar y)$
+
+ \C $(\Some x (\pbar x \And x = y)\Iff \Some x (\pbar y \And x=y))$
+
+ \C $(\Some x (\qbar x \And \pvar) \And \qvar \c \pvar \And \qvar)$
+
+ \C $(\Some x,y (\pbarp xy \And \qbarp xy) \c \Some x,y\pbarp xy )$
+
+$(\pbar a \c \ex a)$ U $\pbar u$ \C $\Some x (x = u \And  \pbar x)$
+
+ \C $(\pvar \And \Some x \qbar x \Iff \Some x (\pvar \And \qbar x))$
+
+$(\pbar a \Iff\qbar a)$ U \C $(\Some x \pbar x \Iff \Some x\qbar x)$
+
+$(\qbar a \Iff\pbar a)$ U \C $(\Some x \pbar x \Iff \Some x\qbar x)$
+
+ \C $( \Some x (\pvar \And \qbar x)\Iff\pvar \And \Some x \qbar x ) $
+
+ \C $(\pbar y \And \ex y \Iff \Some x\pbar x\And \pbar y \And \ex y)$
+
+$(\pbar a \c \qvar)$ U \C $(\Some x (\pbar x \And \qbar x)\c  \qvar)$
+
+ \C $(\Some x\pbar x\And \pbar y \And \ex y \Iff  \pbar y \And \ex y )$
+
+ \C $(\Some x (\pbar x \And y = x) \Iff  \Some x (\pbar y \And y = x))$
+
+ \C $(\Some x (\pbar x \And y = x) \Iff  \pbar y \And \Some x (y = x))$
+
+$(x \ident \an s \in y \pbar s)$ \C $(\Some s \in y \pbar s \c \pbar x)$
+
+$(\qbar a \Iff \rbar a)$ U \C $(\Some x  \qbar x \Iff \Some x  \rbar x)$
+
+$(\pbar a \c \ex a)$ U \C $(\pbar y \Iff \Some x (x = y \And  \pbar x))$
+
+$\Some y \Some x;\pbar x\pbarp xy$ \C $\Some x;\pbar x \Some y \pbarp xy$
+
+$(y \in z)$,$\pbar y$,$\qbar y$ \C $\Some x \in z (\pbar x \And \qbar x)$
+
+$\pbar y$,$(y \in z)$,$\qbar y$ \C $\Some x \in z (\pbar x \And \qbar x)$
+
+$\pbar y$,$\qbar y$,$(y \in z)$ \C $\Some x \in z (\pbar x \And \qbar x)$
+
+ \C $(\Some x;\pbar x \Some y \pbarp xy\c\Some y \Some x;\pbar x\pbarp xy)$
+
+$(u \in z\And \pbar u)$,$\qbar u$ \C $\Some x \in z (\pbar x \And \qbar x)$
+
+$\Some y; \qbar y \Some x \pbarp xy$ \C $\Some x \Some y; \qbar y \pbarp xy$
+
+$\qbar u$, $(u \in z\And \pbar u)$ \C $\Some x \in z (\pbar x \And \qbar x)$
+
+ \C $(\Some x;\pbar x \Some y \pbarp xy\Iff\Some y \Some x;\pbar x\pbarp xy)$
+
+ \C $(\Some x (\pbar x \And \qbar x) \Or \pvar \c \Some x \pbar x \Or \pvar)$
+
+$(\ex a \c \pbar a \Iff\qbar a)$ U \C $(\Some x \pbar x \Iff \Some x\qbar x)$
+
+$(\ex a \c \qbar a \Iff\pbar a)$ U \C $(\Some x \pbar x \Iff \Some x\qbar x)$
+
+$(\pbar a\c\qbar a)$ U \C $(\Some x (\pbar x \And \rbar x)\c\Some x \qbar x)$
+
+$(x \in y)$, $\pbar x$ \C $(\qbar x \c \Some x \in y (\pbar x \And \qbar x))$
+
+$\pbar x$, $(x \in y)$ \C $(\qbar x \c \Some x \in y (\pbar x \And \qbar x))$
+
+\C $(\Some x (\pbar x \Or \qbar x) \Iff \Some x \pbar x \Or \Some x \qbar x)$
+
+ \C $(\pvar \Or \Some x (\pbar x \And \qbar x) \c \pvar \Or \Some x \pbar x )$
+
+$(\pbarp ab \c \qbarp ab)$ U \C $(\Some x,y \pbarp xy \c \Some x,y \qbarp xy)$
+
+$(x \ident \an s \pbar s)$,($(\pvar \c \Some s \pbar s)$;$\pvar$) \C $\pbar x$
+
+($(\pvar \c \Some s \pbar s)$;$\pvar$),$(x \ident \an s \pbar s)$ \C $\pbar x$
+
+$(x \ident \an s \pbar s)$,($(\Some s \pbar s\Iff\pvar)$;$\pvar$) \C $\pbar x$
+
+($(\Some s \pbar s\Iff \pvar)$;$\pvar$),$(x \ident \an s \pbar s)$ \C $\pbar x$
+
+ \C $(\Some x \Some y; \qbar y \pbarp xy \c \Some y; \qbar y \Some x \pbarp xy)$
+
+$(x \ident \an s \pbar s)$,($(\pvar \Iff \Some s \pbar s)$;$\pvar$) \C $\pbar x$
+
+($(\pvar \Iff \Some s \pbar s)$;$\pvar$),$(x \ident \an s \pbar s)$ \C $\pbar x$
+
+$(\pvar \Iff \Some x(x \in A \And \pbar x))$;$(y \in A \And \pbar y)$ \C $\pvar$
+
+$(\qvar \Iff \Some y (y \in A \And \pbar y))$; $\pbar x$ \C $(x \in A \c \qvar)$
+
+$(\Some x,y \in A \pbarp xy\Iff \pvar)$ \C $(u,v \in A \And \pbarp uv \c \pvar)$
+
+$(x \in y)$ \C $(\ubar x = \vbar x \c \Some x (x \in y \And \vbar x = \ubar x))$
+
+$(\pbar a \c \qbar a)$ U \C $(\Some x \pbar x \c \Some x (\pbar x \And \qbar x))$
+
+$(\pvar \Iff \Some x(x \in A \And \pbar x))$ \C $(y \in A \And \pbar y \c \pvar)$
+
+$(\pvar \Iff \Some x,y \in A \pbarp xy)$ \C $(u,v \in A \And \pbarp uv \c \pvar)$
+
+$(y \ident \an x \pbar x)$ \C $(\pvar \And \Some x \pbar x \c \pvar \And \pbar y)$
+
+ \C $(\Some x(\pbar \ubar x \And \ubar x = y)\c\Some x(\pbar y \And \ubar x = y))$
+
+ \C $(\Some x \Some y; \qbar y \pbarp xy \Iff \Some y; \qbar y \Some x \pbarp xy)$
+
+$(\pbar a \c \qbar a)$ U \C $(\Some x (\pbar x\And \qbar x) \Iff \Some x \pbar x)$
+
+$(\qvar \Iff \Some y (y \in A \And \pbar y))$; $(x \in A)$ \C $(\pbar x \c \qvar)$
+
+$(\pbar a \c \qbar a)$ U \C $(\Some x \pbar x \Iff \Some x (\pbar x \And \qbar x))$
+
+$(\pbar a\c\qbar a)$ U \C $(\Some x \pbar x \Or \pvar \c \Some x \qbar x \Or \pvar)$
+
+ \C $(\Some x(\pbar \ubar x \And y = \ubar x)\c\Some x(\pbar y \And  y = \ubar x ))$
+
+$\pbarp uv$,$\qbarp uv$,$(u,v \in A)$ \C $\Some x,y \in A(\pbarp xy \And \qbarp xy)$
+
+$\pbarp uv$,$(u,v \in A)$,$\qbarp uv$ \C $\Some x,y \in A(\pbarp xy \And \qbarp xy)$
+
+$(u,v \in A)$,$\pbarp uv$,$\qbarp uv$ \C $\Some x,y \in A (\pbarp xy \And \qbarp xy)$
+
+$(\pbar a \c \qbar a)$ U \C $(\Some x \pbar x \And \pvar\c \Some x \qbar x\And \pvar)$
+
+$\Some x(\pbar x \And \qbar x)$ ; $(y \ident \an x(\pbar x \And \qbar x))$ \C $\pbar y$
+
+$(\pbar a \Iff \qbar a)$ U \C $(\Some x \pbar x \And \pvar\c \Some x \qbar x\And \pvar)$
+
+$(\pbar a \Iff \qbar a \And \pvar)$ U $\pvar$ \C $(\Some x \pbar x \Iff \Some x \qbar x)$
+
+ \C $(\pvar \And \ex x \And \ex y \And \pbarp xy \c \pvar \And\Some x \Some y \pbarp xy)$
+
+$(x \ident \an s (\pbar s\And \qbar s))$ \C $(\Some s (\pbar s \And \qbar s) \c \pbar x)$
+
+$\Some x (\pbar x \And \qbar x)$, $(y \ident \an x(\pbar x \And \qbar x))$  \C  $\pbar y$
+
+$(y \ident \an x(\pbar x \And \qbar x))$ , $\Some x (\pbar x \And \qbar x)$ \C  $\pbar y$
+
+$(\qbar a \And \pvar \Iff \pbar a)$ U $\pvar$ \C $(\Some x \pbar x \Iff \Some x \qbar x)$
+
+ \C $(\pvar \And \pbar y \And \ex y \Iff\pvar \And \Some x\pbar x\And \pbar y \And \ex y)$
+
+$(\Some x,y;((x,y) \in A) \pbarp xy\Iff \pvar)$ \C $((u,v) \in A \And \pbarp uv \c \pvar)$
+
+$(x \in y)$,$\qbar x$,$(\ubar x = \vbar x)$ \C $\Some x\in y(\vbar x =\ubar x\And\qbar x)$
+
+ \C $(\Some x \Some y (\pbarp xy \And \qbar x)\Iff\Some x(\Some y \pbarp xy \And \qbar x))$
+
+$(x \in y)$,$(\ubar x = \vbar x)$, $\qbar x$ \C $\Some x\in y(\vbar x =\ubar x\And\qbar x)$
+
+$\qbar x$,$(\ubar x = \vbar x)$,$(x \in y)$ \C $\Some x\in y(\vbar x =\ubar x\And \qbar x)$
+
+$(\qbar a \Iff \rbar a)$ U \C $(\pvar \And \Some x \qbar x \Iff \pvar \And \Some x \rbar x)$
+
+$(\rbar a \Iff \qbar a)$ U \C $(\pvar \And \Some x \qbar x \Iff \pvar \And \Some x \rbar x)$
+
+$(\pvar \Iff \Some x,y; ((x,y) \in A) \pbarp xy)$ \C $((u,v) \in A \And \pbarp uv \c \pvar)$
+
+$(\ubar x = \vbar x)$,$\qbar x$, $(x \in y)$ \C $\Some x\in y(\vbar x =\ubar x\And \qbar x)$
+
+$(\ubar x = \vbar x)$, $(x \in y)$,$\qbar x$ \C $\Some x \in y(\vbar x =\ubar x\And\qbar x)$
+
+ \C $( \pvar \And \Some x\pbar x\And \pbar y \And \ex y \Iff \pvar \And \pbar y \And \ex y )$
+
+$\Some y;\qbar y \Some x; \pbar x \pbarp xy$ \C $\Some x; \pbar x \Some y; \qbar y \pbarp xy$
+
+$(\pbar a \c \qbar a)$ U \C $(\Some x (\pbar x \And \rbar x)\c \Some x (\qbar x\And \rbar x))$
+
+$(\qbar a\Iff\pbar a)$ U \C $(\Some x(\pbar x \And \rbar x) \c \Some x(\qbar x \And \rbar x))$
+
+$(\pbar a\Iff\qbar a)$ U \C $(\Some x(\pbar x \And \rbar x) \c \Some x(\qbar x \And \rbar x))$
+
+ \C $(\Some x; \pbar x \Some y; \qbar y \pbarp xy\c\Some y;\qbar y \Some x; \pbar x \pbarp xy)$
+
+ \C $(\Some x; \pbar x \Some y; \qbar y \pbarp xy\Iff\Some y;\qbar y \Some x; \pbar x\pbarp xy)$
+
+$(\pbar a \Iff \qbar a)$ U \C $(\Some x (\pbar x \And \rbar x)\Iff \Some x(\qbar x\And\rbar x))$
+
+$(\qbar a \Iff \pbar a)$ U \C $(\Some x (\pbar x \And \rbar x)\Iff \Some x (\qbar x\And\rbar x))$
+
+$(\pvar \And \pbarp ab \c \qbarp ab)$ U $\pvar$ \C $(\Some x,y \pbarp xy \c \Some x,y \qbarp xy)$
+
+$(\qvar \c \rvar )$ \C $(\Some x (\pbar x \And \qvar \And \rvar) \Iff \Some x (\pbar x \And \qvar))$
+
+ \C $(\Some x ; \pbar x (\qbar x \Or \rbar x)\c \Some x;\pbar x \qbar x \Or \Some x ;\pbar x \rbar x)$
+
+$(\pbar a \And \rbar a \c \qbar a)$ U \C $(\Some x(\pbar x \And \rbar x) \c \Some x(\qbar x \And \rbar x))$
+
+$(\pbar a \c \qbar a)$ U \C $(\Some x (\pbar x \And \rbar x) \c \Some x (\pbar x \And \qbar x \And \rbar x))$
+
+$(\pvar \And \pbar a\c\qbar a)$ U $\pvar$ \C $(\Some x(\pbar x \And \rbar x) \c \Some x(\qbar x \And \rbar x))$
+
+$(\qbarp ab \c \rbarp ab)$ U \C $(\Some x \Some y ; \pbarp xy \qbarp xy \c \Some x \Some y ;\pbarp xy \rbarp xy)$
+
+$(\pbar a \c \qbar a)$ U \C $(\Some x (\pbar x \And \rbar x) \Or \pvar \c \Some x (\qbar x \And \rbar x)\Or \pvar)$
+
+$(\rbarp ab \Iff \qbarp ab)$ U \C $(\Some x \Some y ; \pbarp xy \rbarp xy \c \Some x \Some y ;\pbarp xy \qbarp xy)$
+
+$(\rbarp ab \Iff \qbarp ab)$ U \C $(\Some x \Some y ; \pbarp xy \qbarp xy \c \Some x \Some y ;\pbarp xy \rbarp xy)$
+
+$(\pbar a \c \qbar a)$ U \C $(\pvar \Or \Some x (\pbar x \And \rbar x) \c \pvar \Or \Some x (\qbar x \And \rbar x))$
+
+$(\pvar \c \pbar a \Iff \qbar a)$ U $\pvar$ \C $(\Some x (\pbar x \And \rbar x) \Iff \Some x(\qbar x \And \rbar x))$
+
+$(\pvar \c \pbar a \Iff \qbar a)$ U $\pvar$ \C $(\Some x (\qbar x \And \rbar x) \Iff \Some x(\pbar x \And \rbar x))$
+
+$(\pvar \And \qbar a \Iff \rbar a)$ U $\pvar$ \C $(\Some x (\pbar x \And \qbar x) \c \Some x (\pbar x \And \rbar x))$
+
+$(\rbarp ab \Iff \qbarp ab)$ U \C $(\Some x \Some y ; \pbarp xy \rbarp xy \Iff \Some x \Some y ;\pbarp xy \qbarp xy)$
+
+$(\rbarp ab \Iff \qbarp ab)$ U \C $(\Some x \Some y ; \pbarp xy \qbarp xy \Iff \Some x \Some y ;\pbarp xy \rbarp xy)$
+
+ \C $(\Some x (\pbar x \And \Some y (\pbarp xy \And z = y))\Iff \Some x(\pbar x \And \Some y (\pbarp xz \And z = y)))$
+
+$(\pbar a \c \qbar a)$ U \C $(\pvar \And \Some x (\pbar x \And \rbar x) \c \pvar \And \Some x (\qbar x \And \rbar x))$
+
+$(\pqvar \And\prvar \c \pvar \Iff \Some x,y \in A \pbarp xy)$;$\pqvar$,$\prvar$ \C $(u,v \in A \And \pbarp uv \c \pvar)$
+
+ \C $(\Some x (\qbar x \And \Some y (\pbar x  \And \pbarp x y)) \Iff \Some x (\qbar x \And \pbar x \And \Some y \pbarp x y))$
+
+ \C $( \Some x (\qbar x \And \pbar x \And \Some y \pbarp x y) \Iff \Some x (\qbar x \And \Some y (\pbar x  \And \pbarp x y)) )$
+
+$(\pqvar \And\prvar \c \pvar \Iff \Some x,y;((x,y) \in A) \pbarp xy)$;$\pqvar$,$\prvar$ \C $((u,v) \in A \And \pbarp uv \c \pvar)$
+
+$(\pvar \And \pbarp ab \c \qbarp ab)$ U $\pvar$ \C $(\Some x,y \in A(\pbarp xy \And \rbarp xy)\c\Some x,y \in A(\qbarp xy \And \rbarp xy))$
+
+$(\qbarp ab \Iff \rbarp ab)$ U \C $(\Some x(\pbar x \And \Some y (\pbarp xy \And \qbarp xy))\Iff\Some x(\pbar x \And \Some y (\pbarp xy \And \rbarp xy)))$
+
+
+Rules with Unq, 
+
+$(\pbar a \And \pbar b \c a = b)$ U \C $\Unq t \pbar t$
+
+$(\qbar a \c \pbar a)$ U \C $(\Unq x \pbar x \c \Unq x \qbar x)$
+
+$(\pbar a \c \qbar a)$ U \C $(\Unq x \qbar x \c \Unq x \pbar x)$
+
+
+Rules with One, 
+
+$(\pbar a\Iff\qbar a)$ U \C $(\One x\pbar x \Iff\One x\qbar x)$
+
+$(\pbar a\Iff\qbar a)$ U \C $(\One x\qbar x \Iff\One x\pbar x)$
+
+$(\pvar \c \pbar a \Iff \qbar a)$ U $\pvar$ \C $(\One x (\pbar x \And \rbar x) \Iff \One x(\qbar x \And \rbar x))$
+
+$(\pvar \c \pbar a \Iff \qbar a)$ U $\pvar$ \C $(\One x (\qbar x \And \rbar x) \Iff \One x(\pbar x \And \rbar x))$
+
+$(\pvar \And \qbar a \Iff \rbar a)$ U $\pvar$ \C $(\One x (\pbar x \And \qbar x) \c \One x (\pbar x \And \rbar x))$
+
+
+Rules with The, 
+
+$(y  =  \The x\pbar x)$ \C $\pbar y$
+
+ \C $(y = \The x \pbar x \c \pbar y)$
+
+$(y = \The x \pbar x)$ \C $(\pbar x \And \ex x \c x = y)$
+
+
+Rules with Each, Some, 
+
+$\Each x(\pbar x \c \qbar x)$ \C $(\Some x \pbar x \c \Some x \qbar x)$
+
+ \C $(\Each x(\pbar x \Iff \qbar x) \c \Some x\pbar x \Iff \Some x\qbar x)$
+
+$\Each x (\pbar x \Iff \qbar x)$ \C $(\Some x \pbar x \Iff \Some x\qbar x)$
+
+ \C $(\Each x(\pbar x \c \qbar x) \Iff \Not \Some x(\pbar x \And \Not \qbar x))$
+
+ \C $(\Not \Some x(\pbar x \And \Not \qbar x) \Iff \Each x(\pbar x \c \qbar x))$
+
+ \C $(\Not \Some x (\pbar x \And \qbar x) \c \Each x (\pbar x \c \Not \qbar x))$
+
+ \C $(\Not \Each x (\pbar x \c \qbar x) \c \Some x (\pbar x \And \Not \qbar x))$
+
+$\Each x(\pbar x \c \qbar x)$ \C $(\Some x; \pbar x \rbar x \c \Some x;\qbar x \rbar x)$
+
+$\Each x ; \pbar x (\qbar x \c \rbar x)$ \C $(\Some x;\pbar x \qbar x \c \Some x ;\pbar x \rbar x)$
+
+$\Each x,y(\pbarp xy \c \qbarp xy)$ \C $(\Some x,y; \pbarp xy \rbarp xy \c \Some x,y;\qbarp xy \rbarp xy)$
+
+$\Some x \pbar x$ \C $(\Each x (\pbar x \c \pvar \And \qbar x) \Iff \pvar \And \Each x (\pbar x \c \qbar x))$
+
+$\Each x (\rbar x \c \pbar x \Or \qbar x)$ \C $(\Some x(\rbar x \And \pbar x) \Or \Each x(\rbar x \c \qbar x))$
+
+$\Each x (\rbar x \c \pbar x \Or \qbar x)$ \C $(\Each x(\rbar x \c \qbar x)\Or \Some x(\rbar x \And \pbar x) )$
+
+$\Each x (\rbar x \c \qbar x \Or \pbar x)$ \C $(\Some x(\rbar x \And \pbar x) \Or \Each x(\rbar x \c \qbar x))$
+
+$\Each x (\rbar x \c \qbar x \Or \pbar x)$ \C $(\Each x(\rbar x \c \qbar x)\Or \Some x(\rbar x \And \pbar x) )$
+
+ \C $(\Each x (\rbar x \c \pbar x \Or \qbar x) \c \Some x(\rbar x \And \pbar x) \Or \Each x(\rbar x \c \qbar x))$
+
+ \C $(\Each x (\rbar x \c \pbar x \Or \qbar x) \c \Each x(\rbar x \c \qbar x)\Or \Some x(\rbar x \And \pbar x) )$
+
+ \C $(\Each x (\rbar x \c \qbar x \Or \pbar x) \c \Some x(\rbar x \And \pbar x) \Or \Each x(\rbar x \c \qbar x))$
+
+ \C $(\Each x (\rbar x \c \qbar x \Or \pbar x) \c \Each x(\rbar x \c \qbar x)\Or \Some x(\rbar x \And \pbar x) )$
+
+$\Each x(\rbar x \c \pbar x \Iff \qbar x)$ \C $(\Some x (\rbar x \And \pbar x)\Iff \Some x (\rbar x \And \qbar x))$
+
+$(\qbar a \And \rbar a \c \false)$ U $\Some x; \pbar x \rbar x$ , $\Some x \pbar x$ \C $(\Each x ; \pbar x \qbar x \c \false)$
+
+$(\qbar a \And \rbar a \c \false)$ U $\Each x; \pbar x \rbar x$ , $\Some x \pbar x$ \C $(\Some x ; \pbar x \qbar x \c \false)$
+
+$(\qbar a \And \rbar a \c \false)$ U $\Some x \pbar x$ , $\Each x; \pbar x \rbar x$ \C $(\Some x ; \pbar x \qbar x \c \false)$
+
+$(\qbar a \And \rbar a \c \false)$ U  $\Some x \pbar x $ , $\Some x; \pbar x \rbar x$ \C $(\Each x ; \pbar x \qbar x \c \false)$
+
+$\Each x(\rbar x \And \pbar x \c \qbar x)$ \C $(\Some x (\rbar x \And \pbar x) \And \qvar \c \Some x (\rbar x \And \qbar x) \And \qvar)$
+
+$(\q~{2}~{01}ab \c \qbarp ab \Iff \rbarp ab)$ U $\Each x \Each y ; \pbarp xy \q~{2}~{01}xy$ \C $(\Some x \Some y ; \pbarp xy \qbarp xy \Iff \Some x \Some y ; \pbarp xy \rbarp xy)$
+
+$(\q~{2}~{01}ab \c \rbarp ab \Iff \qbarp ab)$ U $\Each x \Each y ; \pbarp xy \q~{2}~{01}xy$ \C $(\Some x \Some y ; \pbarp xy \qbarp xy \Iff \Some x \Some y ; \pbarp xy \rbarp xy)$
+
+($(\pqvar \And \Each x,y ;\pbarp xy \q~{2}~{01}xy \c \pvar \Iff \Some x \Some y ; \pbarp xy \qbarp xy)$;($(\pbarp cd \c \q~{2}~{01}cd)$ U),$\pqvar$)-($(\q~{2}~{01}ab \c \qbarp ab \Iff \rbarp ab)$ U) \C $(\pvar \Iff \Some x \Some y ;\pbarp xy \rbarp xy)$
+
+($(\pqvar \And \Each x,y ;\pbarp xy \q~{2}~{01}xy \c \pvar \Iff \Some x \Some y ; \pbarp xy \qbarp xy)$;$\pqvar$,($(\pbarp cd \c \q~{2}~{01}cd)$ U))-($(\q~{2}~{01}ab \c \qbarp ab \Iff \rbarp ab)$ U) \C $(\pvar \Iff \Some x \Some y ;\pbarp xy \rbarp xy)$
+
+
+Rules with Each, Unq, 
+
+$\Each x(\pbar x \c x = y)$ \C $\Unq t \pbar t$
+
+$\Each x(\pbar x \c y = x)$ \C $\Unq t \pbar t$
+
+ \C $(\Each x (\pbar x \c x = y)\c \Unq t \pbar t )$
+
+$\Each x,y (\pbar x \And \pbar y \c x = y)$ \C $\Unq x \pbar x$
+
+$(\pbarp ac \And \pbarp bc \c a = b)$ U \C $\Each s\Unq t \pbarp ts$
+
+$(\qvar \Iff \pvar \And \Each s\Unq t \pbarp ts)$;($(\pbarp ac \And \pbarp bc \c a = b)$ U),$\pvar$ \C $\qvar$
+
+$(\qvar \Iff \pvar \And \Each s\Unq t \pbarp ts)$;$\pvar$,($(\pbarp ac \And \pbarp bc \c a = b)$ U) \C $\qvar$
+
+
+Rules with Some, Unq, 
+
+$\Not\Unq t \pbar t$ \C $\Some x,y(\pbar x \And \pbar y \And x\ne y)$
+
+
+Rules with Some, One, 
+
+$\One x \pbar x$ \C $\Some x\pbar x$
+
+ \C $(\One x \pbar x\c\Some x \pbar x)$
+
+$\Some x (x = y \And \pbar x)$ \C $\One x (x = y \And \pbar x)$
+
+ \C $(\One x (x = y \And \pbar x)\Iff\Some x(x = y \And \pbar x))$
+
+ \C $(\Some x (x = y \And \pbar x)\Iff\One x(x = y \And \pbar x))$
+
+ \C $(\Some x \One y(\pbarp xy \And \pbar x)\Iff \Some x(\One y\pbarp xy \And \pbar x))$
+
+ \C $(\Some y \One x(\pbarpp xy\ubar x\And \ubar x = s) \Iff \Some y \One x (\pbarpp x y s \And \ubar x = s))$
+
+$(\pbarp ab\Iff\qbarp ab)$ U \C $(\Some x\One y (\pbarp xy \And \rbarp xy)\Iff\Some x\One y(\qbarp xy \And \rbarp xy))$
+
+$(\qbarp ab\Iff\pbarp ab)$ U \C $(\Some x\One y (\pbarp xy \And \rbarp xy)\Iff\Some x\One y(\qbarp xy \And \rbarp xy))$
+
+
+Rules with Unq, The, 
+
+$\ex y$, $\Unq x \pbar x$, $\pbar y $ \C $(y = \The x \pbar x)$
+
+$\ex y$,$\pbar y$ \C $(\Unq x \pbar x \c y = \The x \pbar x)$
+
+$\Unq x \pbar x$, $\ex y $,$\pbar y$ \C $(y = \The x \pbar x)$
+
+$\ex y$, $\pbar y$, $\Unq x \pbar x$ \C $(y = \The x \pbar x)$
+
+$\pbar y$, $\ex y$, $\Unq x \pbar x$ \C $(y = \The x \pbar x)$
+
+$\pbar y$, $\ex y$ \C $(\Unq x \pbar x \c y = \The x \pbar x)$
+
+$\Unq x \pbar x$, $\ex y$ \C $(\pbar y \c y = \The x \pbar x)$
+
+$\ex y$, $\Unq x \pbar x$ \C $(\pbar y \c y = \The x \pbar x)$
+
+$\pbar y$, $\Unq x \pbar x$, $\ex y $ \C $(y = \The x \pbar x)$
+
+
+Rules with One, The, 
+
+$\One x \pbar x$ \C $\ex \The x \pbar x$
+
+$\ex \The x \pbar x$ \C $\One x \pbar x $
+
+ \C $(\ex \The x \pbar x \c\One x \pbar x )$
+
+ \C $(\ex \The x \pbar x \Iff \One x \pbar x)$
+
+ \C $(\One x \pbar x \Iff \ex \The x \pbar x)$
+
+$\One x \pbar x$ \C $(y = \The x \pbar x \c \pbar y)$
+
+$\One x\pbar x $, $ (y = \The x \pbar x)$ \C $\pbar y$
+
+$(x = \The s \pbar s)$ \C $(\One s \pbar s \c \pbar x)$
+
+$(y  =  \The x\pbar x)$ , $\One x \pbar x$ \C $\pbar y$
+
+$\One x\pbar x $, $ (y \ident \The x \pbar x)$ \C $\pbar y$
+
+$ (y \ident \The x \pbar x)$, $\One x\pbar x $ \C $\pbar y$
+
+$(x \ident \The s \pbar s)$ \C $(\One s \pbar s \c \pbar x)$
+
+$(y \ident \The x\pbar x)$ \C $(\One x \pbar x\c y = \The x \pbar x)$
+
+$\One x\pbar x $,$(y \ident \The x \pbar x)$ \C $(y = \The x \pbar x)$
+
+$ (y \ident \The x \pbar x)$ , $\One x\pbar x $ \C $(y = \The x \pbar x)$
+
+ \C $(\One x\pbar x \And y = \The x \pbar x\Iff\One x\pbar x\And \pbar y \And \ex y)$
+
+ \C $( \One x\pbar x\And \pbar y \And \ex y\Iff \One x\pbar x \And y = \The x \pbar x)$
+
+ \C $(\pvar \And \One x\pbar x \And y = \The x \pbar x\Iff\pvar \And \One x\pbar x\And \pbar y \And \ex y)$
+
+ \C $(\pvar \And  \One x\pbar x\And \pbar y \And \ex y\Iff \pvar \And \One x\pbar x \And y = \The x \pbar x)$
+
+
+Rules with Some, Unq, One, 
+
+$\Some x \pbar x$, $\Unq x \pbar x$ \C $\One x \pbar x$
+\end
+\C $(\pvar \Or \pvar \Or \rvar \c \pvar \Or \rvar)$
+
+$\Not(\pvar \And \qvar)$;($(\pqvar \Iff \qrvar \And \qvar)$;$\pqvar$) \C $\Not \pvar$
+
+$(\pvar \Iff \qvar)$ \C $(\pvar \And \rvar \c \pvar \And \qvar \And \rvar)$
+
+$(\qvar \Iff \pvar)$ \C $(\pvar \And \rvar \c \pvar \And \qvar \And \rvar)$
+
+$(\pqvar \Iff \pvar \And \qvar \And \rvar)$ ; $(\qvar \And \prvar)$, $\pvar$, $\rvar$ \C $\pqvar$
+
+$(\pqvar \Iff \pvar \And \qvar \And \rvar)$ ; $\pvar$, $(\qvar \And \prvar)$, $\rvar$ \C $\pqvar$
+
+$(\pqvar \Iff \pvar \And \qvar \And \rvar)$ ; $\pvar$, $\rvar$, $(\qvar \And \prvar)$ \C $\pqvar$
+
+$(\pvar \And \qvar \And \rvar \Iff \pqvar)$ ; $(\qvar \And \prvar)$, $\pvar$, $\rvar$ \C $\pqvar$
+
+$(\pvar \And \qvar \And \rvar \Iff \pqvar)$ ; $\pvar$, $(\qvar \And \prvar)$, $\rvar$ \C $\pqvar$
+
+$(\pvar \And \qvar \And \rvar \Iff \pqvar)$ ; $\pvar$, $\rvar$, $(\qvar \And \prvar)$ \C $\pqvar$
+
+$(\pvar \c \qvar \Iff \rvar)$; $\pvar $ \C  $(\qvar \Iff \rvar)$
+
+$(\pvar \c \rvar \Iff \qvar)$; $\pvar $ \C  $(\qvar \Iff \rvar)$
+
+$(\pvar \c \qvar \Iff \rvar)$; $\pvar $ \C  $(\qvar \And \pqvar \Iff \rvar\And \pqvar )$
+
+$(\pvar \c \rvar \Iff \qvar)$; $\pvar $ \C  $(\qvar \And \pqvar \Iff \rvar\And \pqvar )$
+
+$(\pvar \And \prvar \c \qvar \Iff \rvar)$; $\pvar$,$\prvar$ \C  $(\qvar \And \pqvar \Iff \rvar\And \pqvar )$
+
+$(\pvar \And \prvar \c \rvar \Iff \qvar)$; $\pvar$ ,$\prvar$\C  $(\qvar \And \pqvar \Iff \rvar\And \pqvar )$
+
+$(\pvar \Iff \qvar)$ \C  $((\pvar \And \prvar)\Or \pqvar \Iff (\qvar \And \prvar)\Or \pqvar )$
+
+$(\qvar \Iff \pvar)$ \C  $((\pvar \And \prvar)\Or \pqvar \Iff (\qvar \And \prvar)\Or \pqvar )$
+
+$(\pvar \Iff \qvar)$ \C  $(\pqvar \Or (\pvar \And \prvar) \Iff \pqvar \Or (\qvar \And \prvar))$
+
+$(\qvar \Iff \pvar)$ \C  $(\pqvar \Or (\pvar \And \prvar) \Iff \pqvar \Or (\qvar \And \prvar))$
+
+$(\pvar \Iff \qvar \And \rvar)$ ; $\rvar$ \C $(\Not \pvar \Iff \Not \qvar)$ 
+
+$(\pvar \Iff \qvar \And \rvar)$ ; $\rvar$ \C $(\Not \qvar \Iff \Not \pvar)$ 
+
+$(\pvar \And \rvar \Iff \qvar)$ ; $\rvar$ \C $(\Not \pvar \Iff \Not \qvar)$ 
+
+$(\pvar \And \rvar \Iff \qvar)$ ; $\rvar$ \C $(\Not \qvar \Iff \Not \pvar)$ 
+
+
+ \C $(\Not (\pvar \And \qvar) \Iff \Not \pvar \Or \Not \qvar)$ 
+
+ \C $(\Not (\pvar \Or \qvar) \Iff \Not \pvar \And \Not \qvar)$ 
+
+ \C $(\Not \pvar \And \Not \qvar \Iff \Not (\pvar \Or \qvar))$
+
+ \C $(\Not \pvar \Or \Not \qvar \Iff \Not (\pvar \And \qvar))$
+
+$(\qpvar \And \qrvar \c \pvar \Iff \qvar)$; $\qpvar$, $\qrvar$ \C $(\pvar \Or \prvar \Iff \qvar \Or \prvar)$
+
+$(\qpvar \And \qrvar \c \qvar \Iff \pvar)$; $\qpvar$, $\qrvar$ \C $(\pvar \Or \prvar \Iff \qvar \Or \prvar)$
+
+$(\qpvar \And \qrvar \c \pvar \Iff \qvar)$; $\qpvar$, $\qrvar$ \C $(\prvar \Or \pvar \Iff \prvar\Or \qvar)$
+
+$(\qpvar \And \qrvar \c \qvar \Iff \pvar)$; $\qpvar$, $\qrvar$ \C $(\prvar \Or \pvar \Iff \prvar\Or \qvar)$
+
+$(\qpvar \c \pvar \Iff \qvar)$; $\qpvar$ \C $((\pvar \And \pqvar)\Or \prvar \Iff (\qvar \And \pqvar) \Or \prvar)$
+
+$(\qpvar \c \qvar \Iff \pvar)$; $\qpvar$ \C $((\pvar \And \pqvar)\Or \prvar \Iff (\qvar \And \pqvar) \Or \prvar)$
+
+$(\qpvar \c \pvar \Iff \qvar)$; $\qpvar$ \C $(\prvar \Or (\pvar \And \pqvar) \Iff \prvar \Or (\qvar \And \pqvar))$
+
+$(\qpvar \c \qvar \Iff \pvar)$; $\qpvar$ \C $(\prvar \Or (\pvar \And \pqvar) \Iff \prvar \Or (\qvar \And \pqvar))$
+$(\qpvar \And \qqvar \And \qrvar \c \pvar \Iff \qvar)$; $\qpvar$,$\qqvar$,$\qrvar$ \C $((\pvar \And \pqvar)\Or \prvar \Iff (\qvar \And \pqvar) \Or \prvar)$
+
+$(\qpvar \And \qqvar \And \qrvar \c \qvar \Iff \pvar)$; $\qpvar$,$\qqvar$,$\qrvar$ \C $((\pvar \And \pqvar)\Or \prvar \Iff (\qvar \And \pqvar) \Or \prvar)$
+
+$(\qpvar \And \qqvar \And \qrvar \c \pvar \Iff \qvar)$; $\qpvar$,$\qqvar$,$\qrvar$ \C $(\prvar \Or (\pvar \And \pqvar) \Iff \prvar \Or (\qvar \And \pqvar))$
+
+$(\qpvar \And \qqvar \And \qrvar \c \qvar \Iff \pvar)$; $\qpvar$,$\qqvar$,$\qrvar$ \C $(\prvar \Or (\pvar \And \pqvar) \Iff \prvar \Or (\qvar \And \pqvar))$
+\C $(\qvar  \c \pvar \Or \Not \qvar \Iff \pvar)$
+
+\C $(\qvar  \c \pvar \Iff \pvar \Or \Not \qvar)$
+
+\C $(\qvar  \c \Not \qvar \Or \pvar \Iff \pvar)$
+
+\C $(\qvar  \c \pvar \Iff \Not \qvar \Or \pvar)$
+$\Each x(\pbar x\c\qbar x)$ \C $(\Some x(\pbar x\And\rbar x)\Iff\Some x(\pbar x\And\qbar x\And\rbar x))$
+
+$\Each x(\pbar x\c\qbar x)$ \C $(\Some x(\pbar x\And\qbar x\And\rbar x)\Iff\Some x(\pbar x\And\rbar x))$
+\C $(\Each x(\rbar x \And \pbar x\c\qbar x) \c (\Each x (\rbar x \c \pbar x) \c \Each x (\rbar x \c \qbar x)))$
+
+$((\pvar \c \qvar) \c \qvar)$ ; $\pvar$ \C $\qvar$
+$\pvar$ \C $((\pvar \c \qvar) \c \qvar)$ 
+
+\C $(\Each x (\pbar x \c \qbar x)  \And \pvar \c \Each x (\pbar x \c \qbar x \And \pvar))$
+
+$(\pvar \c \rvar \Iff \qvar)$; $\pvar$ \C $(\Not \qvar \Iff \Not \rvar)$
+
+$(\pvar \c \qvar \Iff \rvar)$; $\pvar$ \C $(\Not \qvar \Iff \Not \rvar)$
+
+$(\pvar \c \Each x (x \in A \c \qbar x))$;$(y \in A)$ \C $(\pvar \c \qbar y)$ 
+$(\ppvar \And \pqvar \And \prvar \And \psvar \And \ptvar \And \qpvar \And \qqvar \And \qrvar \And \qsvar \And \qtvar \c \svar)$;$\ppvar $,$\pqvar $,$\prvar $,$\psvar $,$\ptvar $,$\qpvar $,$\qqvar$,$\qrvar$,$\qsvar$,$\qtvar$ \C $\svar$
+$(\ppvar \And \pqvar \And \prvar \And \psvar \And \ptvar \And \qpvar \And \qqvar \And \qrvar \And \qsvar \And \qtvar \And \rpvar \c \svar)$;$\ppvar $,$\pqvar $,$\prvar $,$\psvar $,$\ptvar $,$\qpvar $,$\qqvar$,$\qrvar$,$\qsvar$,$\qtvar$,$\rpvar$ \C $\svar$
+$(\ppvar \And \pqvar \And \prvar \And \psvar \And \ptvar \And \qpvar \And \qqvar \And \qrvar \And \qsvar \And \qtvar \And \rpvar \And \rqvar \c \svar)$;$\ppvar $,$\pqvar $,$\prvar $,$\psvar $,$\ptvar $,$\qpvar $,$\qqvar$,$\qrvar$,$\qsvar$,$\qtvar$,$\rpvar$,$\rqvar$ \C $\svar$
+$(\ppvar \And \pqvar \And \prvar \And \psvar \And \ptvar \And \qpvar \And \qqvar \And \qrvar \And \qsvar \And \qtvar \And \rpvar \And \rqvar \And \rrvar \c \svar)$;$\ppvar $,$\pqvar $,$\prvar $,$\psvar $,$\ptvar $,$\qpvar $,$\qqvar$,$\qrvar$,$\qsvar$,$\qtvar$,$\rpvar$,$\rqvar$,$\rrvar$ \C $\svar$
+$(\ppvar \And \pqvar \And \prvar \And \psvar \And \ptvar \And \qpvar \And \qqvar \And \qrvar \And \qsvar \And \qtvar \And \rpvar \And \rqvar \And \rrvar \And \rsvar \c \svar)$;$\ppvar $,$\pqvar $,$\prvar $,$\psvar $,$\ptvar $,$\qpvar $,$\qqvar$,$\qrvar$,$\qsvar$,$\qtvar$,$\rpvar$,$\rqvar$,$\rrvar$,$\rsvar$ \C $\svar$
+$(\ppvar \And \pqvar \And \prvar \And \psvar \And \ptvar \And \qpvar \And \qqvar \And \qrvar \And \qsvar \And \qtvar \And \rpvar \And \rqvar \And \rrvar \And \rsvar \And \rtvar \c \svar)$;$\ppvar $,$\pqvar $,$\prvar $,$\psvar $,$\ptvar $,$\qpvar $,$\qqvar$,$\qrvar$,$\qsvar$,$\qtvar$,$\rpvar$,$\rqvar$,$\rrvar$,$\rsvar$,$\rtvar$ \C $\svar$
+$\Unq x \pbar x$;$\ex y$, $\ex z$,$\pbar y$, $\pbar z$ \C $(y = z)$
+$\Unq x \pbar x$;$\ex y$, $\ex z$,$\pbar z$, $\pbar y$ \C $(y = z)$
+$\Unq x \pbar x$;$\ex y$, $\ex z$,$\pbar y$, $\pbar z$ \C $(z = y)$
+$\Unq x \pbar x$;$\ex y$, $\ex z$,$\pbar z$, $\pbar y$ \C $(z = y)$
+$\Unq x \pbar x$; $\pbar y$, $\pbar z$, $\ex y$, $\ex z$ \C $(y = z)$
+$\Unq x \pbar x$; $\pbar y$, $\pbar z$, $\ex z$, $\ex y$ \C $(y = z)$
+$\Unq x \pbar x$; $\pbar y$, $\pbar z$, $\ex y$, $\ex z$ \C $(z = y)$
+$\Unq x \pbar x$; $\pbar y$, $\pbar z$, $\ex z$, $\ex y$ \C $(z = y)$
+$\Unq x \pbar x$; $\ex y$, $\pbar y$, $\ex z$, $\pbar z$ \C $(y = z)$
+$\Unq x \pbar x$; $\ex y$, $\pbar y$, $\ex z$, $\pbar z$ \C $(z = y)$
+$\Unq x \pbar x$; $\pbar y$, $\ex y$, $\pbar z$, $\ex z$ \C $(y = z)$
+$\Unq x \pbar x$; $\pbar y$, $\ex y$, $\pbar z$, $\ex z$ \C $(z = y)$
+$\Some x (\pbar x \And \qbar x)$ \C $\Some x \pbar x$
+$\Some x (\pvar \And \qbar x)$ \C $(\pvar \And \Some x \qbar x)$
+$\Not\Some x \pbar x$ \C $\Each x \Not \pbar x$
+$\Not(\pvar \And \qvar)$ ; $\pvar$ \C $\Not\qvar$
+$\Not(\pvar \And \qvar )$ \C $(\Not\pvar \Or \Not\qvar)$
+$\Not(\pvar \And \qvar \And \rvar)$ \C $(\Not\pvar \Or \Not\qvar\Or\Not\rvar)$
+$\Not(\pvar \And \qvar \And \rvar\And\svar)$ \C $(\Not\pvar \Or \Not\qvar\Or\Not\rvar\Or\Not\svar)$
+

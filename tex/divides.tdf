@@ -1,0 +1,17 @@
+\def\divides{\mathop{\rm divides}}
+%set_precedence: \divides 6
+%rules_file: rules.tex
+%external_ref:	0	ancommon.tex
+%associative: \And
+%commutative: \And
+
+%def_precedence: 1 n_arycheck 
+%def_precedence: 2 n_arycheck 
+%def_precedence: 4 n_arycheck 
+%def_precedence: 5 n_arycheck 
+%def_precedence: 6 verbcheck
+%
+%transitive: rules.tex 74,88
+%transitive: two-ids.tex
+%nreductions_file: nreduce.tex
+%reductions_file: reduce.tex
