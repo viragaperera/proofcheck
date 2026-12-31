@@ -1,8 +1,0 @@
-document
-getpath
-pattern
-prop
-search
-simplify
-synt
-unify

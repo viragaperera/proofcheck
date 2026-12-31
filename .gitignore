@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# Tooling
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+
+# ProofCheck generated artifacts
+*.pfs
+*.dfs
+*.trc
+*.rnm
+
+# TeX build artifacts
+*.aux
+*.dvi
+*.log
+*.pdf
+*.synctex.gz
+
+# Editor / OS
+.DS_Store
+*.swp
+*.un~
+.vscode/
+.idea/
